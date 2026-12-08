@@ -80,14 +80,9 @@ void QRemoteObjectReplica_initialized(QRemoteObjectReplica* self) {
 }
 
 void QRemoteObjectReplica_connect_initialized(QRemoteObjectReplica* self, intptr_t slot, void (*callback)(intptr_t), void (*release)(intptr_t)) {
-	struct local_caller : seaqt::caller {
-		constexpr local_caller(intptr_t slot, void (*callback)(intptr_t), void (*release)(intptr_t)) : callback(callback), caller{slot, release} {}
-		void (*callback)(intptr_t);
-		void operator()() {
-			callback(slot);
-		}
-	};
-	QRemoteObjectReplica::connect(self, static_cast<void (QRemoteObjectReplica::*)()>(&QRemoteObjectReplica::initialized), self, local_caller{slot, callback, release});
+	QRemoteObjectReplica::connect(self, static_cast<void (QRemoteObjectReplica::*)()>(&QRemoteObjectReplica::initialized), self, [callback, release = seaqt::release_callback{slot,release}]() {
+			callback(release.slot);
+	});
 }
 
 void QRemoteObjectReplica_notified(QRemoteObjectReplica* self) {
@@ -95,14 +90,9 @@ void QRemoteObjectReplica_notified(QRemoteObjectReplica* self) {
 }
 
 void QRemoteObjectReplica_connect_notified(QRemoteObjectReplica* self, intptr_t slot, void (*callback)(intptr_t), void (*release)(intptr_t)) {
-	struct local_caller : seaqt::caller {
-		constexpr local_caller(intptr_t slot, void (*callback)(intptr_t), void (*release)(intptr_t)) : callback(callback), caller{slot, release} {}
-		void (*callback)(intptr_t);
-		void operator()() {
-			callback(slot);
-		}
-	};
-	QRemoteObjectReplica::connect(self, static_cast<void (QRemoteObjectReplica::*)()>(&QRemoteObjectReplica::notified), self, local_caller{slot, callback, release});
+	QRemoteObjectReplica::connect(self, static_cast<void (QRemoteObjectReplica::*)()>(&QRemoteObjectReplica::notified), self, [callback, release = seaqt::release_callback{slot,release}]() {
+			callback(release.slot);
+	});
 }
 
 void QRemoteObjectReplica_stateChanged(QRemoteObjectReplica* self, int state, int oldState) {
@@ -110,18 +100,13 @@ void QRemoteObjectReplica_stateChanged(QRemoteObjectReplica* self, int state, in
 }
 
 void QRemoteObjectReplica_connect_stateChanged(QRemoteObjectReplica* self, intptr_t slot, void (*callback)(intptr_t, int, int), void (*release)(intptr_t)) {
-	struct local_caller : seaqt::caller {
-		constexpr local_caller(intptr_t slot, void (*callback)(intptr_t, int, int), void (*release)(intptr_t)) : callback(callback), caller{slot, release} {}
-		void (*callback)(intptr_t, int, int);
-		void operator()(QRemoteObjectReplica::State state, QRemoteObjectReplica::State oldState) {
+	QRemoteObjectReplica::connect(self, static_cast<void (QRemoteObjectReplica::*)(QRemoteObjectReplica::State, QRemoteObjectReplica::State)>(&QRemoteObjectReplica::stateChanged), self, [callback, release = seaqt::release_callback{slot,release}](QRemoteObjectReplica::State state, QRemoteObjectReplica::State oldState) {
 			QRemoteObjectReplica::State state_ret = state;
 			int sigval1 = static_cast<int>(state_ret);
 			QRemoteObjectReplica::State oldState_ret = oldState;
 			int sigval2 = static_cast<int>(oldState_ret);
-			callback(slot, sigval1, sigval2);
-		}
-	};
-	QRemoteObjectReplica::connect(self, static_cast<void (QRemoteObjectReplica::*)(QRemoteObjectReplica::State, QRemoteObjectReplica::State)>(&QRemoteObjectReplica::stateChanged), self, local_caller{slot, callback, release});
+			callback(release.slot, sigval1, sigval2);
+	});
 }
 
 struct seaqt_string QRemoteObjectReplica_tr2(const char* s, const char* c) {

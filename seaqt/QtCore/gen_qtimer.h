@@ -94,6 +94,8 @@ int QTimer_protectedbase_senderSignalIndex(const VirtualQTimer* self);
 int QTimer_protectedbase_receivers(const VirtualQTimer* self, const char* signal);
 bool QTimer_protectedbase_isSignalConnected(const VirtualQTimer* self, QMetaMethod* signal);
 
+void QTimer_connect_timeout(QTimer* self, intptr_t slot, void (*callback)(intptr_t), void (*release)(intptr_t));
+
 const QMetaObject* QTimer_staticMetaObject();
 void QTimer_delete(QTimer* self);
 

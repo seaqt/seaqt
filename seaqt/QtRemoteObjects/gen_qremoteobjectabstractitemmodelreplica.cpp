@@ -156,14 +156,9 @@ void QAbstractItemModelReplica_initialized(QAbstractItemModelReplica* self) {
 }
 
 void QAbstractItemModelReplica_connect_initialized(QAbstractItemModelReplica* self, intptr_t slot, void (*callback)(intptr_t), void (*release)(intptr_t)) {
-	struct local_caller : seaqt::caller {
-		constexpr local_caller(intptr_t slot, void (*callback)(intptr_t), void (*release)(intptr_t)) : callback(callback), caller{slot, release} {}
-		void (*callback)(intptr_t);
-		void operator()() {
-			callback(slot);
-		}
-	};
-	QAbstractItemModelReplica::connect(self, static_cast<void (QAbstractItemModelReplica::*)()>(&QAbstractItemModelReplica::initialized), self, local_caller{slot, callback, release});
+	QAbstractItemModelReplica::connect(self, static_cast<void (QAbstractItemModelReplica::*)()>(&QAbstractItemModelReplica::initialized), self, [callback, release = seaqt::release_callback{slot,release}]() {
+			callback(release.slot);
+	});
 }
 
 struct seaqt_string QAbstractItemModelReplica_tr2(const char* s, const char* c) {

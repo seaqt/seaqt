@@ -94,10 +94,7 @@ void QRemoteObjectRegistry_remoteObjectAdded(QRemoteObjectRegistry* self, struct
 }
 
 void QRemoteObjectRegistry_connect_remoteObjectAdded(QRemoteObjectRegistry* self, intptr_t slot, void (*callback)(intptr_t, struct seaqt_map /* tuple of struct seaqt_string and QRemoteObjectSourceLocationInfo* */ ), void (*release)(intptr_t)) {
-	struct local_caller : seaqt::caller {
-		constexpr local_caller(intptr_t slot, void (*callback)(intptr_t, struct seaqt_map /* tuple of struct seaqt_string and QRemoteObjectSourceLocationInfo* */ ), void (*release)(intptr_t)) : callback(callback), caller{slot, release} {}
-		void (*callback)(intptr_t, struct seaqt_map /* tuple of struct seaqt_string and QRemoteObjectSourceLocationInfo* */ );
-		void operator()(const QRemoteObjectSourceLocation& entry) {
+	QRemoteObjectRegistry::connect(self, static_cast<void (QRemoteObjectRegistry::*)(const QRemoteObjectSourceLocation&)>(&QRemoteObjectRegistry::remoteObjectAdded), self, [callback, release = seaqt::release_callback{slot,release}](const QRemoteObjectSourceLocation& entry) {
 			const QRemoteObjectSourceLocation& entry_ret = entry;
 			// Convert QPair<> from C++ memory to manually-managed C memory
 			struct seaqt_string* entry_first_arr = static_cast<struct seaqt_string*>(malloc(sizeof(struct seaqt_string)));
@@ -116,10 +113,8 @@ void QRemoteObjectRegistry_connect_remoteObjectAdded(QRemoteObjectRegistry* self
 			entry_out.keys = static_cast<void*>(entry_first_arr);
 			entry_out.values = static_cast<void*>(entry_second_arr);
 			struct seaqt_map /* tuple of struct seaqt_string and QRemoteObjectSourceLocationInfo* */  sigval1 = entry_out;
-			callback(slot, sigval1);
-		}
-	};
-	QRemoteObjectRegistry::connect(self, static_cast<void (QRemoteObjectRegistry::*)(const QRemoteObjectSourceLocation&)>(&QRemoteObjectRegistry::remoteObjectAdded), self, local_caller{slot, callback, release});
+			callback(release.slot, sigval1);
+	});
 }
 
 void QRemoteObjectRegistry_remoteObjectRemoved(QRemoteObjectRegistry* self, struct seaqt_map /* tuple of struct seaqt_string and QRemoteObjectSourceLocationInfo* */  entry) {
@@ -133,10 +128,7 @@ void QRemoteObjectRegistry_remoteObjectRemoved(QRemoteObjectRegistry* self, stru
 }
 
 void QRemoteObjectRegistry_connect_remoteObjectRemoved(QRemoteObjectRegistry* self, intptr_t slot, void (*callback)(intptr_t, struct seaqt_map /* tuple of struct seaqt_string and QRemoteObjectSourceLocationInfo* */ ), void (*release)(intptr_t)) {
-	struct local_caller : seaqt::caller {
-		constexpr local_caller(intptr_t slot, void (*callback)(intptr_t, struct seaqt_map /* tuple of struct seaqt_string and QRemoteObjectSourceLocationInfo* */ ), void (*release)(intptr_t)) : callback(callback), caller{slot, release} {}
-		void (*callback)(intptr_t, struct seaqt_map /* tuple of struct seaqt_string and QRemoteObjectSourceLocationInfo* */ );
-		void operator()(const QRemoteObjectSourceLocation& entry) {
+	QRemoteObjectRegistry::connect(self, static_cast<void (QRemoteObjectRegistry::*)(const QRemoteObjectSourceLocation&)>(&QRemoteObjectRegistry::remoteObjectRemoved), self, [callback, release = seaqt::release_callback{slot,release}](const QRemoteObjectSourceLocation& entry) {
 			const QRemoteObjectSourceLocation& entry_ret = entry;
 			// Convert QPair<> from C++ memory to manually-managed C memory
 			struct seaqt_string* entry_first_arr = static_cast<struct seaqt_string*>(malloc(sizeof(struct seaqt_string)));
@@ -155,10 +147,8 @@ void QRemoteObjectRegistry_connect_remoteObjectRemoved(QRemoteObjectRegistry* se
 			entry_out.keys = static_cast<void*>(entry_first_arr);
 			entry_out.values = static_cast<void*>(entry_second_arr);
 			struct seaqt_map /* tuple of struct seaqt_string and QRemoteObjectSourceLocationInfo* */  sigval1 = entry_out;
-			callback(slot, sigval1);
-		}
-	};
-	QRemoteObjectRegistry::connect(self, static_cast<void (QRemoteObjectRegistry::*)(const QRemoteObjectSourceLocation&)>(&QRemoteObjectRegistry::remoteObjectRemoved), self, local_caller{slot, callback, release});
+			callback(release.slot, sigval1);
+	});
 }
 
 struct seaqt_string QRemoteObjectRegistry_tr2(const char* s, const char* c) {

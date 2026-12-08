@@ -703,10 +703,7 @@ void QRemoteObjectNode_remoteObjectAdded(QRemoteObjectNode* self, struct seaqt_m
 }
 
 void QRemoteObjectNode_connect_remoteObjectAdded(QRemoteObjectNode* self, intptr_t slot, void (*callback)(intptr_t, struct seaqt_map /* tuple of struct seaqt_string and QRemoteObjectSourceLocationInfo* */ ), void (*release)(intptr_t)) {
-	struct local_caller : seaqt::caller {
-		constexpr local_caller(intptr_t slot, void (*callback)(intptr_t, struct seaqt_map /* tuple of struct seaqt_string and QRemoteObjectSourceLocationInfo* */ ), void (*release)(intptr_t)) : callback(callback), caller{slot, release} {}
-		void (*callback)(intptr_t, struct seaqt_map /* tuple of struct seaqt_string and QRemoteObjectSourceLocationInfo* */ );
-		void operator()(const QRemoteObjectSourceLocation& param1) {
+	QRemoteObjectNode::connect(self, static_cast<void (QRemoteObjectNode::*)(const QRemoteObjectSourceLocation&)>(&QRemoteObjectNode::remoteObjectAdded), self, [callback, release = seaqt::release_callback{slot,release}](const QRemoteObjectSourceLocation& param1) {
 			const QRemoteObjectSourceLocation& param1_ret = param1;
 			// Convert QPair<> from C++ memory to manually-managed C memory
 			struct seaqt_string* param1_first_arr = static_cast<struct seaqt_string*>(malloc(sizeof(struct seaqt_string)));
@@ -725,10 +722,8 @@ void QRemoteObjectNode_connect_remoteObjectAdded(QRemoteObjectNode* self, intptr
 			param1_out.keys = static_cast<void*>(param1_first_arr);
 			param1_out.values = static_cast<void*>(param1_second_arr);
 			struct seaqt_map /* tuple of struct seaqt_string and QRemoteObjectSourceLocationInfo* */  sigval1 = param1_out;
-			callback(slot, sigval1);
-		}
-	};
-	QRemoteObjectNode::connect(self, static_cast<void (QRemoteObjectNode::*)(const QRemoteObjectSourceLocation&)>(&QRemoteObjectNode::remoteObjectAdded), self, local_caller{slot, callback, release});
+			callback(release.slot, sigval1);
+	});
 }
 
 void QRemoteObjectNode_remoteObjectRemoved(QRemoteObjectNode* self, struct seaqt_map /* tuple of struct seaqt_string and QRemoteObjectSourceLocationInfo* */  param1) {
@@ -742,10 +737,7 @@ void QRemoteObjectNode_remoteObjectRemoved(QRemoteObjectNode* self, struct seaqt
 }
 
 void QRemoteObjectNode_connect_remoteObjectRemoved(QRemoteObjectNode* self, intptr_t slot, void (*callback)(intptr_t, struct seaqt_map /* tuple of struct seaqt_string and QRemoteObjectSourceLocationInfo* */ ), void (*release)(intptr_t)) {
-	struct local_caller : seaqt::caller {
-		constexpr local_caller(intptr_t slot, void (*callback)(intptr_t, struct seaqt_map /* tuple of struct seaqt_string and QRemoteObjectSourceLocationInfo* */ ), void (*release)(intptr_t)) : callback(callback), caller{slot, release} {}
-		void (*callback)(intptr_t, struct seaqt_map /* tuple of struct seaqt_string and QRemoteObjectSourceLocationInfo* */ );
-		void operator()(const QRemoteObjectSourceLocation& param1) {
+	QRemoteObjectNode::connect(self, static_cast<void (QRemoteObjectNode::*)(const QRemoteObjectSourceLocation&)>(&QRemoteObjectNode::remoteObjectRemoved), self, [callback, release = seaqt::release_callback{slot,release}](const QRemoteObjectSourceLocation& param1) {
 			const QRemoteObjectSourceLocation& param1_ret = param1;
 			// Convert QPair<> from C++ memory to manually-managed C memory
 			struct seaqt_string* param1_first_arr = static_cast<struct seaqt_string*>(malloc(sizeof(struct seaqt_string)));
@@ -764,10 +756,8 @@ void QRemoteObjectNode_connect_remoteObjectRemoved(QRemoteObjectNode* self, intp
 			param1_out.keys = static_cast<void*>(param1_first_arr);
 			param1_out.values = static_cast<void*>(param1_second_arr);
 			struct seaqt_map /* tuple of struct seaqt_string and QRemoteObjectSourceLocationInfo* */  sigval1 = param1_out;
-			callback(slot, sigval1);
-		}
-	};
-	QRemoteObjectNode::connect(self, static_cast<void (QRemoteObjectNode::*)(const QRemoteObjectSourceLocation&)>(&QRemoteObjectNode::remoteObjectRemoved), self, local_caller{slot, callback, release});
+			callback(release.slot, sigval1);
+	});
 }
 
 void QRemoteObjectNode_error(QRemoteObjectNode* self, int errorCode) {
@@ -775,16 +765,11 @@ void QRemoteObjectNode_error(QRemoteObjectNode* self, int errorCode) {
 }
 
 void QRemoteObjectNode_connect_error(QRemoteObjectNode* self, intptr_t slot, void (*callback)(intptr_t, int), void (*release)(intptr_t)) {
-	struct local_caller : seaqt::caller {
-		constexpr local_caller(intptr_t slot, void (*callback)(intptr_t, int), void (*release)(intptr_t)) : callback(callback), caller{slot, release} {}
-		void (*callback)(intptr_t, int);
-		void operator()(QRemoteObjectNode::ErrorCode errorCode) {
+	QRemoteObjectNode::connect(self, static_cast<void (QRemoteObjectNode::*)(QRemoteObjectNode::ErrorCode)>(&QRemoteObjectNode::error), self, [callback, release = seaqt::release_callback{slot,release}](QRemoteObjectNode::ErrorCode errorCode) {
 			QRemoteObjectNode::ErrorCode errorCode_ret = errorCode;
 			int sigval1 = static_cast<int>(errorCode_ret);
-			callback(slot, sigval1);
-		}
-	};
-	QRemoteObjectNode::connect(self, static_cast<void (QRemoteObjectNode::*)(QRemoteObjectNode::ErrorCode)>(&QRemoteObjectNode::error), self, local_caller{slot, callback, release});
+			callback(release.slot, sigval1);
+	});
 }
 
 void QRemoteObjectNode_heartbeatIntervalChanged(QRemoteObjectNode* self, int heartbeatInterval) {
@@ -792,15 +777,10 @@ void QRemoteObjectNode_heartbeatIntervalChanged(QRemoteObjectNode* self, int hea
 }
 
 void QRemoteObjectNode_connect_heartbeatIntervalChanged(QRemoteObjectNode* self, intptr_t slot, void (*callback)(intptr_t, int), void (*release)(intptr_t)) {
-	struct local_caller : seaqt::caller {
-		constexpr local_caller(intptr_t slot, void (*callback)(intptr_t, int), void (*release)(intptr_t)) : callback(callback), caller{slot, release} {}
-		void (*callback)(intptr_t, int);
-		void operator()(int heartbeatInterval) {
+	QRemoteObjectNode::connect(self, static_cast<void (QRemoteObjectNode::*)(int)>(&QRemoteObjectNode::heartbeatIntervalChanged), self, [callback, release = seaqt::release_callback{slot,release}](int heartbeatInterval) {
 			int sigval1 = heartbeatInterval;
-			callback(slot, sigval1);
-		}
-	};
-	QRemoteObjectNode::connect(self, static_cast<void (QRemoteObjectNode::*)(int)>(&QRemoteObjectNode::heartbeatIntervalChanged), self, local_caller{slot, callback, release});
+			callback(release.slot, sigval1);
+	});
 }
 
 struct seaqt_string QRemoteObjectNode_tr2(const char* s, const char* c) {
@@ -1326,14 +1306,9 @@ void QRemoteObjectHost_hostUrlChanged(QRemoteObjectHost* self) {
 }
 
 void QRemoteObjectHost_connect_hostUrlChanged(QRemoteObjectHost* self, intptr_t slot, void (*callback)(intptr_t), void (*release)(intptr_t)) {
-	struct local_caller : seaqt::caller {
-		constexpr local_caller(intptr_t slot, void (*callback)(intptr_t), void (*release)(intptr_t)) : callback(callback), caller{slot, release} {}
-		void (*callback)(intptr_t);
-		void operator()() {
-			callback(slot);
-		}
-	};
-	QRemoteObjectHost::connect(self, static_cast<void (QRemoteObjectHost::*)()>(&QRemoteObjectHost::hostUrlChanged), self, local_caller{slot, callback, release});
+	QRemoteObjectHost::connect(self, static_cast<void (QRemoteObjectHost::*)()>(&QRemoteObjectHost::hostUrlChanged), self, [callback, release = seaqt::release_callback{slot,release}]() {
+			callback(release.slot);
+	});
 }
 
 struct seaqt_string QRemoteObjectHost_tr2(const char* s, const char* c) {

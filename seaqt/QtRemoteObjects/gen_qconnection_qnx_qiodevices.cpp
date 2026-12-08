@@ -507,14 +507,9 @@ void QQnxNativeIo_connected(QQnxNativeIo* self) {
 }
 
 void QQnxNativeIo_connect_connected(QQnxNativeIo* self, intptr_t slot, void (*callback)(intptr_t), void (*release)(intptr_t)) {
-	struct local_caller : seaqt::caller {
-		constexpr local_caller(intptr_t slot, void (*callback)(intptr_t), void (*release)(intptr_t)) : callback(callback), caller{slot, release} {}
-		void (*callback)(intptr_t);
-		void operator()() {
-			callback(slot);
-		}
-	};
-	QQnxNativeIo::connect(self, static_cast<void (QQnxNativeIo::*)()>(&QQnxNativeIo::connected), self, local_caller{slot, callback, release});
+	QQnxNativeIo::connect(self, static_cast<void (QQnxNativeIo::*)()>(&QQnxNativeIo::connected), self, [callback, release = seaqt::release_callback{slot,release}]() {
+			callback(release.slot);
+	});
 }
 
 void QQnxNativeIo_disconnected(QQnxNativeIo* self) {
@@ -522,14 +517,9 @@ void QQnxNativeIo_disconnected(QQnxNativeIo* self) {
 }
 
 void QQnxNativeIo_connect_disconnected(QQnxNativeIo* self, intptr_t slot, void (*callback)(intptr_t), void (*release)(intptr_t)) {
-	struct local_caller : seaqt::caller {
-		constexpr local_caller(intptr_t slot, void (*callback)(intptr_t), void (*release)(intptr_t)) : callback(callback), caller{slot, release} {}
-		void (*callback)(intptr_t);
-		void operator()() {
-			callback(slot);
-		}
-	};
-	QQnxNativeIo::connect(self, static_cast<void (QQnxNativeIo::*)()>(&QQnxNativeIo::disconnected), self, local_caller{slot, callback, release});
+	QQnxNativeIo::connect(self, static_cast<void (QQnxNativeIo::*)()>(&QQnxNativeIo::disconnected), self, [callback, release = seaqt::release_callback{slot,release}]() {
+			callback(release.slot);
+	});
 }
 
 void QQnxNativeIo_errorWithSocketError(QQnxNativeIo* self, int socketError) {
@@ -537,16 +527,11 @@ void QQnxNativeIo_errorWithSocketError(QQnxNativeIo* self, int socketError) {
 }
 
 void QQnxNativeIo_connect_errorWithSocketError(QQnxNativeIo* self, intptr_t slot, void (*callback)(intptr_t, int), void (*release)(intptr_t)) {
-	struct local_caller : seaqt::caller {
-		constexpr local_caller(intptr_t slot, void (*callback)(intptr_t, int), void (*release)(intptr_t)) : callback(callback), caller{slot, release} {}
-		void (*callback)(intptr_t, int);
-		void operator()(QAbstractSocket::SocketError socketError) {
+	QQnxNativeIo::connect(self, static_cast<void (QQnxNativeIo::*)(QAbstractSocket::SocketError)>(&QQnxNativeIo::error), self, [callback, release = seaqt::release_callback{slot,release}](QAbstractSocket::SocketError socketError) {
 			QAbstractSocket::SocketError socketError_ret = socketError;
 			int sigval1 = static_cast<int>(socketError_ret);
-			callback(slot, sigval1);
-		}
-	};
-	QQnxNativeIo::connect(self, static_cast<void (QQnxNativeIo::*)(QAbstractSocket::SocketError)>(&QQnxNativeIo::error), self, local_caller{slot, callback, release});
+			callback(release.slot, sigval1);
+	});
 }
 
 void QQnxNativeIo_stateChanged(QQnxNativeIo* self, int socketState) {
@@ -554,16 +539,11 @@ void QQnxNativeIo_stateChanged(QQnxNativeIo* self, int socketState) {
 }
 
 void QQnxNativeIo_connect_stateChanged(QQnxNativeIo* self, intptr_t slot, void (*callback)(intptr_t, int), void (*release)(intptr_t)) {
-	struct local_caller : seaqt::caller {
-		constexpr local_caller(intptr_t slot, void (*callback)(intptr_t, int), void (*release)(intptr_t)) : callback(callback), caller{slot, release} {}
-		void (*callback)(intptr_t, int);
-		void operator()(QAbstractSocket::SocketState socketState) {
+	QQnxNativeIo::connect(self, static_cast<void (QQnxNativeIo::*)(QAbstractSocket::SocketState)>(&QQnxNativeIo::stateChanged), self, [callback, release = seaqt::release_callback{slot,release}](QAbstractSocket::SocketState socketState) {
 			QAbstractSocket::SocketState socketState_ret = socketState;
 			int sigval1 = static_cast<int>(socketState_ret);
-			callback(slot, sigval1);
-		}
-	};
-	QQnxNativeIo::connect(self, static_cast<void (QQnxNativeIo::*)(QAbstractSocket::SocketState)>(&QQnxNativeIo::stateChanged), self, local_caller{slot, callback, release});
+			callback(release.slot, sigval1);
+	});
 }
 
 struct seaqt_string QQnxNativeIo_tr2(const char* s, const char* c) {
@@ -1223,14 +1203,9 @@ void QIOQnxSource_disconnected(QIOQnxSource* self) {
 }
 
 void QIOQnxSource_connect_disconnected(QIOQnxSource* self, intptr_t slot, void (*callback)(intptr_t), void (*release)(intptr_t)) {
-	struct local_caller : seaqt::caller {
-		constexpr local_caller(intptr_t slot, void (*callback)(intptr_t), void (*release)(intptr_t)) : callback(callback), caller{slot, release} {}
-		void (*callback)(intptr_t);
-		void operator()() {
-			callback(slot);
-		}
-	};
-	QIOQnxSource::connect(self, static_cast<void (QIOQnxSource::*)()>(&QIOQnxSource::disconnected), self, local_caller{slot, callback, release});
+	QIOQnxSource::connect(self, static_cast<void (QIOQnxSource::*)()>(&QIOQnxSource::disconnected), self, [callback, release = seaqt::release_callback{slot,release}]() {
+			callback(release.slot);
+	});
 }
 
 void QIOQnxSource_errorWithSocketError(QIOQnxSource* self, int socketError) {
@@ -1238,16 +1213,11 @@ void QIOQnxSource_errorWithSocketError(QIOQnxSource* self, int socketError) {
 }
 
 void QIOQnxSource_connect_errorWithSocketError(QIOQnxSource* self, intptr_t slot, void (*callback)(intptr_t, int), void (*release)(intptr_t)) {
-	struct local_caller : seaqt::caller {
-		constexpr local_caller(intptr_t slot, void (*callback)(intptr_t, int), void (*release)(intptr_t)) : callback(callback), caller{slot, release} {}
-		void (*callback)(intptr_t, int);
-		void operator()(QAbstractSocket::SocketError socketError) {
+	QIOQnxSource::connect(self, static_cast<void (QIOQnxSource::*)(QAbstractSocket::SocketError)>(&QIOQnxSource::error), self, [callback, release = seaqt::release_callback{slot,release}](QAbstractSocket::SocketError socketError) {
 			QAbstractSocket::SocketError socketError_ret = socketError;
 			int sigval1 = static_cast<int>(socketError_ret);
-			callback(slot, sigval1);
-		}
-	};
-	QIOQnxSource::connect(self, static_cast<void (QIOQnxSource::*)(QAbstractSocket::SocketError)>(&QIOQnxSource::error), self, local_caller{slot, callback, release});
+			callback(release.slot, sigval1);
+	});
 }
 
 void QIOQnxSource_stateChanged(QIOQnxSource* self, int socketState) {
@@ -1255,16 +1225,11 @@ void QIOQnxSource_stateChanged(QIOQnxSource* self, int socketState) {
 }
 
 void QIOQnxSource_connect_stateChanged(QIOQnxSource* self, intptr_t slot, void (*callback)(intptr_t, int), void (*release)(intptr_t)) {
-	struct local_caller : seaqt::caller {
-		constexpr local_caller(intptr_t slot, void (*callback)(intptr_t, int), void (*release)(intptr_t)) : callback(callback), caller{slot, release} {}
-		void (*callback)(intptr_t, int);
-		void operator()(QAbstractSocket::SocketState socketState) {
+	QIOQnxSource::connect(self, static_cast<void (QIOQnxSource::*)(QAbstractSocket::SocketState)>(&QIOQnxSource::stateChanged), self, [callback, release = seaqt::release_callback{slot,release}](QAbstractSocket::SocketState socketState) {
 			QAbstractSocket::SocketState socketState_ret = socketState;
 			int sigval1 = static_cast<int>(socketState_ret);
-			callback(slot, sigval1);
-		}
-	};
-	QIOQnxSource::connect(self, static_cast<void (QIOQnxSource::*)(QAbstractSocket::SocketState)>(&QIOQnxSource::stateChanged), self, local_caller{slot, callback, release});
+			callback(release.slot, sigval1);
+	});
 }
 
 struct seaqt_string QIOQnxSource_tr2(const char* s, const char* c) {

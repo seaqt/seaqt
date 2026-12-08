@@ -386,14 +386,9 @@ void QtROIoDeviceBase_readyRead(QtROIoDeviceBase* self) {
 }
 
 void QtROIoDeviceBase_connect_readyRead(QtROIoDeviceBase* self, intptr_t slot, void (*callback)(intptr_t), void (*release)(intptr_t)) {
-	struct local_caller : seaqt::caller {
-		constexpr local_caller(intptr_t slot, void (*callback)(intptr_t), void (*release)(intptr_t)) : callback(callback), caller{slot, release} {}
-		void (*callback)(intptr_t);
-		void operator()() {
-			callback(slot);
-		}
-	};
-	QtROIoDeviceBase::connect(self, static_cast<void (QtROIoDeviceBase::*)()>(&QtROIoDeviceBase::readyRead), self, local_caller{slot, callback, release});
+	QtROIoDeviceBase::connect(self, static_cast<void (QtROIoDeviceBase::*)()>(&QtROIoDeviceBase::readyRead), self, [callback, release = seaqt::release_callback{slot,release}]() {
+			callback(release.slot);
+	});
 }
 
 void QtROIoDeviceBase_disconnected(QtROIoDeviceBase* self) {
@@ -401,14 +396,9 @@ void QtROIoDeviceBase_disconnected(QtROIoDeviceBase* self) {
 }
 
 void QtROIoDeviceBase_connect_disconnected(QtROIoDeviceBase* self, intptr_t slot, void (*callback)(intptr_t), void (*release)(intptr_t)) {
-	struct local_caller : seaqt::caller {
-		constexpr local_caller(intptr_t slot, void (*callback)(intptr_t), void (*release)(intptr_t)) : callback(callback), caller{slot, release} {}
-		void (*callback)(intptr_t);
-		void operator()() {
-			callback(slot);
-		}
-	};
-	QtROIoDeviceBase::connect(self, static_cast<void (QtROIoDeviceBase::*)()>(&QtROIoDeviceBase::disconnected), self, local_caller{slot, callback, release});
+	QtROIoDeviceBase::connect(self, static_cast<void (QtROIoDeviceBase::*)()>(&QtROIoDeviceBase::disconnected), self, [callback, release = seaqt::release_callback{slot,release}]() {
+			callback(release.slot);
+	});
 }
 
 struct seaqt_string QtROIoDeviceBase_tr2(const char* s, const char* c) {
@@ -1196,14 +1186,9 @@ void QConnectionAbstractServer_newConnection(QConnectionAbstractServer* self) {
 }
 
 void QConnectionAbstractServer_connect_newConnection(QConnectionAbstractServer* self, intptr_t slot, void (*callback)(intptr_t), void (*release)(intptr_t)) {
-	struct local_caller : seaqt::caller {
-		constexpr local_caller(intptr_t slot, void (*callback)(intptr_t), void (*release)(intptr_t)) : callback(callback), caller{slot, release} {}
-		void (*callback)(intptr_t);
-		void operator()() {
-			callback(slot);
-		}
-	};
-	QConnectionAbstractServer::connect(self, static_cast<void (QConnectionAbstractServer::*)()>(&QConnectionAbstractServer::newConnection), self, local_caller{slot, callback, release});
+	QConnectionAbstractServer::connect(self, static_cast<void (QConnectionAbstractServer::*)()>(&QConnectionAbstractServer::newConnection), self, [callback, release = seaqt::release_callback{slot,release}]() {
+			callback(release.slot);
+	});
 }
 
 struct seaqt_string QConnectionAbstractServer_tr2(const char* s, const char* c) {
@@ -1598,15 +1583,10 @@ void QtROClientIoDevice_shouldReconnect(QtROClientIoDevice* self, QtROClientIoDe
 }
 
 void QtROClientIoDevice_connect_shouldReconnect(QtROClientIoDevice* self, intptr_t slot, void (*callback)(intptr_t, QtROClientIoDevice*), void (*release)(intptr_t)) {
-	struct local_caller : seaqt::caller {
-		constexpr local_caller(intptr_t slot, void (*callback)(intptr_t, QtROClientIoDevice*), void (*release)(intptr_t)) : callback(callback), caller{slot, release} {}
-		void (*callback)(intptr_t, QtROClientIoDevice*);
-		void operator()(QtROClientIoDevice* param1) {
+	QtROClientIoDevice::connect(self, static_cast<void (QtROClientIoDevice::*)(QtROClientIoDevice*)>(&QtROClientIoDevice::shouldReconnect), self, [callback, release = seaqt::release_callback{slot,release}](QtROClientIoDevice* param1) {
 			QtROClientIoDevice* sigval1 = param1;
-			callback(slot, sigval1);
-		}
-	};
-	QtROClientIoDevice::connect(self, static_cast<void (QtROClientIoDevice::*)(QtROClientIoDevice*)>(&QtROClientIoDevice::shouldReconnect), self, local_caller{slot, callback, release});
+			callback(release.slot, sigval1);
+	});
 }
 
 struct seaqt_string QtROClientIoDevice_tr2(const char* s, const char* c) {

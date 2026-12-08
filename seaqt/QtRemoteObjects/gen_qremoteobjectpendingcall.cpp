@@ -261,15 +261,10 @@ void QRemoteObjectPendingCallWatcher_finished(QRemoteObjectPendingCallWatcher* s
 }
 
 void QRemoteObjectPendingCallWatcher_connect_finished(QRemoteObjectPendingCallWatcher* self, intptr_t slot, void (*callback)(intptr_t, QRemoteObjectPendingCallWatcher*), void (*release)(intptr_t)) {
-	struct local_caller : seaqt::caller {
-		constexpr local_caller(intptr_t slot, void (*callback)(intptr_t, QRemoteObjectPendingCallWatcher*), void (*release)(intptr_t)) : callback(callback), caller{slot, release} {}
-		void (*callback)(intptr_t, QRemoteObjectPendingCallWatcher*);
-		void operator()(QRemoteObjectPendingCallWatcher* selfVal) {
+	QRemoteObjectPendingCallWatcher::connect(self, static_cast<void (QRemoteObjectPendingCallWatcher::*)(QRemoteObjectPendingCallWatcher*)>(&QRemoteObjectPendingCallWatcher::finished), self, [callback, release = seaqt::release_callback{slot,release}](QRemoteObjectPendingCallWatcher* selfVal) {
 			QRemoteObjectPendingCallWatcher* sigval1 = selfVal;
-			callback(slot, sigval1);
-		}
-	};
-	QRemoteObjectPendingCallWatcher::connect(self, static_cast<void (QRemoteObjectPendingCallWatcher::*)(QRemoteObjectPendingCallWatcher*)>(&QRemoteObjectPendingCallWatcher::finished), self, local_caller{slot, callback, release});
+			callback(release.slot, sigval1);
+	});
 }
 
 struct seaqt_string QRemoteObjectPendingCallWatcher_tr2(const char* s, const char* c) {

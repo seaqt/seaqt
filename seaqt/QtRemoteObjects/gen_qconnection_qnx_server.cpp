@@ -209,14 +209,9 @@ void QQnxNativeServer_newConnection(QQnxNativeServer* self) {
 }
 
 void QQnxNativeServer_connect_newConnection(QQnxNativeServer* self, intptr_t slot, void (*callback)(intptr_t), void (*release)(intptr_t)) {
-	struct local_caller : seaqt::caller {
-		constexpr local_caller(intptr_t slot, void (*callback)(intptr_t), void (*release)(intptr_t)) : callback(callback), caller{slot, release} {}
-		void (*callback)(intptr_t);
-		void operator()() {
-			callback(slot);
-		}
-	};
-	QQnxNativeServer::connect(self, static_cast<void (QQnxNativeServer::*)()>(&QQnxNativeServer::newConnection), self, local_caller{slot, callback, release});
+	QQnxNativeServer::connect(self, static_cast<void (QQnxNativeServer::*)()>(&QQnxNativeServer::newConnection), self, [callback, release = seaqt::release_callback{slot,release}]() {
+			callback(release.slot);
+	});
 }
 
 void QQnxNativeServer_close(QQnxNativeServer* self) {
