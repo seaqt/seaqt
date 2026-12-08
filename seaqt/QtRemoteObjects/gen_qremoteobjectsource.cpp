@@ -17,11 +17,11 @@ static constexpr std::size_t seaqt_aligned_sizeof() {
 }
 #endif
 
-ModelInfo* ModelInfo_new(ModelInfo* param1) {
-	return new (std::nothrow) ModelInfo(*param1);
+ModelInfo* ModelInfo_new_from(ModelInfo* from) {
+	return new (std::nothrow) ModelInfo(*from);
 }
 
-ModelInfo* ModelInfo_new2() {
+ModelInfo* ModelInfo_new() {
 	return new (std::nothrow) ModelInfo();
 }
 
@@ -63,8 +63,8 @@ void ModelInfo_setRoles(ModelInfo* self, struct seaqt_string roles) {
 	self->roles = roles_QByteArray;
 }
 
-void ModelInfo_operatorAssign(ModelInfo* self, ModelInfo* param1) {
-	self->operator=(*param1);
+void ModelInfo_operatorAssign(ModelInfo* self, ModelInfo* from) {
+	self->operator=(*from);
 }
 
 void ModelInfo_delete(ModelInfo* self) {
@@ -191,7 +191,7 @@ int SourceApiMap_methodType(const SourceApiMap* self, int index) {
 	return static_cast<int>(_ret);
 }
 
-struct seaqt_string SourceApiMap_typeNameWithIndex(const SourceApiMap* self, int index) {
+struct seaqt_string SourceApiMap_typeName_index(const SourceApiMap* self, int index) {
 	const QByteArray _qb = self->typeName(static_cast<int>(index));
 	struct seaqt_string _ms;
 	_ms.len = _qb.length();
@@ -251,7 +251,7 @@ bool SourceApiMap_isAdapterProperty(const SourceApiMap* self, int param1) {
 	return self->isAdapterProperty(static_cast<int>(param1));
 }
 
-struct seaqt_array /* of ModelInfo* */  SourceApiMap_mModels(const SourceApiMap* self) {
+struct seaqt_array /* of ModelInfo* */  SourceApiMap_m_models(const SourceApiMap* self) {
 	QList<ModelInfo> m_models_ret = self->m_models;
 	// Convert QList<> from C++ memory to manually-managed C memory
 	ModelInfo** m_models_arr = static_cast<ModelInfo**>(malloc(sizeof(ModelInfo*) * m_models_ret.length()));
@@ -264,7 +264,7 @@ struct seaqt_array /* of ModelInfo* */  SourceApiMap_mModels(const SourceApiMap*
 	return m_models_out;
 }
 
-void SourceApiMap_setMModels(SourceApiMap* self, struct seaqt_array /* of ModelInfo* */  m_models) {
+void SourceApiMap_setM_models(SourceApiMap* self, struct seaqt_array /* of ModelInfo* */  m_models) {
 	QList<ModelInfo> m_models_QList;
 	m_models_QList.reserve(m_models.len);
 	ModelInfo** m_models_arr = static_cast<ModelInfo**>(m_models.data);
@@ -274,7 +274,7 @@ void SourceApiMap_setMModels(SourceApiMap* self, struct seaqt_array /* of ModelI
 	self->m_models = m_models_QList;
 }
 
-struct seaqt_array /* of SourceApiMap* */  SourceApiMap_mSubclasses(const SourceApiMap* self) {
+struct seaqt_array /* of SourceApiMap* */  SourceApiMap_m_subclasses(const SourceApiMap* self) {
 	QList<SourceApiMap *> m_subclasses_ret = self->m_subclasses;
 	// Convert QList<> from C++ memory to manually-managed C memory
 	SourceApiMap** m_subclasses_arr = static_cast<SourceApiMap**>(malloc(sizeof(SourceApiMap*) * m_subclasses_ret.length()));
@@ -287,7 +287,7 @@ struct seaqt_array /* of SourceApiMap* */  SourceApiMap_mSubclasses(const Source
 	return m_subclasses_out;
 }
 
-void SourceApiMap_setMSubclasses(SourceApiMap* self, struct seaqt_array /* of SourceApiMap* */  m_subclasses) {
+void SourceApiMap_setM_subclasses(SourceApiMap* self, struct seaqt_array /* of SourceApiMap* */  m_subclasses) {
 	QList<SourceApiMap *> m_subclasses_QList;
 	m_subclasses_QList.reserve(m_subclasses.len);
 	SourceApiMap** m_subclasses_arr = static_cast<SourceApiMap**>(m_subclasses.data);
@@ -297,8 +297,8 @@ void SourceApiMap_setMSubclasses(SourceApiMap* self, struct seaqt_array /* of So
 	self->m_subclasses = m_subclasses_QList;
 }
 
-void SourceApiMap_operatorAssign(SourceApiMap* self, SourceApiMap* param1) {
-	self->operator=(*param1);
+void SourceApiMap_operatorAssign(SourceApiMap* self, SourceApiMap* from) {
+	self->operator=(*from);
 }
 
 void SourceApiMap_delete(SourceApiMap* self) {

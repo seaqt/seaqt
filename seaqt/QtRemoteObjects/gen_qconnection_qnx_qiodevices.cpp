@@ -381,7 +381,7 @@ VirtualQQnxNativeIo* QQnxNativeIo_new(const QQnxNativeIo_VTable* vtbl, size_t vd
 	return _mem_ ? new (_mem_)VirtualQQnxNativeIo(vtbl) : nullptr;
 }
 
-VirtualQQnxNativeIo* QQnxNativeIo_new2(const QQnxNativeIo_VTable* vtbl, size_t vdata, QObject* parent) {
+VirtualQQnxNativeIo* QQnxNativeIo_new_parent(const QQnxNativeIo_VTable* vtbl, size_t vdata, QObject* parent) {
 	void* _mem_ = ::operator new(seaqt_aligned_sizeof<VirtualQQnxNativeIo>() + vdata, std::nothrow);
 	return _mem_ ? new (_mem_)VirtualQQnxNativeIo(vtbl, parent) : nullptr;
 }
@@ -402,7 +402,7 @@ int QQnxNativeIo_metacall(QQnxNativeIo* self, int param1, int param2, void** par
 	return self->qt_metacall(static_cast<QMetaObject::Call>(param1), static_cast<int>(param2), param3);
 }
 
-struct seaqt_string QQnxNativeIo_tr(const char* s) {
+struct seaqt_string QQnxNativeIo_tr_s(const char* s) {
 	QString _ret = QQnxNativeIo::tr(s);
 	// Convert QString from UTF-16 in C++ RAII memory to UTF-8 in manually-managed C memory
 	QByteArray _b = _ret.toUtf8();
@@ -417,7 +417,7 @@ bool QQnxNativeIo_connectToServer(QQnxNativeIo* self) {
 	return self->connectToServer();
 }
 
-bool QQnxNativeIo_connectToServerWithName(QQnxNativeIo* self, struct seaqt_string name) {
+bool QQnxNativeIo_connectToServer_name(QQnxNativeIo* self, struct seaqt_string name) {
 	QString name_QString = QString::fromUtf8(name.data, name.len);
 	return self->connectToServer(name_QString);
 }
@@ -522,11 +522,11 @@ void QQnxNativeIo_connect_disconnected(QQnxNativeIo* self, intptr_t slot, void (
 	});
 }
 
-void QQnxNativeIo_errorWithSocketError(QQnxNativeIo* self, int socketError) {
+void QQnxNativeIo_error_socketError(QQnxNativeIo* self, int socketError) {
 	self->error(static_cast<QAbstractSocket::SocketError>(socketError));
 }
 
-void QQnxNativeIo_connect_errorWithSocketError(QQnxNativeIo* self, intptr_t slot, void (*callback)(intptr_t, int), void (*release)(intptr_t)) {
+void QQnxNativeIo_connect_error_socketError(QQnxNativeIo* self, intptr_t slot, void (*callback)(intptr_t, int), void (*release)(intptr_t)) {
 	QQnxNativeIo::connect(self, static_cast<void (QQnxNativeIo::*)(QAbstractSocket::SocketError)>(&QQnxNativeIo::error), self, [callback, release = seaqt::release_callback{slot,release}](QAbstractSocket::SocketError socketError) {
 			QAbstractSocket::SocketError socketError_ret = socketError;
 			int sigval1 = static_cast<int>(socketError_ret);
@@ -546,7 +546,7 @@ void QQnxNativeIo_connect_stateChanged(QQnxNativeIo* self, intptr_t slot, void (
 	});
 }
 
-struct seaqt_string QQnxNativeIo_tr2(const char* s, const char* c) {
+struct seaqt_string QQnxNativeIo_tr_s_c(const char* s, const char* c) {
 	QString _ret = QQnxNativeIo::tr(s, c);
 	// Convert QString from UTF-16 in C++ RAII memory to UTF-8 in manually-managed C memory
 	QByteArray _b = _ret.toUtf8();
@@ -557,7 +557,7 @@ struct seaqt_string QQnxNativeIo_tr2(const char* s, const char* c) {
 	return _ms;
 }
 
-struct seaqt_string QQnxNativeIo_tr3(const char* s, const char* c, int n) {
+struct seaqt_string QQnxNativeIo_tr_s_c_n(const char* s, const char* c, int n) {
 	QString _ret = QQnxNativeIo::tr(s, c, static_cast<int>(n));
 	// Convert QString from UTF-16 in C++ RAII memory to UTF-8 in manually-managed C memory
 	QByteArray _b = _ret.toUtf8();
@@ -568,20 +568,20 @@ struct seaqt_string QQnxNativeIo_tr3(const char* s, const char* c, int n) {
 	return _ms;
 }
 
-bool QQnxNativeIo_connectToServerWithOpenMode(QQnxNativeIo* self, int openMode) {
+bool QQnxNativeIo_connectToServer_openMode(QQnxNativeIo* self, int openMode) {
 	return self->connectToServer(static_cast<QIODeviceBase::OpenMode>(openMode));
 }
 
-bool QQnxNativeIo_connectToServer2(QQnxNativeIo* self, struct seaqt_string name, int openMode) {
+bool QQnxNativeIo_connectToServer_name_openMode(QQnxNativeIo* self, struct seaqt_string name, int openMode) {
 	QString name_QString = QString::fromUtf8(name.data, name.len);
 	return self->connectToServer(name_QString, static_cast<QIODeviceBase::OpenMode>(openMode));
 }
 
-bool QQnxNativeIo_waitForConnectedWithMsecs(QQnxNativeIo* self, int msecs) {
+bool QQnxNativeIo_waitForConnected_msecs(QQnxNativeIo* self, int msecs) {
 	return self->waitForConnected(static_cast<int>(msecs));
 }
 
-bool QQnxNativeIo_waitForDisconnectedWithMsecs(QQnxNativeIo* self, int msecs) {
+bool QQnxNativeIo_waitForDisconnected_msecs(QQnxNativeIo* self, int msecs) {
 	return self->waitForDisconnected(static_cast<int>(msecs));
 }
 
@@ -1113,12 +1113,12 @@ public:
 	friend bool QIOQnxSource_protectedbase_isSignalConnected(const VirtualQIOQnxSource* self, QMetaMethod* signal);
 };
 
-VirtualQIOQnxSource* QIOQnxSource_new(const QIOQnxSource_VTable* vtbl, size_t vdata, int rcvid) {
+VirtualQIOQnxSource* QIOQnxSource_new_rcvid(const QIOQnxSource_VTable* vtbl, size_t vdata, int rcvid) {
 	void* _mem_ = ::operator new(seaqt_aligned_sizeof<VirtualQIOQnxSource>() + vdata, std::nothrow);
 	return _mem_ ? new (_mem_)VirtualQIOQnxSource(vtbl, static_cast<int>(rcvid)) : nullptr;
 }
 
-VirtualQIOQnxSource* QIOQnxSource_new2(const QIOQnxSource_VTable* vtbl, size_t vdata, int rcvid, QObject* parent) {
+VirtualQIOQnxSource* QIOQnxSource_new_rcvid_parent(const QIOQnxSource_VTable* vtbl, size_t vdata, int rcvid, QObject* parent) {
 	void* _mem_ = ::operator new(seaqt_aligned_sizeof<VirtualQIOQnxSource>() + vdata, std::nothrow);
 	return _mem_ ? new (_mem_)VirtualQIOQnxSource(vtbl, static_cast<int>(rcvid), parent) : nullptr;
 }
@@ -1139,7 +1139,7 @@ int QIOQnxSource_metacall(QIOQnxSource* self, int param1, int param2, void** par
 	return self->qt_metacall(static_cast<QMetaObject::Call>(param1), static_cast<int>(param2), param3);
 }
 
-struct seaqt_string QIOQnxSource_tr(const char* s) {
+struct seaqt_string QIOQnxSource_tr_s(const char* s) {
 	QString _ret = QIOQnxSource::tr(s);
 	// Convert QString from UTF-16 in C++ RAII memory to UTF-8 in manually-managed C memory
 	QByteArray _b = _ret.toUtf8();
@@ -1208,11 +1208,11 @@ void QIOQnxSource_connect_disconnected(QIOQnxSource* self, intptr_t slot, void (
 	});
 }
 
-void QIOQnxSource_errorWithSocketError(QIOQnxSource* self, int socketError) {
+void QIOQnxSource_error_socketError(QIOQnxSource* self, int socketError) {
 	self->error(static_cast<QAbstractSocket::SocketError>(socketError));
 }
 
-void QIOQnxSource_connect_errorWithSocketError(QIOQnxSource* self, intptr_t slot, void (*callback)(intptr_t, int), void (*release)(intptr_t)) {
+void QIOQnxSource_connect_error_socketError(QIOQnxSource* self, intptr_t slot, void (*callback)(intptr_t, int), void (*release)(intptr_t)) {
 	QIOQnxSource::connect(self, static_cast<void (QIOQnxSource::*)(QAbstractSocket::SocketError)>(&QIOQnxSource::error), self, [callback, release = seaqt::release_callback{slot,release}](QAbstractSocket::SocketError socketError) {
 			QAbstractSocket::SocketError socketError_ret = socketError;
 			int sigval1 = static_cast<int>(socketError_ret);
@@ -1232,7 +1232,7 @@ void QIOQnxSource_connect_stateChanged(QIOQnxSource* self, intptr_t slot, void (
 	});
 }
 
-struct seaqt_string QIOQnxSource_tr2(const char* s, const char* c) {
+struct seaqt_string QIOQnxSource_tr_s_c(const char* s, const char* c) {
 	QString _ret = QIOQnxSource::tr(s, c);
 	// Convert QString from UTF-16 in C++ RAII memory to UTF-8 in manually-managed C memory
 	QByteArray _b = _ret.toUtf8();
@@ -1243,7 +1243,7 @@ struct seaqt_string QIOQnxSource_tr2(const char* s, const char* c) {
 	return _ms;
 }
 
-struct seaqt_string QIOQnxSource_tr3(const char* s, const char* c, int n) {
+struct seaqt_string QIOQnxSource_tr_s_c_n(const char* s, const char* c, int n) {
 	QString _ret = QIOQnxSource::tr(s, c, static_cast<int>(n));
 	// Convert QString from UTF-16 in C++ RAII memory to UTF-8 in manually-managed C memory
 	QByteArray _b = _ret.toUtf8();
@@ -1254,11 +1254,11 @@ struct seaqt_string QIOQnxSource_tr3(const char* s, const char* c, int n) {
 	return _ms;
 }
 
-bool QIOQnxSource_waitForConnectedWithMsecs(QIOQnxSource* self, int msecs) {
+bool QIOQnxSource_waitForConnected_msecs(QIOQnxSource* self, int msecs) {
 	return self->waitForConnected(static_cast<int>(msecs));
 }
 
-bool QIOQnxSource_waitForDisconnectedWithMsecs(QIOQnxSource* self, int msecs) {
+bool QIOQnxSource_waitForDisconnected_msecs(QIOQnxSource* self, int msecs) {
 	return self->waitForDisconnected(static_cast<int>(msecs));
 }
 

@@ -37,15 +37,15 @@ typedef struct QVariant QVariant;
 #endif
 
 QRemoteObjectPendingCall* QRemoteObjectPendingCall_new();
-QRemoteObjectPendingCall* QRemoteObjectPendingCall_new2(QRemoteObjectPendingCall* other);
+QRemoteObjectPendingCall* QRemoteObjectPendingCall_new_from(QRemoteObjectPendingCall* from);
 
-void QRemoteObjectPendingCall_operatorAssign(QRemoteObjectPendingCall* self, QRemoteObjectPendingCall* other);
+void QRemoteObjectPendingCall_operatorAssign(QRemoteObjectPendingCall* self, QRemoteObjectPendingCall* from);
 QVariant* QRemoteObjectPendingCall_returnValue(const QRemoteObjectPendingCall* self);
 int QRemoteObjectPendingCall_error(const QRemoteObjectPendingCall* self);
 bool QRemoteObjectPendingCall_isFinished(const QRemoteObjectPendingCall* self);
 bool QRemoteObjectPendingCall_waitForFinished(QRemoteObjectPendingCall* self);
 QRemoteObjectPendingCall* QRemoteObjectPendingCall_fromCompletedCall(QVariant* returnValue);
-bool QRemoteObjectPendingCall_waitForFinishedWithTimeout(QRemoteObjectPendingCall* self, int timeout);
+bool QRemoteObjectPendingCall_waitForFinished_timeout(QRemoteObjectPendingCall* self, int timeout);
 
 void QRemoteObjectPendingCall_delete(QRemoteObjectPendingCall* self);
 
@@ -67,20 +67,20 @@ typedef struct QRemoteObjectPendingCallWatcher_VTable{
 void* QRemoteObjectPendingCallWatcher_vdata(VirtualQRemoteObjectPendingCallWatcher* self);
 VirtualQRemoteObjectPendingCallWatcher* vdata_QRemoteObjectPendingCallWatcher(void* vdata);
 
-VirtualQRemoteObjectPendingCallWatcher* QRemoteObjectPendingCallWatcher_new(const QRemoteObjectPendingCallWatcher_VTable* vtbl, size_t vdata, QRemoteObjectPendingCall* call);
-VirtualQRemoteObjectPendingCallWatcher* QRemoteObjectPendingCallWatcher_new2(const QRemoteObjectPendingCallWatcher_VTable* vtbl, size_t vdata, QRemoteObjectPendingCall* call, QObject* parent);
+VirtualQRemoteObjectPendingCallWatcher* QRemoteObjectPendingCallWatcher_new_call(const QRemoteObjectPendingCallWatcher_VTable* vtbl, size_t vdata, QRemoteObjectPendingCall* call);
+VirtualQRemoteObjectPendingCallWatcher* QRemoteObjectPendingCallWatcher_new_call_parent(const QRemoteObjectPendingCallWatcher_VTable* vtbl, size_t vdata, QRemoteObjectPendingCall* call, QObject* parent);
 
 void QRemoteObjectPendingCallWatcher_virtbase(QRemoteObjectPendingCallWatcher* src, QObject** outptr_QObject, QRemoteObjectPendingCall** outptr_QRemoteObjectPendingCall);
 QMetaObject* QRemoteObjectPendingCallWatcher_metaObject(const QRemoteObjectPendingCallWatcher* self);
 void* QRemoteObjectPendingCallWatcher_metacast(QRemoteObjectPendingCallWatcher* self, const char* param1);
 int QRemoteObjectPendingCallWatcher_metacall(QRemoteObjectPendingCallWatcher* self, int param1, int param2, void** param3);
-struct seaqt_string QRemoteObjectPendingCallWatcher_tr(const char* s);
+struct seaqt_string QRemoteObjectPendingCallWatcher_tr_s(const char* s);
 bool QRemoteObjectPendingCallWatcher_isFinished(const QRemoteObjectPendingCallWatcher* self);
 void QRemoteObjectPendingCallWatcher_waitForFinished(QRemoteObjectPendingCallWatcher* self);
 void QRemoteObjectPendingCallWatcher_finished(QRemoteObjectPendingCallWatcher* self, QRemoteObjectPendingCallWatcher* selfVal);
 void QRemoteObjectPendingCallWatcher_connect_finished(QRemoteObjectPendingCallWatcher* self, intptr_t slot, void (*callback)(intptr_t, QRemoteObjectPendingCallWatcher*), void (*release)(intptr_t));
-struct seaqt_string QRemoteObjectPendingCallWatcher_tr2(const char* s, const char* c);
-struct seaqt_string QRemoteObjectPendingCallWatcher_tr3(const char* s, const char* c, int n);
+struct seaqt_string QRemoteObjectPendingCallWatcher_tr_s_c(const char* s, const char* c);
+struct seaqt_string QRemoteObjectPendingCallWatcher_tr_s_c_n(const char* s, const char* c, int n);
 
 QMetaObject* QRemoteObjectPendingCallWatcher_virtualbase_metaObject(const VirtualQRemoteObjectPendingCallWatcher* self);
 void* QRemoteObjectPendingCallWatcher_virtualbase_metacast(VirtualQRemoteObjectPendingCallWatcher* self, const char* param1);

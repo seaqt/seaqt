@@ -52,8 +52,8 @@ typedef struct QtROIoDeviceBase_VTable{
 	QMetaObject* (*metaObject)(const VirtualQtROIoDeviceBase* self);
 	void* (*metacast)(VirtualQtROIoDeviceBase* self, const char* param1);
 	int (*metacall)(VirtualQtROIoDeviceBase* self, int param1, int param2, void** param3);
-	void (*write)(VirtualQtROIoDeviceBase* self, struct seaqt_string data);
-	void (*write2)(VirtualQtROIoDeviceBase* self, struct seaqt_string data, long long param2);
+	void (*write_QByteArray)(VirtualQtROIoDeviceBase* self, struct seaqt_string data);
+	void (*write_QByteArray_qint64)(VirtualQtROIoDeviceBase* self, struct seaqt_string data, long long param2);
 	bool (*isOpen)(const VirtualQtROIoDeviceBase* self);
 	void (*close)(VirtualQtROIoDeviceBase* self);
 	long long (*bytesAvailable)(const VirtualQtROIoDeviceBase* self);
@@ -73,16 +73,16 @@ void* QtROIoDeviceBase_vdata(VirtualQtROIoDeviceBase* self);
 VirtualQtROIoDeviceBase* vdata_QtROIoDeviceBase(void* vdata);
 
 VirtualQtROIoDeviceBase* QtROIoDeviceBase_new(const QtROIoDeviceBase_VTable* vtbl, size_t vdata);
-VirtualQtROIoDeviceBase* QtROIoDeviceBase_new2(const QtROIoDeviceBase_VTable* vtbl, size_t vdata, QObject* parent);
+VirtualQtROIoDeviceBase* QtROIoDeviceBase_new_parent(const QtROIoDeviceBase_VTable* vtbl, size_t vdata, QObject* parent);
 
 void QtROIoDeviceBase_virtbase(QtROIoDeviceBase* src, QObject** outptr_QObject);
 QMetaObject* QtROIoDeviceBase_metaObject(const QtROIoDeviceBase* self);
 void* QtROIoDeviceBase_metacast(QtROIoDeviceBase* self, const char* param1);
 int QtROIoDeviceBase_metacall(QtROIoDeviceBase* self, int param1, int param2, void** param3);
-struct seaqt_string QtROIoDeviceBase_tr(const char* s);
+struct seaqt_string QtROIoDeviceBase_tr_s(const char* s);
 bool QtROIoDeviceBase_read(QtROIoDeviceBase* self, int* param1, struct seaqt_string param2);
-void QtROIoDeviceBase_write(QtROIoDeviceBase* self, struct seaqt_string data);
-void QtROIoDeviceBase_write2(QtROIoDeviceBase* self, struct seaqt_string data, long long param2);
+void QtROIoDeviceBase_write_QByteArray(QtROIoDeviceBase* self, struct seaqt_string data);
+void QtROIoDeviceBase_write_QByteArray_qint64(QtROIoDeviceBase* self, struct seaqt_string data, long long param2);
 bool QtROIoDeviceBase_isOpen(const QtROIoDeviceBase* self);
 void QtROIoDeviceBase_close(QtROIoDeviceBase* self);
 long long QtROIoDeviceBase_bytesAvailable(const QtROIoDeviceBase* self);
@@ -98,14 +98,14 @@ void QtROIoDeviceBase_disconnected(QtROIoDeviceBase* self);
 void QtROIoDeviceBase_connect_disconnected(QtROIoDeviceBase* self, intptr_t slot, void (*callback)(intptr_t), void (*release)(intptr_t));
 struct seaqt_string QtROIoDeviceBase_deviceType(const QtROIoDeviceBase* self);
 void QtROIoDeviceBase_doClose(QtROIoDeviceBase* self);
-struct seaqt_string QtROIoDeviceBase_tr2(const char* s, const char* c);
-struct seaqt_string QtROIoDeviceBase_tr3(const char* s, const char* c, int n);
+struct seaqt_string QtROIoDeviceBase_tr_s_c(const char* s, const char* c);
+struct seaqt_string QtROIoDeviceBase_tr_s_c_n(const char* s, const char* c, int n);
 
 QMetaObject* QtROIoDeviceBase_virtualbase_metaObject(const VirtualQtROIoDeviceBase* self);
 void* QtROIoDeviceBase_virtualbase_metacast(VirtualQtROIoDeviceBase* self, const char* param1);
 int QtROIoDeviceBase_virtualbase_metacall(VirtualQtROIoDeviceBase* self, int param1, int param2, void** param3);
-void QtROIoDeviceBase_virtualbase_write(VirtualQtROIoDeviceBase* self, struct seaqt_string data);
-void QtROIoDeviceBase_virtualbase_write2(VirtualQtROIoDeviceBase* self, struct seaqt_string data, long long param2);
+void QtROIoDeviceBase_virtualbase_write_QByteArray(VirtualQtROIoDeviceBase* self, struct seaqt_string data);
+void QtROIoDeviceBase_virtualbase_write_QByteArray_qint64(VirtualQtROIoDeviceBase* self, struct seaqt_string data, long long param2);
 bool QtROIoDeviceBase_virtualbase_isOpen(const VirtualQtROIoDeviceBase* self);
 void QtROIoDeviceBase_virtualbase_close(VirtualQtROIoDeviceBase* self);
 long long QtROIoDeviceBase_virtualbase_bytesAvailable(const VirtualQtROIoDeviceBase* self);
@@ -135,7 +135,7 @@ typedef struct QtROServerIoDevice_VTable{
 	void* (*metacast)(VirtualQtROServerIoDevice* self, const char* param1);
 	int (*metacall)(VirtualQtROServerIoDevice* self, int param1, int param2, void** param3);
 	struct seaqt_string (*deviceType)(const VirtualQtROServerIoDevice* self);
-	void (*write)(VirtualQtROServerIoDevice* self, struct seaqt_string data);
+	void (*write_QByteArray)(VirtualQtROServerIoDevice* self, struct seaqt_string data);
 	bool (*isOpen)(const VirtualQtROServerIoDevice* self);
 	void (*close)(VirtualQtROServerIoDevice* self);
 	long long (*bytesAvailable)(const VirtualQtROServerIoDevice* self);
@@ -154,22 +154,22 @@ void* QtROServerIoDevice_vdata(VirtualQtROServerIoDevice* self);
 VirtualQtROServerIoDevice* vdata_QtROServerIoDevice(void* vdata);
 
 VirtualQtROServerIoDevice* QtROServerIoDevice_new(const QtROServerIoDevice_VTable* vtbl, size_t vdata);
-VirtualQtROServerIoDevice* QtROServerIoDevice_new2(const QtROServerIoDevice_VTable* vtbl, size_t vdata, QObject* parent);
+VirtualQtROServerIoDevice* QtROServerIoDevice_new_parent(const QtROServerIoDevice_VTable* vtbl, size_t vdata, QObject* parent);
 
 void QtROServerIoDevice_virtbase(QtROServerIoDevice* src, QtROIoDeviceBase** outptr_QtROIoDeviceBase);
 QMetaObject* QtROServerIoDevice_metaObject(const QtROServerIoDevice* self);
 void* QtROServerIoDevice_metacast(QtROServerIoDevice* self, const char* param1);
 int QtROServerIoDevice_metacall(QtROServerIoDevice* self, int param1, int param2, void** param3);
-struct seaqt_string QtROServerIoDevice_tr(const char* s);
+struct seaqt_string QtROServerIoDevice_tr_s(const char* s);
 struct seaqt_string QtROServerIoDevice_deviceType(const QtROServerIoDevice* self);
-struct seaqt_string QtROServerIoDevice_tr2(const char* s, const char* c);
-struct seaqt_string QtROServerIoDevice_tr3(const char* s, const char* c, int n);
+struct seaqt_string QtROServerIoDevice_tr_s_c(const char* s, const char* c);
+struct seaqt_string QtROServerIoDevice_tr_s_c_n(const char* s, const char* c, int n);
 
 QMetaObject* QtROServerIoDevice_virtualbase_metaObject(const VirtualQtROServerIoDevice* self);
 void* QtROServerIoDevice_virtualbase_metacast(VirtualQtROServerIoDevice* self, const char* param1);
 int QtROServerIoDevice_virtualbase_metacall(VirtualQtROServerIoDevice* self, int param1, int param2, void** param3);
 struct seaqt_string QtROServerIoDevice_virtualbase_deviceType(const VirtualQtROServerIoDevice* self);
-void QtROServerIoDevice_virtualbase_write(VirtualQtROServerIoDevice* self, struct seaqt_string data);
+void QtROServerIoDevice_virtualbase_write_QByteArray(VirtualQtROServerIoDevice* self, struct seaqt_string data);
 bool QtROServerIoDevice_virtualbase_isOpen(const VirtualQtROServerIoDevice* self);
 void QtROServerIoDevice_virtualbase_close(VirtualQtROServerIoDevice* self);
 long long QtROServerIoDevice_virtualbase_bytesAvailable(const VirtualQtROServerIoDevice* self);
@@ -216,13 +216,13 @@ void* QConnectionAbstractServer_vdata(VirtualQConnectionAbstractServer* self);
 VirtualQConnectionAbstractServer* vdata_QConnectionAbstractServer(void* vdata);
 
 VirtualQConnectionAbstractServer* QConnectionAbstractServer_new(const QConnectionAbstractServer_VTable* vtbl, size_t vdata);
-VirtualQConnectionAbstractServer* QConnectionAbstractServer_new2(const QConnectionAbstractServer_VTable* vtbl, size_t vdata, QObject* parent);
+VirtualQConnectionAbstractServer* QConnectionAbstractServer_new_parent(const QConnectionAbstractServer_VTable* vtbl, size_t vdata, QObject* parent);
 
 void QConnectionAbstractServer_virtbase(QConnectionAbstractServer* src, QObject** outptr_QObject);
 QMetaObject* QConnectionAbstractServer_metaObject(const QConnectionAbstractServer* self);
 void* QConnectionAbstractServer_metacast(QConnectionAbstractServer* self, const char* param1);
 int QConnectionAbstractServer_metacall(QConnectionAbstractServer* self, int param1, int param2, void** param3);
-struct seaqt_string QConnectionAbstractServer_tr(const char* s);
+struct seaqt_string QConnectionAbstractServer_tr_s(const char* s);
 bool QConnectionAbstractServer_hasPendingConnections(const QConnectionAbstractServer* self);
 QtROServerIoDevice* QConnectionAbstractServer_nextPendingConnection(QConnectionAbstractServer* self);
 QUrl* QConnectionAbstractServer_address(const QConnectionAbstractServer* self);
@@ -232,8 +232,8 @@ void QConnectionAbstractServer_close(QConnectionAbstractServer* self);
 QtROServerIoDevice* QConnectionAbstractServer_configureNewConnection(QConnectionAbstractServer* self);
 void QConnectionAbstractServer_newConnection(QConnectionAbstractServer* self);
 void QConnectionAbstractServer_connect_newConnection(QConnectionAbstractServer* self, intptr_t slot, void (*callback)(intptr_t), void (*release)(intptr_t));
-struct seaqt_string QConnectionAbstractServer_tr2(const char* s, const char* c);
-struct seaqt_string QConnectionAbstractServer_tr3(const char* s, const char* c, int n);
+struct seaqt_string QConnectionAbstractServer_tr_s_c(const char* s, const char* c);
+struct seaqt_string QConnectionAbstractServer_tr_s_c_n(const char* s, const char* c, int n);
 
 QMetaObject* QConnectionAbstractServer_virtualbase_metaObject(const VirtualQConnectionAbstractServer* self);
 void* QConnectionAbstractServer_virtualbase_metacast(VirtualQConnectionAbstractServer* self, const char* param1);
@@ -269,7 +269,7 @@ typedef struct QtROClientIoDevice_VTable{
 	void (*connectToServer)(VirtualQtROClientIoDevice* self);
 	void (*doDisconnectFromServer)(VirtualQtROClientIoDevice* self);
 	struct seaqt_string (*deviceType)(const VirtualQtROClientIoDevice* self);
-	void (*write)(VirtualQtROClientIoDevice* self, struct seaqt_string data);
+	void (*write_QByteArray)(VirtualQtROClientIoDevice* self, struct seaqt_string data);
 	bool (*isOpen)(const VirtualQtROClientIoDevice* self);
 	void (*close)(VirtualQtROClientIoDevice* self);
 	long long (*bytesAvailable)(const VirtualQtROClientIoDevice* self);
@@ -288,13 +288,13 @@ void* QtROClientIoDevice_vdata(VirtualQtROClientIoDevice* self);
 VirtualQtROClientIoDevice* vdata_QtROClientIoDevice(void* vdata);
 
 VirtualQtROClientIoDevice* QtROClientIoDevice_new(const QtROClientIoDevice_VTable* vtbl, size_t vdata);
-VirtualQtROClientIoDevice* QtROClientIoDevice_new2(const QtROClientIoDevice_VTable* vtbl, size_t vdata, QObject* parent);
+VirtualQtROClientIoDevice* QtROClientIoDevice_new_parent(const QtROClientIoDevice_VTable* vtbl, size_t vdata, QObject* parent);
 
 void QtROClientIoDevice_virtbase(QtROClientIoDevice* src, QtROIoDeviceBase** outptr_QtROIoDeviceBase);
 QMetaObject* QtROClientIoDevice_metaObject(const QtROClientIoDevice* self);
 void* QtROClientIoDevice_metacast(QtROClientIoDevice* self, const char* param1);
 int QtROClientIoDevice_metacall(QtROClientIoDevice* self, int param1, int param2, void** param3);
-struct seaqt_string QtROClientIoDevice_tr(const char* s);
+struct seaqt_string QtROClientIoDevice_tr_s(const char* s);
 void QtROClientIoDevice_disconnectFromServer(QtROClientIoDevice* self);
 void QtROClientIoDevice_connectToServer(QtROClientIoDevice* self);
 QUrl* QtROClientIoDevice_url(const QtROClientIoDevice* self);
@@ -302,8 +302,8 @@ void QtROClientIoDevice_shouldReconnect(QtROClientIoDevice* self, QtROClientIoDe
 void QtROClientIoDevice_connect_shouldReconnect(QtROClientIoDevice* self, intptr_t slot, void (*callback)(intptr_t, QtROClientIoDevice*), void (*release)(intptr_t));
 void QtROClientIoDevice_doDisconnectFromServer(QtROClientIoDevice* self);
 struct seaqt_string QtROClientIoDevice_deviceType(const QtROClientIoDevice* self);
-struct seaqt_string QtROClientIoDevice_tr2(const char* s, const char* c);
-struct seaqt_string QtROClientIoDevice_tr3(const char* s, const char* c, int n);
+struct seaqt_string QtROClientIoDevice_tr_s_c(const char* s, const char* c);
+struct seaqt_string QtROClientIoDevice_tr_s_c_n(const char* s, const char* c, int n);
 
 QMetaObject* QtROClientIoDevice_virtualbase_metaObject(const VirtualQtROClientIoDevice* self);
 void* QtROClientIoDevice_virtualbase_metacast(VirtualQtROClientIoDevice* self, const char* param1);
@@ -311,7 +311,7 @@ int QtROClientIoDevice_virtualbase_metacall(VirtualQtROClientIoDevice* self, int
 void QtROClientIoDevice_virtualbase_connectToServer(VirtualQtROClientIoDevice* self);
 void QtROClientIoDevice_virtualbase_doDisconnectFromServer(VirtualQtROClientIoDevice* self);
 struct seaqt_string QtROClientIoDevice_virtualbase_deviceType(const VirtualQtROClientIoDevice* self);
-void QtROClientIoDevice_virtualbase_write(VirtualQtROClientIoDevice* self, struct seaqt_string data);
+void QtROClientIoDevice_virtualbase_write_QByteArray(VirtualQtROClientIoDevice* self, struct seaqt_string data);
 bool QtROClientIoDevice_virtualbase_isOpen(const VirtualQtROClientIoDevice* self);
 void QtROClientIoDevice_virtualbase_close(VirtualQtROClientIoDevice* self);
 long long QtROClientIoDevice_virtualbase_bytesAvailable(const VirtualQtROClientIoDevice* self);
@@ -334,23 +334,23 @@ bool QtROClientIoDevice_protectedbase_isSignalConnected(const VirtualQtROClientI
 const QMetaObject* QtROClientIoDevice_staticMetaObject();
 void QtROClientIoDevice_delete(QtROClientIoDevice* self);
 
-QtROServerFactory* QtROServerFactory_new(QtROServerFactory* param1);
+QtROServerFactory* QtROServerFactory_new(QtROServerFactory* from);
 
 QtROServerFactory* QtROServerFactory_instance();
-QConnectionAbstractServer* QtROServerFactory_create(QtROServerFactory* self, QUrl* url);
+QConnectionAbstractServer* QtROServerFactory_create_url(QtROServerFactory* self, QUrl* url);
 bool QtROServerFactory_isValid(QtROServerFactory* self, QUrl* url);
-void QtROServerFactory_operatorAssign(QtROServerFactory* self, QtROServerFactory* param1);
-QConnectionAbstractServer* QtROServerFactory_create2(QtROServerFactory* self, QUrl* url, QObject* parent);
+void QtROServerFactory_operatorAssign(QtROServerFactory* self, QtROServerFactory* from);
+QConnectionAbstractServer* QtROServerFactory_create_url_parent(QtROServerFactory* self, QUrl* url, QObject* parent);
 
 void QtROServerFactory_delete(QtROServerFactory* self);
 
-QtROClientFactory* QtROClientFactory_new(QtROClientFactory* param1);
+QtROClientFactory* QtROClientFactory_new(QtROClientFactory* from);
 
 QtROClientFactory* QtROClientFactory_instance();
-QtROClientIoDevice* QtROClientFactory_create(QtROClientFactory* self, QUrl* url);
+QtROClientIoDevice* QtROClientFactory_create_url(QtROClientFactory* self, QUrl* url);
 bool QtROClientFactory_isValid(QtROClientFactory* self, QUrl* url);
-void QtROClientFactory_operatorAssign(QtROClientFactory* self, QtROClientFactory* param1);
-QtROClientIoDevice* QtROClientFactory_create2(QtROClientFactory* self, QUrl* url, QObject* parent);
+void QtROClientFactory_operatorAssign(QtROClientFactory* self, QtROClientFactory* from);
+QtROClientIoDevice* QtROClientFactory_create_url_parent(QtROClientFactory* self, QUrl* url, QObject* parent);
 
 void QtROClientFactory_delete(QtROClientFactory* self);
 

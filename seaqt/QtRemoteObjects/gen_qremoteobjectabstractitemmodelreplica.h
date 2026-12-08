@@ -42,9 +42,9 @@ void QAbstractItemModelReplica_virtbase(QAbstractItemModelReplica* src, QAbstrac
 QMetaObject* QAbstractItemModelReplica_metaObject(const QAbstractItemModelReplica* self);
 void* QAbstractItemModelReplica_metacast(QAbstractItemModelReplica* self, const char* param1);
 int QAbstractItemModelReplica_metacall(QAbstractItemModelReplica* self, int param1, int param2, void** param3);
-struct seaqt_string QAbstractItemModelReplica_tr(const char* s);
+struct seaqt_string QAbstractItemModelReplica_tr_s(const char* s);
 QItemSelectionModel* QAbstractItemModelReplica_selectionModel(const QAbstractItemModelReplica* self);
-QVariant* QAbstractItemModelReplica_data(const QAbstractItemModelReplica* self, QModelIndex* index);
+QVariant* QAbstractItemModelReplica_data_index(const QAbstractItemModelReplica* self, QModelIndex* index);
 void QAbstractItemModelReplica_multiData(const QAbstractItemModelReplica* self, QModelIndex* index, QModelRoleDataSpan* roleDataSpan);
 bool QAbstractItemModelReplica_setData(QAbstractItemModelReplica* self, QModelIndex* index, QVariant* value, int role);
 QModelIndex* QAbstractItemModelReplica_parent(const QAbstractItemModelReplica* self, QModelIndex* index);
@@ -62,9 +62,9 @@ size_t QAbstractItemModelReplica_rootCacheSize(const QAbstractItemModelReplica* 
 void QAbstractItemModelReplica_setRootCacheSize(QAbstractItemModelReplica* self, size_t rootCacheSize);
 void QAbstractItemModelReplica_initialized(QAbstractItemModelReplica* self);
 void QAbstractItemModelReplica_connect_initialized(QAbstractItemModelReplica* self, intptr_t slot, void (*callback)(intptr_t), void (*release)(intptr_t));
-struct seaqt_string QAbstractItemModelReplica_tr2(const char* s, const char* c);
-struct seaqt_string QAbstractItemModelReplica_tr3(const char* s, const char* c, int n);
-QVariant* QAbstractItemModelReplica_data2(const QAbstractItemModelReplica* self, QModelIndex* index, int role);
+struct seaqt_string QAbstractItemModelReplica_tr_s_c(const char* s, const char* c);
+struct seaqt_string QAbstractItemModelReplica_tr_s_c_n(const char* s, const char* c, int n);
+QVariant* QAbstractItemModelReplica_data_index_role(const QAbstractItemModelReplica* self, QModelIndex* index, int role);
 
 const QMetaObject* QAbstractItemModelReplica_staticMetaObject();
 void QAbstractItemModelReplica_delete(QAbstractItemModelReplica* self);

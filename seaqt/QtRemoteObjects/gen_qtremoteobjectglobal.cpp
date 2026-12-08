@@ -20,13 +20,13 @@ QRemoteObjectSourceLocationInfo* QRemoteObjectSourceLocationInfo_new() {
 	return new (std::nothrow) QRemoteObjectSourceLocationInfo();
 }
 
-QRemoteObjectSourceLocationInfo* QRemoteObjectSourceLocationInfo_new2(struct seaqt_string typeName_, QUrl* hostUrl_) {
+QRemoteObjectSourceLocationInfo* QRemoteObjectSourceLocationInfo_new_typeName__hostUrl_(struct seaqt_string typeName_, QUrl* hostUrl_) {
 	QString typeName__QString = QString::fromUtf8(typeName_.data, typeName_.len);
 	return new (std::nothrow) QRemoteObjectSourceLocationInfo(typeName__QString, *hostUrl_);
 }
 
-QRemoteObjectSourceLocationInfo* QRemoteObjectSourceLocationInfo_new3(QRemoteObjectSourceLocationInfo* param1) {
-	return new (std::nothrow) QRemoteObjectSourceLocationInfo(*param1);
+QRemoteObjectSourceLocationInfo* QRemoteObjectSourceLocationInfo_new_from(QRemoteObjectSourceLocationInfo* from) {
+	return new (std::nothrow) QRemoteObjectSourceLocationInfo(*from);
 }
 
 bool QRemoteObjectSourceLocationInfo_operatorEqual(const QRemoteObjectSourceLocationInfo* self, QRemoteObjectSourceLocationInfo* other) {
@@ -61,8 +61,8 @@ void QRemoteObjectSourceLocationInfo_setHostUrl(QRemoteObjectSourceLocationInfo*
 	self->hostUrl = *hostUrl;
 }
 
-void QRemoteObjectSourceLocationInfo_operatorAssign(QRemoteObjectSourceLocationInfo* self, QRemoteObjectSourceLocationInfo* param1) {
-	self->operator=(*param1);
+void QRemoteObjectSourceLocationInfo_operatorAssign(QRemoteObjectSourceLocationInfo* self, QRemoteObjectSourceLocationInfo* from) {
+	self->operator=(*from);
 }
 
 void QRemoteObjectSourceLocationInfo_delete(QRemoteObjectSourceLocationInfo* self) {

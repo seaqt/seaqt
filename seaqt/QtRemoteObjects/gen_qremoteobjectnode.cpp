@@ -250,7 +250,7 @@ VirtualQRemoteObjectAbstractPersistedStore* QRemoteObjectAbstractPersistedStore_
 	return _mem_ ? new (_mem_)VirtualQRemoteObjectAbstractPersistedStore(vtbl) : nullptr;
 }
 
-VirtualQRemoteObjectAbstractPersistedStore* QRemoteObjectAbstractPersistedStore_new2(const QRemoteObjectAbstractPersistedStore_VTable* vtbl, size_t vdata, QObject* parent) {
+VirtualQRemoteObjectAbstractPersistedStore* QRemoteObjectAbstractPersistedStore_new_parent(const QRemoteObjectAbstractPersistedStore_VTable* vtbl, size_t vdata, QObject* parent) {
 	void* _mem_ = ::operator new(seaqt_aligned_sizeof<VirtualQRemoteObjectAbstractPersistedStore>() + vdata, std::nothrow);
 	return _mem_ ? new (_mem_)VirtualQRemoteObjectAbstractPersistedStore(vtbl, parent) : nullptr;
 }
@@ -271,7 +271,7 @@ int QRemoteObjectAbstractPersistedStore_metacall(QRemoteObjectAbstractPersistedS
 	return self->qt_metacall(static_cast<QMetaObject::Call>(param1), static_cast<int>(param2), param3);
 }
 
-struct seaqt_string QRemoteObjectAbstractPersistedStore_tr(const char* s) {
+struct seaqt_string QRemoteObjectAbstractPersistedStore_tr_s(const char* s) {
 	QString _ret = QRemoteObjectAbstractPersistedStore::tr(s);
 	// Convert QString from UTF-16 in C++ RAII memory to UTF-8 in manually-managed C memory
 	QByteArray _b = _ret.toUtf8();
@@ -309,7 +309,7 @@ struct seaqt_array /* of QVariant* */  QRemoteObjectAbstractPersistedStore_resto
 	return _out;
 }
 
-struct seaqt_string QRemoteObjectAbstractPersistedStore_tr2(const char* s, const char* c) {
+struct seaqt_string QRemoteObjectAbstractPersistedStore_tr_s_c(const char* s, const char* c) {
 	QString _ret = QRemoteObjectAbstractPersistedStore::tr(s, c);
 	// Convert QString from UTF-16 in C++ RAII memory to UTF-8 in manually-managed C memory
 	QByteArray _b = _ret.toUtf8();
@@ -320,7 +320,7 @@ struct seaqt_string QRemoteObjectAbstractPersistedStore_tr2(const char* s, const
 	return _ms;
 }
 
-struct seaqt_string QRemoteObjectAbstractPersistedStore_tr3(const char* s, const char* c, int n) {
+struct seaqt_string QRemoteObjectAbstractPersistedStore_tr_s_c_n(const char* s, const char* c, int n) {
 	QString _ret = QRemoteObjectAbstractPersistedStore::tr(s, c, static_cast<int>(n));
 	// Convert QString from UTF-16 in C++ RAII memory to UTF-8 in manually-managed C memory
 	QByteArray _b = _ret.toUtf8();
@@ -591,17 +591,17 @@ VirtualQRemoteObjectNode* QRemoteObjectNode_new(const QRemoteObjectNode_VTable* 
 	return _mem_ ? new (_mem_)VirtualQRemoteObjectNode(vtbl) : nullptr;
 }
 
-VirtualQRemoteObjectNode* QRemoteObjectNode_new2(const QRemoteObjectNode_VTable* vtbl, size_t vdata, QUrl* registryAddress) {
+VirtualQRemoteObjectNode* QRemoteObjectNode_new_registryAddress(const QRemoteObjectNode_VTable* vtbl, size_t vdata, QUrl* registryAddress) {
 	void* _mem_ = ::operator new(seaqt_aligned_sizeof<VirtualQRemoteObjectNode>() + vdata, std::nothrow);
 	return _mem_ ? new (_mem_)VirtualQRemoteObjectNode(vtbl, *registryAddress) : nullptr;
 }
 
-VirtualQRemoteObjectNode* QRemoteObjectNode_new3(const QRemoteObjectNode_VTable* vtbl, size_t vdata, QObject* parent) {
+VirtualQRemoteObjectNode* QRemoteObjectNode_new_parent(const QRemoteObjectNode_VTable* vtbl, size_t vdata, QObject* parent) {
 	void* _mem_ = ::operator new(seaqt_aligned_sizeof<VirtualQRemoteObjectNode>() + vdata, std::nothrow);
 	return _mem_ ? new (_mem_)VirtualQRemoteObjectNode(vtbl, parent) : nullptr;
 }
 
-VirtualQRemoteObjectNode* QRemoteObjectNode_new4(const QRemoteObjectNode_VTable* vtbl, size_t vdata, QUrl* registryAddress, QObject* parent) {
+VirtualQRemoteObjectNode* QRemoteObjectNode_new_registryAddress_parent(const QRemoteObjectNode_VTable* vtbl, size_t vdata, QUrl* registryAddress, QObject* parent) {
 	void* _mem_ = ::operator new(seaqt_aligned_sizeof<VirtualQRemoteObjectNode>() + vdata, std::nothrow);
 	return _mem_ ? new (_mem_)VirtualQRemoteObjectNode(vtbl, *registryAddress, parent) : nullptr;
 }
@@ -622,7 +622,7 @@ int QRemoteObjectNode_metacall(QRemoteObjectNode* self, int param1, int param2, 
 	return self->qt_metacall(static_cast<QMetaObject::Call>(param1), static_cast<int>(param2), param3);
 }
 
-struct seaqt_string QRemoteObjectNode_tr(const char* s) {
+struct seaqt_string QRemoteObjectNode_tr_s(const char* s) {
 	QString _ret = QRemoteObjectNode::tr(s);
 	// Convert QString from UTF-16 in C++ RAII memory to UTF-8 in manually-managed C memory
 	QByteArray _b = _ret.toUtf8();
@@ -651,7 +651,7 @@ QRemoteObjectDynamicReplica* QRemoteObjectNode_acquireDynamic(QRemoteObjectNode*
 	return self->acquireDynamic(name_QString);
 }
 
-QAbstractItemModelReplica* QRemoteObjectNode_acquireModel(QRemoteObjectNode* self, struct seaqt_string name) {
+QAbstractItemModelReplica* QRemoteObjectNode_acquireModel_name(QRemoteObjectNode* self, struct seaqt_string name) {
 	QString name_QString = QString::fromUtf8(name.data, name.len);
 	return self->acquireModel(name_QString);
 }
@@ -784,7 +784,7 @@ void QRemoteObjectNode_connect_heartbeatIntervalChanged(QRemoteObjectNode* self,
 	});
 }
 
-struct seaqt_string QRemoteObjectNode_tr2(const char* s, const char* c) {
+struct seaqt_string QRemoteObjectNode_tr_s_c(const char* s, const char* c) {
 	QString _ret = QRemoteObjectNode::tr(s, c);
 	// Convert QString from UTF-16 in C++ RAII memory to UTF-8 in manually-managed C memory
 	QByteArray _b = _ret.toUtf8();
@@ -795,7 +795,7 @@ struct seaqt_string QRemoteObjectNode_tr2(const char* s, const char* c) {
 	return _ms;
 }
 
-struct seaqt_string QRemoteObjectNode_tr3(const char* s, const char* c, int n) {
+struct seaqt_string QRemoteObjectNode_tr_s_c_n(const char* s, const char* c, int n) {
 	QString _ret = QRemoteObjectNode::tr(s, c, static_cast<int>(n));
 	// Convert QString from UTF-16 in C++ RAII memory to UTF-8 in manually-managed C memory
 	QByteArray _b = _ret.toUtf8();
@@ -806,12 +806,12 @@ struct seaqt_string QRemoteObjectNode_tr3(const char* s, const char* c, int n) {
 	return _ms;
 }
 
-QAbstractItemModelReplica* QRemoteObjectNode_acquireModel2(QRemoteObjectNode* self, struct seaqt_string name, int action) {
+QAbstractItemModelReplica* QRemoteObjectNode_acquireModel_name_action(QRemoteObjectNode* self, struct seaqt_string name, int action) {
 	QString name_QString = QString::fromUtf8(name.data, name.len);
 	return self->acquireModel(name_QString, static_cast<QtRemoteObjects::InitialAction>(action));
 }
 
-QAbstractItemModelReplica* QRemoteObjectNode_acquireModel3(QRemoteObjectNode* self, struct seaqt_string name, int action, struct seaqt_array /* of int */  rolesHint) {
+QAbstractItemModelReplica* QRemoteObjectNode_acquireModel_name_action_rolesHint(QRemoteObjectNode* self, struct seaqt_string name, int action, struct seaqt_array /* of int */  rolesHint) {
 	QString name_QString = QString::fromUtf8(name.data, name.len);
 	QList<int> rolesHint_QList;
 	rolesHint_QList.reserve(rolesHint.len);
@@ -822,7 +822,7 @@ QAbstractItemModelReplica* QRemoteObjectNode_acquireModel3(QRemoteObjectNode* se
 	return self->acquireModel(name_QString, static_cast<QtRemoteObjects::InitialAction>(action), rolesHint_QList);
 }
 
-bool QRemoteObjectNode_waitForRegistryWithTimeout(QRemoteObjectNode* self, int timeout) {
+bool QRemoteObjectNode_waitForRegistry_timeout(QRemoteObjectNode* self, int timeout) {
 	return self->waitForRegistry(static_cast<int>(timeout));
 }
 
@@ -927,7 +927,7 @@ int QRemoteObjectHostBase_metacall(QRemoteObjectHostBase* self, int param1, int 
 	return self->qt_metacall(static_cast<QMetaObject::Call>(param1), static_cast<int>(param2), param3);
 }
 
-struct seaqt_string QRemoteObjectHostBase_tr(const char* s) {
+struct seaqt_string QRemoteObjectHostBase_tr_s(const char* s) {
 	QString _ret = QRemoteObjectHostBase::tr(s);
 	// Convert QString from UTF-16 in C++ RAII memory to UTF-8 in manually-managed C memory
 	QByteArray _b = _ret.toUtf8();
@@ -943,11 +943,11 @@ void QRemoteObjectHostBase_setName(QRemoteObjectHostBase* self, struct seaqt_str
 	self->setName(name_QString);
 }
 
-bool QRemoteObjectHostBase_enableRemoting(QRemoteObjectHostBase* self, QObject* object) {
+bool QRemoteObjectHostBase_enableRemoting_object(QRemoteObjectHostBase* self, QObject* object) {
 	return self->enableRemoting(object);
 }
 
-bool QRemoteObjectHostBase_enableRemoting2(QRemoteObjectHostBase* self, QAbstractItemModel* model, struct seaqt_string name, struct seaqt_array /* of int */  roles) {
+bool QRemoteObjectHostBase_enableRemoting_model_name_roles(QRemoteObjectHostBase* self, QAbstractItemModel* model, struct seaqt_string name, struct seaqt_array /* of int */  roles) {
 	QString name_QString = QString::fromUtf8(name.data, name.len);
 	QList<int> roles_QList;
 	roles_QList.reserve(roles.len);
@@ -966,7 +966,7 @@ void QRemoteObjectHostBase_addHostSideConnection(QRemoteObjectHostBase* self, QI
 	self->addHostSideConnection(ioDevice);
 }
 
-bool QRemoteObjectHostBase_proxy(QRemoteObjectHostBase* self, QUrl* registryUrl) {
+bool QRemoteObjectHostBase_proxy_registryUrl(QRemoteObjectHostBase* self, QUrl* registryUrl) {
 	return self->proxy(*registryUrl);
 }
 
@@ -974,7 +974,7 @@ bool QRemoteObjectHostBase_reverseProxy(QRemoteObjectHostBase* self) {
 	return self->reverseProxy();
 }
 
-struct seaqt_string QRemoteObjectHostBase_tr2(const char* s, const char* c) {
+struct seaqt_string QRemoteObjectHostBase_tr_s_c(const char* s, const char* c) {
 	QString _ret = QRemoteObjectHostBase::tr(s, c);
 	// Convert QString from UTF-16 in C++ RAII memory to UTF-8 in manually-managed C memory
 	QByteArray _b = _ret.toUtf8();
@@ -985,7 +985,7 @@ struct seaqt_string QRemoteObjectHostBase_tr2(const char* s, const char* c) {
 	return _ms;
 }
 
-struct seaqt_string QRemoteObjectHostBase_tr3(const char* s, const char* c, int n) {
+struct seaqt_string QRemoteObjectHostBase_tr_s_c_n(const char* s, const char* c, int n) {
 	QString _ret = QRemoteObjectHostBase::tr(s, c, static_cast<int>(n));
 	// Convert QString from UTF-16 in C++ RAII memory to UTF-8 in manually-managed C memory
 	QByteArray _b = _ret.toUtf8();
@@ -996,12 +996,12 @@ struct seaqt_string QRemoteObjectHostBase_tr3(const char* s, const char* c, int 
 	return _ms;
 }
 
-bool QRemoteObjectHostBase_enableRemoting3(QRemoteObjectHostBase* self, QObject* object, struct seaqt_string name) {
+bool QRemoteObjectHostBase_enableRemoting_object_name(QRemoteObjectHostBase* self, QObject* object, struct seaqt_string name) {
 	QString name_QString = QString::fromUtf8(name.data, name.len);
 	return self->enableRemoting(object, name_QString);
 }
 
-bool QRemoteObjectHostBase_enableRemoting4(QRemoteObjectHostBase* self, QAbstractItemModel* model, struct seaqt_string name, struct seaqt_array /* of int */  roles, QItemSelectionModel* selectionModel) {
+bool QRemoteObjectHostBase_enableRemoting_model_name_roles_selectionModel(QRemoteObjectHostBase* self, QAbstractItemModel* model, struct seaqt_string name, struct seaqt_array /* of int */  roles, QItemSelectionModel* selectionModel) {
 	QString name_QString = QString::fromUtf8(name.data, name.len);
 	QList<int> roles_QList;
 	roles_QList.reserve(roles.len);
@@ -1012,7 +1012,7 @@ bool QRemoteObjectHostBase_enableRemoting4(QRemoteObjectHostBase* self, QAbstrac
 	return self->enableRemoting(model, name_QString, roles_QList, selectionModel);
 }
 
-bool QRemoteObjectHostBase_proxy2(QRemoteObjectHostBase* self, QUrl* registryUrl, QUrl* hostUrl) {
+bool QRemoteObjectHostBase_proxy_registryUrl_hostUrl(QRemoteObjectHostBase* self, QUrl* registryUrl, QUrl* hostUrl) {
 	return self->proxy(*registryUrl, *hostUrl);
 }
 
@@ -1239,32 +1239,32 @@ VirtualQRemoteObjectHost* QRemoteObjectHost_new(const QRemoteObjectHost_VTable* 
 	return _mem_ ? new (_mem_)VirtualQRemoteObjectHost(vtbl) : nullptr;
 }
 
-VirtualQRemoteObjectHost* QRemoteObjectHost_new2(const QRemoteObjectHost_VTable* vtbl, size_t vdata, QUrl* address) {
+VirtualQRemoteObjectHost* QRemoteObjectHost_new_address(const QRemoteObjectHost_VTable* vtbl, size_t vdata, QUrl* address) {
 	void* _mem_ = ::operator new(seaqt_aligned_sizeof<VirtualQRemoteObjectHost>() + vdata, std::nothrow);
 	return _mem_ ? new (_mem_)VirtualQRemoteObjectHost(vtbl, *address) : nullptr;
 }
 
-VirtualQRemoteObjectHost* QRemoteObjectHost_new3(const QRemoteObjectHost_VTable* vtbl, size_t vdata, QUrl* address, QObject* parent) {
+VirtualQRemoteObjectHost* QRemoteObjectHost_new_address_parent(const QRemoteObjectHost_VTable* vtbl, size_t vdata, QUrl* address, QObject* parent) {
 	void* _mem_ = ::operator new(seaqt_aligned_sizeof<VirtualQRemoteObjectHost>() + vdata, std::nothrow);
 	return _mem_ ? new (_mem_)VirtualQRemoteObjectHost(vtbl, *address, parent) : nullptr;
 }
 
-VirtualQRemoteObjectHost* QRemoteObjectHost_new4(const QRemoteObjectHost_VTable* vtbl, size_t vdata, QObject* parent) {
+VirtualQRemoteObjectHost* QRemoteObjectHost_new_parent(const QRemoteObjectHost_VTable* vtbl, size_t vdata, QObject* parent) {
 	void* _mem_ = ::operator new(seaqt_aligned_sizeof<VirtualQRemoteObjectHost>() + vdata, std::nothrow);
 	return _mem_ ? new (_mem_)VirtualQRemoteObjectHost(vtbl, parent) : nullptr;
 }
 
-VirtualQRemoteObjectHost* QRemoteObjectHost_new5(const QRemoteObjectHost_VTable* vtbl, size_t vdata, QUrl* address, QUrl* registryAddress) {
+VirtualQRemoteObjectHost* QRemoteObjectHost_new_address_registryAddress(const QRemoteObjectHost_VTable* vtbl, size_t vdata, QUrl* address, QUrl* registryAddress) {
 	void* _mem_ = ::operator new(seaqt_aligned_sizeof<VirtualQRemoteObjectHost>() + vdata, std::nothrow);
 	return _mem_ ? new (_mem_)VirtualQRemoteObjectHost(vtbl, *address, *registryAddress) : nullptr;
 }
 
-VirtualQRemoteObjectHost* QRemoteObjectHost_new6(const QRemoteObjectHost_VTable* vtbl, size_t vdata, QUrl* address, QUrl* registryAddress, int allowedSchemas) {
+VirtualQRemoteObjectHost* QRemoteObjectHost_new_address_registryAddress_allowedSchemas(const QRemoteObjectHost_VTable* vtbl, size_t vdata, QUrl* address, QUrl* registryAddress, int allowedSchemas) {
 	void* _mem_ = ::operator new(seaqt_aligned_sizeof<VirtualQRemoteObjectHost>() + vdata, std::nothrow);
 	return _mem_ ? new (_mem_)VirtualQRemoteObjectHost(vtbl, *address, *registryAddress, static_cast<QRemoteObjectHostBase::AllowedSchemas>(allowedSchemas)) : nullptr;
 }
 
-VirtualQRemoteObjectHost* QRemoteObjectHost_new7(const QRemoteObjectHost_VTable* vtbl, size_t vdata, QUrl* address, QUrl* registryAddress, int allowedSchemas, QObject* parent) {
+VirtualQRemoteObjectHost* QRemoteObjectHost_new_address_registryAddress_allowedSchemas_parent(const QRemoteObjectHost_VTable* vtbl, size_t vdata, QUrl* address, QUrl* registryAddress, int allowedSchemas, QObject* parent) {
 	void* _mem_ = ::operator new(seaqt_aligned_sizeof<VirtualQRemoteObjectHost>() + vdata, std::nothrow);
 	return _mem_ ? new (_mem_)VirtualQRemoteObjectHost(vtbl, *address, *registryAddress, static_cast<QRemoteObjectHostBase::AllowedSchemas>(allowedSchemas), parent) : nullptr;
 }
@@ -1285,7 +1285,7 @@ int QRemoteObjectHost_metacall(QRemoteObjectHost* self, int param1, int param2, 
 	return self->qt_metacall(static_cast<QMetaObject::Call>(param1), static_cast<int>(param2), param3);
 }
 
-struct seaqt_string QRemoteObjectHost_tr(const char* s) {
+struct seaqt_string QRemoteObjectHost_tr_s(const char* s) {
 	QString _ret = QRemoteObjectHost::tr(s);
 	// Convert QString from UTF-16 in C++ RAII memory to UTF-8 in manually-managed C memory
 	QByteArray _b = _ret.toUtf8();
@@ -1314,7 +1314,7 @@ void QRemoteObjectHost_connect_hostUrlChanged(QRemoteObjectHost* self, intptr_t 
 	});
 }
 
-struct seaqt_string QRemoteObjectHost_tr2(const char* s, const char* c) {
+struct seaqt_string QRemoteObjectHost_tr_s_c(const char* s, const char* c) {
 	QString _ret = QRemoteObjectHost::tr(s, c);
 	// Convert QString from UTF-16 in C++ RAII memory to UTF-8 in manually-managed C memory
 	QByteArray _b = _ret.toUtf8();
@@ -1325,7 +1325,7 @@ struct seaqt_string QRemoteObjectHost_tr2(const char* s, const char* c) {
 	return _ms;
 }
 
-struct seaqt_string QRemoteObjectHost_tr3(const char* s, const char* c, int n) {
+struct seaqt_string QRemoteObjectHost_tr_s_c_n(const char* s, const char* c, int n) {
 	QString _ret = QRemoteObjectHost::tr(s, c, static_cast<int>(n));
 	// Convert QString from UTF-16 in C++ RAII memory to UTF-8 in manually-managed C memory
 	QByteArray _b = _ret.toUtf8();
@@ -1645,12 +1645,12 @@ VirtualQRemoteObjectRegistryHost* QRemoteObjectRegistryHost_new(const QRemoteObj
 	return _mem_ ? new (_mem_)VirtualQRemoteObjectRegistryHost(vtbl) : nullptr;
 }
 
-VirtualQRemoteObjectRegistryHost* QRemoteObjectRegistryHost_new2(const QRemoteObjectRegistryHost_VTable* vtbl, size_t vdata, QUrl* registryAddress) {
+VirtualQRemoteObjectRegistryHost* QRemoteObjectRegistryHost_new_registryAddress(const QRemoteObjectRegistryHost_VTable* vtbl, size_t vdata, QUrl* registryAddress) {
 	void* _mem_ = ::operator new(seaqt_aligned_sizeof<VirtualQRemoteObjectRegistryHost>() + vdata, std::nothrow);
 	return _mem_ ? new (_mem_)VirtualQRemoteObjectRegistryHost(vtbl, *registryAddress) : nullptr;
 }
 
-VirtualQRemoteObjectRegistryHost* QRemoteObjectRegistryHost_new3(const QRemoteObjectRegistryHost_VTable* vtbl, size_t vdata, QUrl* registryAddress, QObject* parent) {
+VirtualQRemoteObjectRegistryHost* QRemoteObjectRegistryHost_new_registryAddress_parent(const QRemoteObjectRegistryHost_VTable* vtbl, size_t vdata, QUrl* registryAddress, QObject* parent) {
 	void* _mem_ = ::operator new(seaqt_aligned_sizeof<VirtualQRemoteObjectRegistryHost>() + vdata, std::nothrow);
 	return _mem_ ? new (_mem_)VirtualQRemoteObjectRegistryHost(vtbl, *registryAddress, parent) : nullptr;
 }
@@ -1671,7 +1671,7 @@ int QRemoteObjectRegistryHost_metacall(QRemoteObjectRegistryHost* self, int para
 	return self->qt_metacall(static_cast<QMetaObject::Call>(param1), static_cast<int>(param2), param3);
 }
 
-struct seaqt_string QRemoteObjectRegistryHost_tr(const char* s) {
+struct seaqt_string QRemoteObjectRegistryHost_tr_s(const char* s) {
 	QString _ret = QRemoteObjectRegistryHost::tr(s);
 	// Convert QString from UTF-16 in C++ RAII memory to UTF-8 in manually-managed C memory
 	QByteArray _b = _ret.toUtf8();
@@ -1686,7 +1686,7 @@ bool QRemoteObjectRegistryHost_setRegistryUrl(QRemoteObjectRegistryHost* self, Q
 	return self->setRegistryUrl(*registryUrl);
 }
 
-struct seaqt_string QRemoteObjectRegistryHost_tr2(const char* s, const char* c) {
+struct seaqt_string QRemoteObjectRegistryHost_tr_s_c(const char* s, const char* c) {
 	QString _ret = QRemoteObjectRegistryHost::tr(s, c);
 	// Convert QString from UTF-16 in C++ RAII memory to UTF-8 in manually-managed C memory
 	QByteArray _b = _ret.toUtf8();
@@ -1697,7 +1697,7 @@ struct seaqt_string QRemoteObjectRegistryHost_tr2(const char* s, const char* c) 
 	return _ms;
 }
 
-struct seaqt_string QRemoteObjectRegistryHost_tr3(const char* s, const char* c, int n) {
+struct seaqt_string QRemoteObjectRegistryHost_tr_s_c_n(const char* s, const char* c, int n) {
 	QString _ret = QRemoteObjectRegistryHost::tr(s, c, static_cast<int>(n));
 	// Convert QString from UTF-16 in C++ RAII memory to UTF-8 in manually-managed C memory
 	QByteArray _b = _ret.toUtf8();

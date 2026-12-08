@@ -36,7 +36,7 @@ void QRemoteObjectReplica_virtbase(QRemoteObjectReplica* src, QObject** outptr_Q
 QMetaObject* QRemoteObjectReplica_metaObject(const QRemoteObjectReplica* self);
 void* QRemoteObjectReplica_metacast(QRemoteObjectReplica* self, const char* param1);
 int QRemoteObjectReplica_metacall(QRemoteObjectReplica* self, int param1, int param2, void** param3);
-struct seaqt_string QRemoteObjectReplica_tr(const char* s);
+struct seaqt_string QRemoteObjectReplica_tr_s(const char* s);
 bool QRemoteObjectReplica_isReplicaValid(const QRemoteObjectReplica* self);
 bool QRemoteObjectReplica_waitForSource(QRemoteObjectReplica* self);
 bool QRemoteObjectReplica_isInitialized(const QRemoteObjectReplica* self);
@@ -50,9 +50,9 @@ void QRemoteObjectReplica_connect_notified(QRemoteObjectReplica* self, intptr_t 
 void QRemoteObjectReplica_stateChanged(QRemoteObjectReplica* self, int state, int oldState);
 void QRemoteObjectReplica_connect_stateChanged(QRemoteObjectReplica* self, intptr_t slot, void (*callback)(intptr_t, int, int), void (*release)(intptr_t));
 void QRemoteObjectReplica_initialize(QRemoteObjectReplica* self);
-struct seaqt_string QRemoteObjectReplica_tr2(const char* s, const char* c);
-struct seaqt_string QRemoteObjectReplica_tr3(const char* s, const char* c, int n);
-bool QRemoteObjectReplica_waitForSourceWithTimeout(QRemoteObjectReplica* self, int timeout);
+struct seaqt_string QRemoteObjectReplica_tr_s_c(const char* s, const char* c);
+struct seaqt_string QRemoteObjectReplica_tr_s_c_n(const char* s, const char* c, int n);
+bool QRemoteObjectReplica_waitForSource_timeout(QRemoteObjectReplica* self, int timeout);
 
 const QMetaObject* QRemoteObjectReplica_staticMetaObject();
 void QRemoteObjectReplica_delete(QRemoteObjectReplica* self);

@@ -43,7 +43,7 @@ int QAbstractItemModelReplica_metacall(QAbstractItemModelReplica* self, int para
 	return self->qt_metacall(static_cast<QMetaObject::Call>(param1), static_cast<int>(param2), param3);
 }
 
-struct seaqt_string QAbstractItemModelReplica_tr(const char* s) {
+struct seaqt_string QAbstractItemModelReplica_tr_s(const char* s) {
 	QString _ret = QAbstractItemModelReplica::tr(s);
 	// Convert QString from UTF-16 in C++ RAII memory to UTF-8 in manually-managed C memory
 	QByteArray _b = _ret.toUtf8();
@@ -58,7 +58,7 @@ QItemSelectionModel* QAbstractItemModelReplica_selectionModel(const QAbstractIte
 	return self->selectionModel();
 }
 
-QVariant* QAbstractItemModelReplica_data(const QAbstractItemModelReplica* self, QModelIndex* index) {
+QVariant* QAbstractItemModelReplica_data_index(const QAbstractItemModelReplica* self, QModelIndex* index) {
 	return new QVariant(self->data(*index));
 }
 
@@ -161,7 +161,7 @@ void QAbstractItemModelReplica_connect_initialized(QAbstractItemModelReplica* se
 	});
 }
 
-struct seaqt_string QAbstractItemModelReplica_tr2(const char* s, const char* c) {
+struct seaqt_string QAbstractItemModelReplica_tr_s_c(const char* s, const char* c) {
 	QString _ret = QAbstractItemModelReplica::tr(s, c);
 	// Convert QString from UTF-16 in C++ RAII memory to UTF-8 in manually-managed C memory
 	QByteArray _b = _ret.toUtf8();
@@ -172,7 +172,7 @@ struct seaqt_string QAbstractItemModelReplica_tr2(const char* s, const char* c) 
 	return _ms;
 }
 
-struct seaqt_string QAbstractItemModelReplica_tr3(const char* s, const char* c, int n) {
+struct seaqt_string QAbstractItemModelReplica_tr_s_c_n(const char* s, const char* c, int n) {
 	QString _ret = QAbstractItemModelReplica::tr(s, c, static_cast<int>(n));
 	// Convert QString from UTF-16 in C++ RAII memory to UTF-8 in manually-managed C memory
 	QByteArray _b = _ret.toUtf8();
@@ -183,7 +183,7 @@ struct seaqt_string QAbstractItemModelReplica_tr3(const char* s, const char* c, 
 	return _ms;
 }
 
-QVariant* QAbstractItemModelReplica_data2(const QAbstractItemModelReplica* self, QModelIndex* index, int role) {
+QVariant* QAbstractItemModelReplica_data_index_role(const QAbstractItemModelReplica* self, QModelIndex* index, int role) {
 	return new QVariant(self->data(*index, static_cast<int>(role)));
 }
 

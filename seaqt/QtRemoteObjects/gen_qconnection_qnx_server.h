@@ -51,13 +51,13 @@ void* QQnxNativeServer_vdata(VirtualQQnxNativeServer* self);
 VirtualQQnxNativeServer* vdata_QQnxNativeServer(void* vdata);
 
 VirtualQQnxNativeServer* QQnxNativeServer_new(const QQnxNativeServer_VTable* vtbl, size_t vdata);
-VirtualQQnxNativeServer* QQnxNativeServer_new2(const QQnxNativeServer_VTable* vtbl, size_t vdata, QObject* parent);
+VirtualQQnxNativeServer* QQnxNativeServer_new_parent(const QQnxNativeServer_VTable* vtbl, size_t vdata, QObject* parent);
 
 void QQnxNativeServer_virtbase(QQnxNativeServer* src, QObject** outptr_QObject);
 QMetaObject* QQnxNativeServer_metaObject(const QQnxNativeServer* self);
 void* QQnxNativeServer_metacast(QQnxNativeServer* self, const char* param1);
 int QQnxNativeServer_metacall(QQnxNativeServer* self, int param1, int param2, void** param3);
-struct seaqt_string QQnxNativeServer_tr(const char* s);
+struct seaqt_string QQnxNativeServer_tr_s(const char* s);
 void QQnxNativeServer_newConnection(QQnxNativeServer* self);
 void QQnxNativeServer_connect_newConnection(QQnxNativeServer* self, intptr_t slot, void (*callback)(intptr_t), void (*release)(intptr_t));
 void QQnxNativeServer_close(QQnxNativeServer* self);
@@ -66,10 +66,10 @@ bool QQnxNativeServer_isListening(const QQnxNativeServer* self);
 bool QQnxNativeServer_listen(QQnxNativeServer* self, struct seaqt_string name);
 struct seaqt_string QQnxNativeServer_serverName(const QQnxNativeServer* self);
 bool QQnxNativeServer_waitForNewConnection(QQnxNativeServer* self);
-struct seaqt_string QQnxNativeServer_tr2(const char* s, const char* c);
-struct seaqt_string QQnxNativeServer_tr3(const char* s, const char* c, int n);
-bool QQnxNativeServer_waitForNewConnectionWithMsec(QQnxNativeServer* self, int msec);
-bool QQnxNativeServer_waitForNewConnection2(QQnxNativeServer* self, int msec, bool* timedOut);
+struct seaqt_string QQnxNativeServer_tr_s_c(const char* s, const char* c);
+struct seaqt_string QQnxNativeServer_tr_s_c_n(const char* s, const char* c, int n);
+bool QQnxNativeServer_waitForNewConnection_msec(QQnxNativeServer* self, int msec);
+bool QQnxNativeServer_waitForNewConnection_msec_timedOut(QQnxNativeServer* self, int msec, bool* timedOut);
 
 QMetaObject* QQnxNativeServer_virtualbase_metaObject(const VirtualQQnxNativeServer* self);
 void* QQnxNativeServer_virtualbase_metacast(VirtualQQnxNativeServer* self, const char* param1);

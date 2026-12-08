@@ -27,12 +27,12 @@ QRemoteObjectPendingCall* QRemoteObjectPendingCall_new() {
 	return new (std::nothrow) QRemoteObjectPendingCall();
 }
 
-QRemoteObjectPendingCall* QRemoteObjectPendingCall_new2(QRemoteObjectPendingCall* other) {
-	return new (std::nothrow) QRemoteObjectPendingCall(*other);
+QRemoteObjectPendingCall* QRemoteObjectPendingCall_new_from(QRemoteObjectPendingCall* from) {
+	return new (std::nothrow) QRemoteObjectPendingCall(*from);
 }
 
-void QRemoteObjectPendingCall_operatorAssign(QRemoteObjectPendingCall* self, QRemoteObjectPendingCall* other) {
-	self->operator=(*other);
+void QRemoteObjectPendingCall_operatorAssign(QRemoteObjectPendingCall* self, QRemoteObjectPendingCall* from) {
+	self->operator=(*from);
 }
 
 QVariant* QRemoteObjectPendingCall_returnValue(const QRemoteObjectPendingCall* self) {
@@ -56,7 +56,7 @@ QRemoteObjectPendingCall* QRemoteObjectPendingCall_fromCompletedCall(QVariant* r
 	return new QRemoteObjectPendingCall(QRemoteObjectPendingCall::fromCompletedCall(*returnValue));
 }
 
-bool QRemoteObjectPendingCall_waitForFinishedWithTimeout(QRemoteObjectPendingCall* self, int timeout) {
+bool QRemoteObjectPendingCall_waitForFinished_timeout(QRemoteObjectPendingCall* self, int timeout) {
 	return self->waitForFinished(static_cast<int>(timeout));
 }
 
@@ -210,12 +210,12 @@ public:
 	friend bool QRemoteObjectPendingCallWatcher_protectedbase_isSignalConnected(const VirtualQRemoteObjectPendingCallWatcher* self, QMetaMethod* signal);
 };
 
-VirtualQRemoteObjectPendingCallWatcher* QRemoteObjectPendingCallWatcher_new(const QRemoteObjectPendingCallWatcher_VTable* vtbl, size_t vdata, QRemoteObjectPendingCall* call) {
+VirtualQRemoteObjectPendingCallWatcher* QRemoteObjectPendingCallWatcher_new_call(const QRemoteObjectPendingCallWatcher_VTable* vtbl, size_t vdata, QRemoteObjectPendingCall* call) {
 	void* _mem_ = ::operator new(seaqt_aligned_sizeof<VirtualQRemoteObjectPendingCallWatcher>() + vdata, std::nothrow);
 	return _mem_ ? new (_mem_)VirtualQRemoteObjectPendingCallWatcher(vtbl, *call) : nullptr;
 }
 
-VirtualQRemoteObjectPendingCallWatcher* QRemoteObjectPendingCallWatcher_new2(const QRemoteObjectPendingCallWatcher_VTable* vtbl, size_t vdata, QRemoteObjectPendingCall* call, QObject* parent) {
+VirtualQRemoteObjectPendingCallWatcher* QRemoteObjectPendingCallWatcher_new_call_parent(const QRemoteObjectPendingCallWatcher_VTable* vtbl, size_t vdata, QRemoteObjectPendingCall* call, QObject* parent) {
 	void* _mem_ = ::operator new(seaqt_aligned_sizeof<VirtualQRemoteObjectPendingCallWatcher>() + vdata, std::nothrow);
 	return _mem_ ? new (_mem_)VirtualQRemoteObjectPendingCallWatcher(vtbl, *call, parent) : nullptr;
 }
@@ -237,7 +237,7 @@ int QRemoteObjectPendingCallWatcher_metacall(QRemoteObjectPendingCallWatcher* se
 	return self->qt_metacall(static_cast<QMetaObject::Call>(param1), static_cast<int>(param2), param3);
 }
 
-struct seaqt_string QRemoteObjectPendingCallWatcher_tr(const char* s) {
+struct seaqt_string QRemoteObjectPendingCallWatcher_tr_s(const char* s) {
 	QString _ret = QRemoteObjectPendingCallWatcher::tr(s);
 	// Convert QString from UTF-16 in C++ RAII memory to UTF-8 in manually-managed C memory
 	QByteArray _b = _ret.toUtf8();
@@ -267,7 +267,7 @@ void QRemoteObjectPendingCallWatcher_connect_finished(QRemoteObjectPendingCallWa
 	});
 }
 
-struct seaqt_string QRemoteObjectPendingCallWatcher_tr2(const char* s, const char* c) {
+struct seaqt_string QRemoteObjectPendingCallWatcher_tr_s_c(const char* s, const char* c) {
 	QString _ret = QRemoteObjectPendingCallWatcher::tr(s, c);
 	// Convert QString from UTF-16 in C++ RAII memory to UTF-8 in manually-managed C memory
 	QByteArray _b = _ret.toUtf8();
@@ -278,7 +278,7 @@ struct seaqt_string QRemoteObjectPendingCallWatcher_tr2(const char* s, const cha
 	return _ms;
 }
 
-struct seaqt_string QRemoteObjectPendingCallWatcher_tr3(const char* s, const char* c, int n) {
+struct seaqt_string QRemoteObjectPendingCallWatcher_tr_s_c_n(const char* s, const char* c, int n) {
 	QString _ret = QRemoteObjectPendingCallWatcher::tr(s, c, static_cast<int>(n));
 	// Convert QString from UTF-16 in C++ RAII memory to UTF-8 in manually-managed C memory
 	QByteArray _b = _ret.toUtf8();

@@ -23,8 +23,8 @@ typedef struct QUrl QUrl;
 #endif
 
 QRemoteObjectSourceLocationInfo* QRemoteObjectSourceLocationInfo_new();
-QRemoteObjectSourceLocationInfo* QRemoteObjectSourceLocationInfo_new2(struct seaqt_string typeName_, QUrl* hostUrl_);
-QRemoteObjectSourceLocationInfo* QRemoteObjectSourceLocationInfo_new3(QRemoteObjectSourceLocationInfo* param1);
+QRemoteObjectSourceLocationInfo* QRemoteObjectSourceLocationInfo_new_typeName__hostUrl_(struct seaqt_string typeName_, QUrl* hostUrl_);
+QRemoteObjectSourceLocationInfo* QRemoteObjectSourceLocationInfo_new_from(QRemoteObjectSourceLocationInfo* from);
 
 bool QRemoteObjectSourceLocationInfo_operatorEqual(const QRemoteObjectSourceLocationInfo* self, QRemoteObjectSourceLocationInfo* other);
 bool QRemoteObjectSourceLocationInfo_operatorNotEqual(const QRemoteObjectSourceLocationInfo* self, QRemoteObjectSourceLocationInfo* other);
@@ -32,7 +32,7 @@ struct seaqt_string QRemoteObjectSourceLocationInfo_typeName(const QRemoteObject
 void QRemoteObjectSourceLocationInfo_setTypeName(QRemoteObjectSourceLocationInfo* self, struct seaqt_string typeName);
 QUrl* QRemoteObjectSourceLocationInfo_hostUrl(const QRemoteObjectSourceLocationInfo* self);
 void QRemoteObjectSourceLocationInfo_setHostUrl(QRemoteObjectSourceLocationInfo* self, QUrl* hostUrl);
-void QRemoteObjectSourceLocationInfo_operatorAssign(QRemoteObjectSourceLocationInfo* self, QRemoteObjectSourceLocationInfo* param1);
+void QRemoteObjectSourceLocationInfo_operatorAssign(QRemoteObjectSourceLocationInfo* self, QRemoteObjectSourceLocationInfo* from);
 
 void QRemoteObjectSourceLocationInfo_delete(QRemoteObjectSourceLocationInfo* self);
 

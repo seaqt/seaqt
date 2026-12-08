@@ -57,17 +57,17 @@ void* QRemoteObjectSettingsStore_vdata(VirtualQRemoteObjectSettingsStore* self);
 VirtualQRemoteObjectSettingsStore* vdata_QRemoteObjectSettingsStore(void* vdata);
 
 VirtualQRemoteObjectSettingsStore* QRemoteObjectSettingsStore_new(const QRemoteObjectSettingsStore_VTable* vtbl, size_t vdata);
-VirtualQRemoteObjectSettingsStore* QRemoteObjectSettingsStore_new2(const QRemoteObjectSettingsStore_VTable* vtbl, size_t vdata, QObject* parent);
+VirtualQRemoteObjectSettingsStore* QRemoteObjectSettingsStore_new_parent(const QRemoteObjectSettingsStore_VTable* vtbl, size_t vdata, QObject* parent);
 
 void QRemoteObjectSettingsStore_virtbase(QRemoteObjectSettingsStore* src, QRemoteObjectAbstractPersistedStore** outptr_QRemoteObjectAbstractPersistedStore);
 QMetaObject* QRemoteObjectSettingsStore_metaObject(const QRemoteObjectSettingsStore* self);
 void* QRemoteObjectSettingsStore_metacast(QRemoteObjectSettingsStore* self, const char* param1);
 int QRemoteObjectSettingsStore_metacall(QRemoteObjectSettingsStore* self, int param1, int param2, void** param3);
-struct seaqt_string QRemoteObjectSettingsStore_tr(const char* s);
+struct seaqt_string QRemoteObjectSettingsStore_tr_s(const char* s);
 void QRemoteObjectSettingsStore_saveProperties(QRemoteObjectSettingsStore* self, struct seaqt_string repName, struct seaqt_string repSig, struct seaqt_array /* of QVariant* */  values);
 struct seaqt_array /* of QVariant* */  QRemoteObjectSettingsStore_restoreProperties(QRemoteObjectSettingsStore* self, struct seaqt_string repName, struct seaqt_string repSig);
-struct seaqt_string QRemoteObjectSettingsStore_tr2(const char* s, const char* c);
-struct seaqt_string QRemoteObjectSettingsStore_tr3(const char* s, const char* c, int n);
+struct seaqt_string QRemoteObjectSettingsStore_tr_s_c(const char* s, const char* c);
+struct seaqt_string QRemoteObjectSettingsStore_tr_s_c_n(const char* s, const char* c, int n);
 
 QMetaObject* QRemoteObjectSettingsStore_virtualbase_metaObject(const VirtualQRemoteObjectSettingsStore* self);
 void* QRemoteObjectSettingsStore_virtualbase_metacast(VirtualQRemoteObjectSettingsStore* self, const char* param1);

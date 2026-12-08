@@ -81,7 +81,7 @@ public:
 	friend int QtROIoDeviceBase_virtualbase_metacall(VirtualQtROIoDeviceBase* self, int param1, int param2, void** param3);
 
 	virtual void write(const QByteArray& data) override {
-		if (vtbl->write == 0) {
+		if (vtbl->write_QByteArray == 0) {
 			QtROIoDeviceBase::write(data);
 			return;
 		}
@@ -92,13 +92,13 @@ public:
 		data_ms.data = static_cast<char*>(malloc(data_ms.len));
 		memcpy(data_ms.data, data_qb.data(), data_ms.len);
 		struct seaqt_string sigval1 = data_ms;
-		vtbl->write(this, sigval1);
+		vtbl->write_QByteArray(this, sigval1);
 	}
 
-	friend void QtROIoDeviceBase_virtualbase_write(VirtualQtROIoDeviceBase* self, struct seaqt_string data);
+	friend void QtROIoDeviceBase_virtualbase_write_QByteArray(VirtualQtROIoDeviceBase* self, struct seaqt_string data);
 
 	virtual void write(const QByteArray& data, qint64 param2) override {
-		if (vtbl->write2 == 0) {
+		if (vtbl->write_QByteArray_qint64 == 0) {
 			QtROIoDeviceBase::write(data, param2);
 			return;
 		}
@@ -111,10 +111,10 @@ public:
 		struct seaqt_string sigval1 = data_ms;
 		qint64 param2_ret = param2;
 		long long sigval2 = static_cast<long long>(param2_ret);
-		vtbl->write2(this, sigval1, sigval2);
+		vtbl->write_QByteArray_qint64(this, sigval1, sigval2);
 	}
 
-	friend void QtROIoDeviceBase_virtualbase_write2(VirtualQtROIoDeviceBase* self, struct seaqt_string data, long long param2);
+	friend void QtROIoDeviceBase_virtualbase_write_QByteArray_qint64(VirtualQtROIoDeviceBase* self, struct seaqt_string data, long long param2);
 
 	virtual bool isOpen() const override {
 		if (vtbl->isOpen == 0) {
@@ -278,7 +278,7 @@ VirtualQtROIoDeviceBase* QtROIoDeviceBase_new(const QtROIoDeviceBase_VTable* vtb
 	return _mem_ ? new (_mem_)VirtualQtROIoDeviceBase(vtbl) : nullptr;
 }
 
-VirtualQtROIoDeviceBase* QtROIoDeviceBase_new2(const QtROIoDeviceBase_VTable* vtbl, size_t vdata, QObject* parent) {
+VirtualQtROIoDeviceBase* QtROIoDeviceBase_new_parent(const QtROIoDeviceBase_VTable* vtbl, size_t vdata, QObject* parent) {
 	void* _mem_ = ::operator new(seaqt_aligned_sizeof<VirtualQtROIoDeviceBase>() + vdata, std::nothrow);
 	return _mem_ ? new (_mem_)VirtualQtROIoDeviceBase(vtbl, parent) : nullptr;
 }
@@ -299,7 +299,7 @@ int QtROIoDeviceBase_metacall(QtROIoDeviceBase* self, int param1, int param2, vo
 	return self->qt_metacall(static_cast<QMetaObject::Call>(param1), static_cast<int>(param2), param3);
 }
 
-struct seaqt_string QtROIoDeviceBase_tr(const char* s) {
+struct seaqt_string QtROIoDeviceBase_tr_s(const char* s) {
 	QString _ret = QtROIoDeviceBase::tr(s);
 	// Convert QString from UTF-16 in C++ RAII memory to UTF-8 in manually-managed C memory
 	QByteArray _b = _ret.toUtf8();
@@ -315,12 +315,12 @@ bool QtROIoDeviceBase_read(QtROIoDeviceBase* self, int* param1, struct seaqt_str
 	return self->read((QtRemoteObjects::QRemoteObjectPacketTypeEnum&)(*param1), param2_QString);
 }
 
-void QtROIoDeviceBase_write(QtROIoDeviceBase* self, struct seaqt_string data) {
+void QtROIoDeviceBase_write_QByteArray(QtROIoDeviceBase* self, struct seaqt_string data) {
 	QByteArray data_QByteArray(data.data, data.len);
 	self->write(data_QByteArray);
 }
 
-void QtROIoDeviceBase_write2(QtROIoDeviceBase* self, struct seaqt_string data, long long param2) {
+void QtROIoDeviceBase_write_QByteArray_qint64(QtROIoDeviceBase* self, struct seaqt_string data, long long param2) {
 	QByteArray data_QByteArray(data.data, data.len);
 	self->write(data_QByteArray, static_cast<qint64>(param2));
 }
@@ -402,7 +402,7 @@ void QtROIoDeviceBase_connect_disconnected(QtROIoDeviceBase* self, intptr_t slot
 	});
 }
 
-struct seaqt_string QtROIoDeviceBase_tr2(const char* s, const char* c) {
+struct seaqt_string QtROIoDeviceBase_tr_s_c(const char* s, const char* c) {
 	QString _ret = QtROIoDeviceBase::tr(s, c);
 	// Convert QString from UTF-16 in C++ RAII memory to UTF-8 in manually-managed C memory
 	QByteArray _b = _ret.toUtf8();
@@ -413,7 +413,7 @@ struct seaqt_string QtROIoDeviceBase_tr2(const char* s, const char* c) {
 	return _ms;
 }
 
-struct seaqt_string QtROIoDeviceBase_tr3(const char* s, const char* c, int n) {
+struct seaqt_string QtROIoDeviceBase_tr_s_c_n(const char* s, const char* c, int n) {
 	QString _ret = QtROIoDeviceBase::tr(s, c, static_cast<int>(n));
 	// Convert QString from UTF-16 in C++ RAII memory to UTF-8 in manually-managed C memory
 	QByteArray _b = _ret.toUtf8();
@@ -443,13 +443,13 @@ int QtROIoDeviceBase_virtualbase_metacall(VirtualQtROIoDeviceBase* self, int par
 	return self->QtROIoDeviceBase::qt_metacall(static_cast<QMetaObject::Call>(param1), static_cast<int>(param2), param3);
 }
 
-void QtROIoDeviceBase_virtualbase_write(VirtualQtROIoDeviceBase* self, struct seaqt_string data) {
+void QtROIoDeviceBase_virtualbase_write_QByteArray(VirtualQtROIoDeviceBase* self, struct seaqt_string data) {
 	QByteArray data_QByteArray(data.data, data.len);
 
 	self->QtROIoDeviceBase::write(data_QByteArray);
 }
 
-void QtROIoDeviceBase_virtualbase_write2(VirtualQtROIoDeviceBase* self, struct seaqt_string data, long long param2) {
+void QtROIoDeviceBase_virtualbase_write_QByteArray_qint64(VirtualQtROIoDeviceBase* self, struct seaqt_string data, long long param2) {
 	QByteArray data_QByteArray(data.data, data.len);
 
 	self->QtROIoDeviceBase::write(data_QByteArray, static_cast<qint64>(param2));
@@ -590,7 +590,7 @@ public:
 	friend struct seaqt_string QtROServerIoDevice_virtualbase_deviceType(const VirtualQtROServerIoDevice* self);
 
 	virtual void write(const QByteArray& data) override {
-		if (vtbl->write == 0) {
+		if (vtbl->write_QByteArray == 0) {
 			QtROServerIoDevice::write(data);
 			return;
 		}
@@ -601,10 +601,10 @@ public:
 		data_ms.data = static_cast<char*>(malloc(data_ms.len));
 		memcpy(data_ms.data, data_qb.data(), data_ms.len);
 		struct seaqt_string sigval1 = data_ms;
-		vtbl->write(this, sigval1);
+		vtbl->write_QByteArray(this, sigval1);
 	}
 
-	friend void QtROServerIoDevice_virtualbase_write(VirtualQtROServerIoDevice* self, struct seaqt_string data);
+	friend void QtROServerIoDevice_virtualbase_write_QByteArray(VirtualQtROServerIoDevice* self, struct seaqt_string data);
 
 	virtual bool isOpen() const override {
 		if (vtbl->isOpen == 0) {
@@ -757,7 +757,7 @@ VirtualQtROServerIoDevice* QtROServerIoDevice_new(const QtROServerIoDevice_VTabl
 	return _mem_ ? new (_mem_)VirtualQtROServerIoDevice(vtbl) : nullptr;
 }
 
-VirtualQtROServerIoDevice* QtROServerIoDevice_new2(const QtROServerIoDevice_VTable* vtbl, size_t vdata, QObject* parent) {
+VirtualQtROServerIoDevice* QtROServerIoDevice_new_parent(const QtROServerIoDevice_VTable* vtbl, size_t vdata, QObject* parent) {
 	void* _mem_ = ::operator new(seaqt_aligned_sizeof<VirtualQtROServerIoDevice>() + vdata, std::nothrow);
 	return _mem_ ? new (_mem_)VirtualQtROServerIoDevice(vtbl, parent) : nullptr;
 }
@@ -778,7 +778,7 @@ int QtROServerIoDevice_metacall(QtROServerIoDevice* self, int param1, int param2
 	return self->qt_metacall(static_cast<QMetaObject::Call>(param1), static_cast<int>(param2), param3);
 }
 
-struct seaqt_string QtROServerIoDevice_tr(const char* s) {
+struct seaqt_string QtROServerIoDevice_tr_s(const char* s) {
 	QString _ret = QtROServerIoDevice::tr(s);
 	// Convert QString from UTF-16 in C++ RAII memory to UTF-8 in manually-managed C memory
 	QByteArray _b = _ret.toUtf8();
@@ -789,7 +789,7 @@ struct seaqt_string QtROServerIoDevice_tr(const char* s) {
 	return _ms;
 }
 
-struct seaqt_string QtROServerIoDevice_tr2(const char* s, const char* c) {
+struct seaqt_string QtROServerIoDevice_tr_s_c(const char* s, const char* c) {
 	QString _ret = QtROServerIoDevice::tr(s, c);
 	// Convert QString from UTF-16 in C++ RAII memory to UTF-8 in manually-managed C memory
 	QByteArray _b = _ret.toUtf8();
@@ -800,7 +800,7 @@ struct seaqt_string QtROServerIoDevice_tr2(const char* s, const char* c) {
 	return _ms;
 }
 
-struct seaqt_string QtROServerIoDevice_tr3(const char* s, const char* c, int n) {
+struct seaqt_string QtROServerIoDevice_tr_s_c_n(const char* s, const char* c, int n) {
 	QString _ret = QtROServerIoDevice::tr(s, c, static_cast<int>(n));
 	// Convert QString from UTF-16 in C++ RAII memory to UTF-8 in manually-managed C memory
 	QByteArray _b = _ret.toUtf8();
@@ -842,7 +842,7 @@ struct seaqt_string QtROServerIoDevice_virtualbase_deviceType(const VirtualQtROS
 	return _ms;
 }
 
-void QtROServerIoDevice_virtualbase_write(VirtualQtROServerIoDevice* self, struct seaqt_string data) {
+void QtROServerIoDevice_virtualbase_write_QByteArray(VirtualQtROServerIoDevice* self, struct seaqt_string data) {
 	QByteArray data_QByteArray(data.data, data.len);
 
 	self->QtROServerIoDevice::write(data_QByteArray);
@@ -1128,7 +1128,7 @@ VirtualQConnectionAbstractServer* QConnectionAbstractServer_new(const QConnectio
 	return _mem_ ? new (_mem_)VirtualQConnectionAbstractServer(vtbl) : nullptr;
 }
 
-VirtualQConnectionAbstractServer* QConnectionAbstractServer_new2(const QConnectionAbstractServer_VTable* vtbl, size_t vdata, QObject* parent) {
+VirtualQConnectionAbstractServer* QConnectionAbstractServer_new_parent(const QConnectionAbstractServer_VTable* vtbl, size_t vdata, QObject* parent) {
 	void* _mem_ = ::operator new(seaqt_aligned_sizeof<VirtualQConnectionAbstractServer>() + vdata, std::nothrow);
 	return _mem_ ? new (_mem_)VirtualQConnectionAbstractServer(vtbl, parent) : nullptr;
 }
@@ -1149,7 +1149,7 @@ int QConnectionAbstractServer_metacall(QConnectionAbstractServer* self, int para
 	return self->qt_metacall(static_cast<QMetaObject::Call>(param1), static_cast<int>(param2), param3);
 }
 
-struct seaqt_string QConnectionAbstractServer_tr(const char* s) {
+struct seaqt_string QConnectionAbstractServer_tr_s(const char* s) {
 	QString _ret = QConnectionAbstractServer::tr(s);
 	// Convert QString from UTF-16 in C++ RAII memory to UTF-8 in manually-managed C memory
 	QByteArray _b = _ret.toUtf8();
@@ -1195,7 +1195,7 @@ void QConnectionAbstractServer_connect_newConnection(QConnectionAbstractServer* 
 	});
 }
 
-struct seaqt_string QConnectionAbstractServer_tr2(const char* s, const char* c) {
+struct seaqt_string QConnectionAbstractServer_tr_s_c(const char* s, const char* c) {
 	QString _ret = QConnectionAbstractServer::tr(s, c);
 	// Convert QString from UTF-16 in C++ RAII memory to UTF-8 in manually-managed C memory
 	QByteArray _b = _ret.toUtf8();
@@ -1206,7 +1206,7 @@ struct seaqt_string QConnectionAbstractServer_tr2(const char* s, const char* c) 
 	return _ms;
 }
 
-struct seaqt_string QConnectionAbstractServer_tr3(const char* s, const char* c, int n) {
+struct seaqt_string QConnectionAbstractServer_tr_s_c_n(const char* s, const char* c, int n) {
 	QString _ret = QConnectionAbstractServer::tr(s, c, static_cast<int>(n));
 	// Convert QString from UTF-16 in C++ RAII memory to UTF-8 in manually-managed C memory
 	QByteArray _b = _ret.toUtf8();
@@ -1371,7 +1371,7 @@ public:
 	friend struct seaqt_string QtROClientIoDevice_virtualbase_deviceType(const VirtualQtROClientIoDevice* self);
 
 	virtual void write(const QByteArray& data) override {
-		if (vtbl->write == 0) {
+		if (vtbl->write_QByteArray == 0) {
 			QtROClientIoDevice::write(data);
 			return;
 		}
@@ -1382,10 +1382,10 @@ public:
 		data_ms.data = static_cast<char*>(malloc(data_ms.len));
 		memcpy(data_ms.data, data_qb.data(), data_ms.len);
 		struct seaqt_string sigval1 = data_ms;
-		vtbl->write(this, sigval1);
+		vtbl->write_QByteArray(this, sigval1);
 	}
 
-	friend void QtROClientIoDevice_virtualbase_write(VirtualQtROClientIoDevice* self, struct seaqt_string data);
+	friend void QtROClientIoDevice_virtualbase_write_QByteArray(VirtualQtROClientIoDevice* self, struct seaqt_string data);
 
 	virtual bool isOpen() const override {
 		if (vtbl->isOpen == 0) {
@@ -1539,7 +1539,7 @@ VirtualQtROClientIoDevice* QtROClientIoDevice_new(const QtROClientIoDevice_VTabl
 	return _mem_ ? new (_mem_)VirtualQtROClientIoDevice(vtbl) : nullptr;
 }
 
-VirtualQtROClientIoDevice* QtROClientIoDevice_new2(const QtROClientIoDevice_VTable* vtbl, size_t vdata, QObject* parent) {
+VirtualQtROClientIoDevice* QtROClientIoDevice_new_parent(const QtROClientIoDevice_VTable* vtbl, size_t vdata, QObject* parent) {
 	void* _mem_ = ::operator new(seaqt_aligned_sizeof<VirtualQtROClientIoDevice>() + vdata, std::nothrow);
 	return _mem_ ? new (_mem_)VirtualQtROClientIoDevice(vtbl, parent) : nullptr;
 }
@@ -1560,7 +1560,7 @@ int QtROClientIoDevice_metacall(QtROClientIoDevice* self, int param1, int param2
 	return self->qt_metacall(static_cast<QMetaObject::Call>(param1), static_cast<int>(param2), param3);
 }
 
-struct seaqt_string QtROClientIoDevice_tr(const char* s) {
+struct seaqt_string QtROClientIoDevice_tr_s(const char* s) {
 	QString _ret = QtROClientIoDevice::tr(s);
 	// Convert QString from UTF-16 in C++ RAII memory to UTF-8 in manually-managed C memory
 	QByteArray _b = _ret.toUtf8();
@@ -1594,7 +1594,7 @@ void QtROClientIoDevice_connect_shouldReconnect(QtROClientIoDevice* self, intptr
 	});
 }
 
-struct seaqt_string QtROClientIoDevice_tr2(const char* s, const char* c) {
+struct seaqt_string QtROClientIoDevice_tr_s_c(const char* s, const char* c) {
 	QString _ret = QtROClientIoDevice::tr(s, c);
 	// Convert QString from UTF-16 in C++ RAII memory to UTF-8 in manually-managed C memory
 	QByteArray _b = _ret.toUtf8();
@@ -1605,7 +1605,7 @@ struct seaqt_string QtROClientIoDevice_tr2(const char* s, const char* c) {
 	return _ms;
 }
 
-struct seaqt_string QtROClientIoDevice_tr3(const char* s, const char* c, int n) {
+struct seaqt_string QtROClientIoDevice_tr_s_c_n(const char* s, const char* c, int n) {
 	QString _ret = QtROClientIoDevice::tr(s, c, static_cast<int>(n));
 	// Convert QString from UTF-16 in C++ RAII memory to UTF-8 in manually-managed C memory
 	QByteArray _b = _ret.toUtf8();
@@ -1647,7 +1647,7 @@ struct seaqt_string QtROClientIoDevice_virtualbase_deviceType(const VirtualQtROC
 	return _ms;
 }
 
-void QtROClientIoDevice_virtualbase_write(VirtualQtROClientIoDevice* self, struct seaqt_string data) {
+void QtROClientIoDevice_virtualbase_write_QByteArray(VirtualQtROClientIoDevice* self, struct seaqt_string data) {
 	QByteArray data_QByteArray(data.data, data.len);
 
 	self->QtROClientIoDevice::write(data_QByteArray);
@@ -1728,15 +1728,15 @@ void QtROClientIoDevice_delete(QtROClientIoDevice* self) {
 	delete self;
 }
 
-QtROServerFactory* QtROServerFactory_new(QtROServerFactory* param1) {
-	return new (std::nothrow) QtROServerFactory(*param1);
+QtROServerFactory* QtROServerFactory_new(QtROServerFactory* from) {
+	return new (std::nothrow) QtROServerFactory(*from);
 }
 
 QtROServerFactory* QtROServerFactory_instance() {
 	return QtROServerFactory::instance();
 }
 
-QConnectionAbstractServer* QtROServerFactory_create(QtROServerFactory* self, QUrl* url) {
+QConnectionAbstractServer* QtROServerFactory_create_url(QtROServerFactory* self, QUrl* url) {
 	return self->create(*url);
 }
 
@@ -1744,11 +1744,11 @@ bool QtROServerFactory_isValid(QtROServerFactory* self, QUrl* url) {
 	return self->isValid(*url);
 }
 
-void QtROServerFactory_operatorAssign(QtROServerFactory* self, QtROServerFactory* param1) {
-	self->operator=(*param1);
+void QtROServerFactory_operatorAssign(QtROServerFactory* self, QtROServerFactory* from) {
+	self->operator=(*from);
 }
 
-QConnectionAbstractServer* QtROServerFactory_create2(QtROServerFactory* self, QUrl* url, QObject* parent) {
+QConnectionAbstractServer* QtROServerFactory_create_url_parent(QtROServerFactory* self, QUrl* url, QObject* parent) {
 	return self->create(*url, parent);
 }
 
@@ -1756,15 +1756,15 @@ void QtROServerFactory_delete(QtROServerFactory* self) {
 	delete self;
 }
 
-QtROClientFactory* QtROClientFactory_new(QtROClientFactory* param1) {
-	return new (std::nothrow) QtROClientFactory(*param1);
+QtROClientFactory* QtROClientFactory_new(QtROClientFactory* from) {
+	return new (std::nothrow) QtROClientFactory(*from);
 }
 
 QtROClientFactory* QtROClientFactory_instance() {
 	return QtROClientFactory::instance();
 }
 
-QtROClientIoDevice* QtROClientFactory_create(QtROClientFactory* self, QUrl* url) {
+QtROClientIoDevice* QtROClientFactory_create_url(QtROClientFactory* self, QUrl* url) {
 	return self->create(*url);
 }
 
@@ -1772,11 +1772,11 @@ bool QtROClientFactory_isValid(QtROClientFactory* self, QUrl* url) {
 	return self->isValid(*url);
 }
 
-void QtROClientFactory_operatorAssign(QtROClientFactory* self, QtROClientFactory* param1) {
-	self->operator=(*param1);
+void QtROClientFactory_operatorAssign(QtROClientFactory* self, QtROClientFactory* from) {
+	self->operator=(*from);
 }
 
-QtROClientIoDevice* QtROClientFactory_create2(QtROClientFactory* self, QUrl* url, QObject* parent) {
+QtROClientIoDevice* QtROClientFactory_create_url_parent(QtROClientFactory* self, QUrl* url, QObject* parent) {
 	return self->create(*url, parent);
 }
 

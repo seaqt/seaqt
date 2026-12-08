@@ -172,7 +172,7 @@ VirtualQQnxNativeServer* QQnxNativeServer_new(const QQnxNativeServer_VTable* vtb
 	return _mem_ ? new (_mem_)VirtualQQnxNativeServer(vtbl) : nullptr;
 }
 
-VirtualQQnxNativeServer* QQnxNativeServer_new2(const QQnxNativeServer_VTable* vtbl, size_t vdata, QObject* parent) {
+VirtualQQnxNativeServer* QQnxNativeServer_new_parent(const QQnxNativeServer_VTable* vtbl, size_t vdata, QObject* parent) {
 	void* _mem_ = ::operator new(seaqt_aligned_sizeof<VirtualQQnxNativeServer>() + vdata, std::nothrow);
 	return _mem_ ? new (_mem_)VirtualQQnxNativeServer(vtbl, parent) : nullptr;
 }
@@ -193,7 +193,7 @@ int QQnxNativeServer_metacall(QQnxNativeServer* self, int param1, int param2, vo
 	return self->qt_metacall(static_cast<QMetaObject::Call>(param1), static_cast<int>(param2), param3);
 }
 
-struct seaqt_string QQnxNativeServer_tr(const char* s) {
+struct seaqt_string QQnxNativeServer_tr_s(const char* s) {
 	QString _ret = QQnxNativeServer::tr(s);
 	// Convert QString from UTF-16 in C++ RAII memory to UTF-8 in manually-managed C memory
 	QByteArray _b = _ret.toUtf8();
@@ -246,7 +246,7 @@ bool QQnxNativeServer_waitForNewConnection(QQnxNativeServer* self) {
 	return self->waitForNewConnection();
 }
 
-struct seaqt_string QQnxNativeServer_tr2(const char* s, const char* c) {
+struct seaqt_string QQnxNativeServer_tr_s_c(const char* s, const char* c) {
 	QString _ret = QQnxNativeServer::tr(s, c);
 	// Convert QString from UTF-16 in C++ RAII memory to UTF-8 in manually-managed C memory
 	QByteArray _b = _ret.toUtf8();
@@ -257,7 +257,7 @@ struct seaqt_string QQnxNativeServer_tr2(const char* s, const char* c) {
 	return _ms;
 }
 
-struct seaqt_string QQnxNativeServer_tr3(const char* s, const char* c, int n) {
+struct seaqt_string QQnxNativeServer_tr_s_c_n(const char* s, const char* c, int n) {
 	QString _ret = QQnxNativeServer::tr(s, c, static_cast<int>(n));
 	// Convert QString from UTF-16 in C++ RAII memory to UTF-8 in manually-managed C memory
 	QByteArray _b = _ret.toUtf8();
@@ -268,11 +268,11 @@ struct seaqt_string QQnxNativeServer_tr3(const char* s, const char* c, int n) {
 	return _ms;
 }
 
-bool QQnxNativeServer_waitForNewConnectionWithMsec(QQnxNativeServer* self, int msec) {
+bool QQnxNativeServer_waitForNewConnection_msec(QQnxNativeServer* self, int msec) {
 	return self->waitForNewConnection(static_cast<int>(msec));
 }
 
-bool QQnxNativeServer_waitForNewConnection2(QQnxNativeServer* self, int msec, bool* timedOut) {
+bool QQnxNativeServer_waitForNewConnection_msec_timedOut(QQnxNativeServer* self, int msec, bool* timedOut) {
 	return self->waitForNewConnection(static_cast<int>(msec), timedOut);
 }
 

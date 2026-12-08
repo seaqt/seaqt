@@ -254,17 +254,17 @@ VirtualQStateMachine* QStateMachine_new(const QStateMachine_VTable* vtbl, size_t
 	return _mem_ ? new (_mem_)VirtualQStateMachine(vtbl) : nullptr;
 }
 
-VirtualQStateMachine* QStateMachine_new2(const QStateMachine_VTable* vtbl, size_t vdata, int childMode) {
+VirtualQStateMachine* QStateMachine_new_childMode(const QStateMachine_VTable* vtbl, size_t vdata, int childMode) {
 	void* _mem_ = ::operator new(seaqt_aligned_sizeof<VirtualQStateMachine>() + vdata, std::nothrow);
 	return _mem_ ? new (_mem_)VirtualQStateMachine(vtbl, static_cast<QState::ChildMode>(childMode)) : nullptr;
 }
 
-VirtualQStateMachine* QStateMachine_new3(const QStateMachine_VTable* vtbl, size_t vdata, QObject* parent) {
+VirtualQStateMachine* QStateMachine_new_parent(const QStateMachine_VTable* vtbl, size_t vdata, QObject* parent) {
 	void* _mem_ = ::operator new(seaqt_aligned_sizeof<VirtualQStateMachine>() + vdata, std::nothrow);
 	return _mem_ ? new (_mem_)VirtualQStateMachine(vtbl, parent) : nullptr;
 }
 
-VirtualQStateMachine* QStateMachine_new4(const QStateMachine_VTable* vtbl, size_t vdata, int childMode, QObject* parent) {
+VirtualQStateMachine* QStateMachine_new_childMode_parent(const QStateMachine_VTable* vtbl, size_t vdata, int childMode, QObject* parent) {
 	void* _mem_ = ::operator new(seaqt_aligned_sizeof<VirtualQStateMachine>() + vdata, std::nothrow);
 	return _mem_ ? new (_mem_)VirtualQStateMachine(vtbl, static_cast<QState::ChildMode>(childMode), parent) : nullptr;
 }
@@ -285,7 +285,7 @@ int QStateMachine_metacall(QStateMachine* self, int param1, int param2, void** p
 	return self->qt_metacall(static_cast<QMetaObject::Call>(param1), static_cast<int>(param2), param3);
 }
 
-struct seaqt_string QStateMachine_tr(const char* s) {
+struct seaqt_string QStateMachine_tr_s(const char* s) {
 	QString _ret = QStateMachine::tr(s);
 	// Convert QString from UTF-16 in C++ RAII memory to UTF-8 in manually-managed C memory
 	QByteArray _b = _ret.toUtf8();
@@ -366,11 +366,11 @@ void QStateMachine_setGlobalRestorePolicy(QStateMachine* self, int restorePolicy
 	self->setGlobalRestorePolicy(static_cast<QState::RestorePolicy>(restorePolicy));
 }
 
-void QStateMachine_postEvent(QStateMachine* self, QEvent* event) {
+void QStateMachine_postEvent_event(QStateMachine* self, QEvent* event) {
 	self->postEvent(event);
 }
 
-int QStateMachine_postDelayedEvent(QStateMachine* self, QEvent* event, int delay) {
+int QStateMachine_postDelayedEvent_QEvent_int(QStateMachine* self, QEvent* event, int delay) {
 	return self->postDelayedEvent(event, static_cast<int>(delay));
 }
 
@@ -397,7 +397,7 @@ bool QStateMachine_eventFilter(QStateMachine* self, QObject* watched, QEvent* ev
 	return self->eventFilter(watched, event);
 }
 
-int QStateMachine_postDelayedEvent2(QStateMachine* self, QEvent* event, int64_t delay) {
+int QStateMachine_postDelayedEvent_QEvent_std_chrono_milliseconds(QStateMachine* self, QEvent* event, int64_t delay) {
 	return self->postDelayedEvent(event, static_cast<std::chrono::milliseconds>(delay));
 }
 
@@ -424,7 +424,7 @@ void QStateMachine_connect_runningChanged(QStateMachine* self, intptr_t slot, vo
 	});
 }
 
-struct seaqt_string QStateMachine_tr2(const char* s, const char* c) {
+struct seaqt_string QStateMachine_tr_s_c(const char* s, const char* c) {
 	QString _ret = QStateMachine::tr(s, c);
 	// Convert QString from UTF-16 in C++ RAII memory to UTF-8 in manually-managed C memory
 	QByteArray _b = _ret.toUtf8();
@@ -435,7 +435,7 @@ struct seaqt_string QStateMachine_tr2(const char* s, const char* c) {
 	return _ms;
 }
 
-struct seaqt_string QStateMachine_tr3(const char* s, const char* c, int n) {
+struct seaqt_string QStateMachine_tr_s_c_n(const char* s, const char* c, int n) {
 	QString _ret = QStateMachine::tr(s, c, static_cast<int>(n));
 	// Convert QString from UTF-16 in C++ RAII memory to UTF-8 in manually-managed C memory
 	QByteArray _b = _ret.toUtf8();
@@ -446,7 +446,7 @@ struct seaqt_string QStateMachine_tr3(const char* s, const char* c, int n) {
 	return _ms;
 }
 
-void QStateMachine_postEvent2(QStateMachine* self, QEvent* event, int priority) {
+void QStateMachine_postEvent_event_priority(QStateMachine* self, QEvent* event, int priority) {
 	self->postEvent(event, static_cast<QStateMachine::EventPriority>(priority));
 }
 
@@ -573,7 +573,7 @@ public:
 	friend VirtualQStateMachineSignalEvent* vdata_QStateMachine__SignalEvent(void* vdata);
 
 	VirtualQStateMachineSignalEvent(const QStateMachine__SignalEvent_VTable* vtbl, QObject* sender, int signalIndex, const QList<QVariant>& arguments): QStateMachine::SignalEvent(sender, signalIndex, arguments), vtbl(vtbl) {}
-	VirtualQStateMachineSignalEvent(const QStateMachine__SignalEvent_VTable* vtbl, const QStateMachine::SignalEvent& param1): QStateMachine::SignalEvent(param1), vtbl(vtbl) {}
+	VirtualQStateMachineSignalEvent(const QStateMachine__SignalEvent_VTable* vtbl, const QStateMachine::SignalEvent& from): QStateMachine::SignalEvent(from), vtbl(vtbl) {}
 
 	virtual ~VirtualQStateMachineSignalEvent() override { if(vtbl->destructor) vtbl->destructor(this); }
 
@@ -603,7 +603,7 @@ public:
 
 };
 
-VirtualQStateMachineSignalEvent* QStateMachine__SignalEvent_new(const QStateMachine__SignalEvent_VTable* vtbl, size_t vdata, QObject* sender, int signalIndex, struct seaqt_array /* of QVariant* */  arguments) {
+VirtualQStateMachineSignalEvent* QStateMachine__SignalEvent_new_sender_signalIndex_arguments(const QStateMachine__SignalEvent_VTable* vtbl, size_t vdata, QObject* sender, int signalIndex, struct seaqt_array /* of QVariant* */  arguments) {
 	QList<QVariant> arguments_QList;
 	arguments_QList.reserve(arguments.len);
 	QVariant** arguments_arr = static_cast<QVariant**>(arguments.data);
@@ -614,9 +614,9 @@ VirtualQStateMachineSignalEvent* QStateMachine__SignalEvent_new(const QStateMach
 	return _mem_ ? new (_mem_)VirtualQStateMachineSignalEvent(vtbl, sender, static_cast<int>(signalIndex), arguments_QList) : nullptr;
 }
 
-VirtualQStateMachineSignalEvent* QStateMachine__SignalEvent_new2(const QStateMachine__SignalEvent_VTable* vtbl, size_t vdata, QStateMachine__SignalEvent* param1) {
+VirtualQStateMachineSignalEvent* QStateMachine__SignalEvent_new_from(const QStateMachine__SignalEvent_VTable* vtbl, size_t vdata, QStateMachine__SignalEvent* from) {
 	void* _mem_ = ::operator new(seaqt_aligned_sizeof<VirtualQStateMachineSignalEvent>() + vdata, std::nothrow);
-	return _mem_ ? new (_mem_)VirtualQStateMachineSignalEvent(vtbl, *param1) : nullptr;
+	return _mem_ ? new (_mem_)VirtualQStateMachineSignalEvent(vtbl, *from) : nullptr;
 }
 
 void QStateMachine__SignalEvent_virtbase(QStateMachine__SignalEvent* src, QEvent** outptr_QEvent) {
@@ -644,8 +644,8 @@ struct seaqt_array /* of QVariant* */  QStateMachine__SignalEvent_arguments(cons
 	return _out;
 }
 
-void QStateMachine__SignalEvent_operatorAssign(QStateMachine__SignalEvent* self, QStateMachine__SignalEvent* param1) {
-	self->operator=(*param1);
+void QStateMachine__SignalEvent_operatorAssign(QStateMachine__SignalEvent* self, QStateMachine__SignalEvent* from) {
+	self->operator=(*from);
 }
 
 void* QStateMachine__SignalEvent_vdata(VirtualQStateMachineSignalEvent* self) { return reinterpret_cast<void*>(reinterpret_cast<char*>(self) + seaqt_aligned_sizeof<VirtualQStateMachineSignalEvent>()); }
@@ -672,7 +672,7 @@ public:
 	friend VirtualQStateMachineWrappedEvent* vdata_QStateMachine__WrappedEvent(void* vdata);
 
 	VirtualQStateMachineWrappedEvent(const QStateMachine__WrappedEvent_VTable* vtbl, QObject* object, QEvent* event): QStateMachine::WrappedEvent(object, event), vtbl(vtbl) {}
-	VirtualQStateMachineWrappedEvent(const QStateMachine__WrappedEvent_VTable* vtbl, const QStateMachine::WrappedEvent& param1): QStateMachine::WrappedEvent(param1), vtbl(vtbl) {}
+	VirtualQStateMachineWrappedEvent(const QStateMachine__WrappedEvent_VTable* vtbl, const QStateMachine::WrappedEvent& from): QStateMachine::WrappedEvent(from), vtbl(vtbl) {}
 
 	virtual ~VirtualQStateMachineWrappedEvent() override { if(vtbl->destructor) vtbl->destructor(this); }
 
@@ -702,14 +702,14 @@ public:
 
 };
 
-VirtualQStateMachineWrappedEvent* QStateMachine__WrappedEvent_new(const QStateMachine__WrappedEvent_VTable* vtbl, size_t vdata, QObject* object, QEvent* event) {
+VirtualQStateMachineWrappedEvent* QStateMachine__WrappedEvent_new_object_event(const QStateMachine__WrappedEvent_VTable* vtbl, size_t vdata, QObject* object, QEvent* event) {
 	void* _mem_ = ::operator new(seaqt_aligned_sizeof<VirtualQStateMachineWrappedEvent>() + vdata, std::nothrow);
 	return _mem_ ? new (_mem_)VirtualQStateMachineWrappedEvent(vtbl, object, event) : nullptr;
 }
 
-VirtualQStateMachineWrappedEvent* QStateMachine__WrappedEvent_new2(const QStateMachine__WrappedEvent_VTable* vtbl, size_t vdata, QStateMachine__WrappedEvent* param1) {
+VirtualQStateMachineWrappedEvent* QStateMachine__WrappedEvent_new_from(const QStateMachine__WrappedEvent_VTable* vtbl, size_t vdata, QStateMachine__WrappedEvent* from) {
 	void* _mem_ = ::operator new(seaqt_aligned_sizeof<VirtualQStateMachineWrappedEvent>() + vdata, std::nothrow);
-	return _mem_ ? new (_mem_)VirtualQStateMachineWrappedEvent(vtbl, *param1) : nullptr;
+	return _mem_ ? new (_mem_)VirtualQStateMachineWrappedEvent(vtbl, *from) : nullptr;
 }
 
 void QStateMachine__WrappedEvent_virtbase(QStateMachine__WrappedEvent* src, QEvent** outptr_QEvent) {
@@ -724,8 +724,8 @@ QEvent* QStateMachine__WrappedEvent_event(const QStateMachine__WrappedEvent* sel
 	return self->event();
 }
 
-void QStateMachine__WrappedEvent_operatorAssign(QStateMachine__WrappedEvent* self, QStateMachine__WrappedEvent* param1) {
-	self->operator=(*param1);
+void QStateMachine__WrappedEvent_operatorAssign(QStateMachine__WrappedEvent* self, QStateMachine__WrappedEvent* from) {
+	self->operator=(*from);
 }
 
 void* QStateMachine__WrappedEvent_vdata(VirtualQStateMachineWrappedEvent* self) { return reinterpret_cast<void*>(reinterpret_cast<char*>(self) + seaqt_aligned_sizeof<VirtualQStateMachineWrappedEvent>()); }
