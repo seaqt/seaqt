@@ -17,6 +17,7 @@
 #include <QMap>
 #include <QMetaType>
 #include <QModelIndex>
+#include <QObject>
 #include <QPartialOrdering>
 #include <QPersistentModelIndex>
 #include <QPoint>
@@ -628,6 +629,10 @@ double QVariant_toReal_ok(const QVariant* self, bool* ok) {
 
 QVariant* QVariant_fromMetaType_type_copy(QMetaType* type, const void* copy) {
 	return new QVariant(QVariant::fromMetaType(*type, copy));
+}
+
+QVariant* QVariant_fromValue(QObject* value) {
+	return new QVariant(QVariant::fromValue(value));
 }
 
 void QVariant_delete(QVariant* self) {
