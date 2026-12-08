@@ -37,6 +37,7 @@ typedef struct QSGMaterialRhiShader__RenderState QSGMaterialRhiShader__RenderSta
 #endif
 
 QSGMaterialRhiShader__RenderState* QSGMaterialRhiShader__RenderState_new();
+
 int QSGMaterialRhiShader__RenderState_dirtyStates(const QSGMaterialRhiShader__RenderState* self);
 bool QSGMaterialRhiShader__RenderState_isMatrixDirty(const QSGMaterialRhiShader__RenderState* self);
 bool QSGMaterialRhiShader__RenderState_isOpacityDirty(const QSGMaterialRhiShader__RenderState* self);
@@ -54,6 +55,7 @@ void QSGMaterialRhiShader__RenderState_delete(QSGMaterialRhiShader__RenderState*
 
 QSGMaterialRhiShader__GraphicsPipelineState* QSGMaterialRhiShader__GraphicsPipelineState_new(QSGMaterialRhiShader__GraphicsPipelineState* param1);
 QSGMaterialRhiShader__GraphicsPipelineState* QSGMaterialRhiShader__GraphicsPipelineState_new2();
+
 bool QSGMaterialRhiShader__GraphicsPipelineState_blendEnable(const QSGMaterialRhiShader__GraphicsPipelineState* self);
 void QSGMaterialRhiShader__GraphicsPipelineState_setBlendEnable(QSGMaterialRhiShader__GraphicsPipelineState* self, bool blendEnable);
 int QSGMaterialRhiShader__GraphicsPipelineState_srcColor(const QSGMaterialRhiShader__GraphicsPipelineState* self);
