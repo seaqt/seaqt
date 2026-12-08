@@ -1,7 +1,6 @@
 #include "gen_abstractactioneditor.cpp"
 #include "gen_abstractdnditem.cpp"
 #include "gen_abstractformbuilder.cpp"
-#include "gen_abstractformeditor.cpp"
 #include "gen_abstractformeditorplugin.cpp"
 #include "gen_abstractformwindow.cpp"
 #include "gen_abstractformwindowcursor.cpp"
