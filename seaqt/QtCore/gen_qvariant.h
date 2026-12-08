@@ -34,6 +34,7 @@ class QLine;
 class QLineF;
 class QLocale;
 class QModelIndex;
+class QObject;
 class QPersistentModelIndex;
 class QPoint;
 class QPointF;
@@ -74,6 +75,7 @@ typedef struct QLine QLine;
 typedef struct QLineF QLineF;
 typedef struct QLocale QLocale;
 typedef struct QModelIndex QModelIndex;
+typedef struct QObject QObject;
 typedef struct QPersistentModelIndex QPersistentModelIndex;
 typedef struct QPoint QPoint;
 typedef struct QPointF QPointF;
@@ -209,6 +211,7 @@ unsigned long long QVariant_toULongLong_ok(const QVariant* self, bool* ok);
 double QVariant_toDouble_ok(const QVariant* self, bool* ok);
 float QVariant_toFloat_ok(const QVariant* self, bool* ok);
 double QVariant_toReal_ok(const QVariant* self, bool* ok);
+QVariant* QVariant_fromValue(QObject* value);
 
 void QVariant_delete(QVariant* self);
 
