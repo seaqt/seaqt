@@ -25,6 +25,7 @@ typedef struct QUrl QUrl;
 QRemoteObjectSourceLocationInfo* QRemoteObjectSourceLocationInfo_new();
 QRemoteObjectSourceLocationInfo* QRemoteObjectSourceLocationInfo_new2(struct seaqt_string typeName_, QUrl* hostUrl_);
 QRemoteObjectSourceLocationInfo* QRemoteObjectSourceLocationInfo_new3(QRemoteObjectSourceLocationInfo* param1);
+
 bool QRemoteObjectSourceLocationInfo_operatorEqual(const QRemoteObjectSourceLocationInfo* self, QRemoteObjectSourceLocationInfo* other);
 bool QRemoteObjectSourceLocationInfo_operatorNotEqual(const QRemoteObjectSourceLocationInfo* self, QRemoteObjectSourceLocationInfo* other);
 struct seaqt_string QRemoteObjectSourceLocationInfo_typeName(const QRemoteObjectSourceLocationInfo* self);

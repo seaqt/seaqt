@@ -15,71 +15,62 @@
 #include <qremoteobjectsettingsstore.h>
 #include "gen_qremoteobjectsettingsstore.h"
 
+#ifndef SEAQT_ALIGNED_SIZEOF
+#define SEAQT_ALIGNED_SIZEOF 1
+#include <cstddef>
+template<typename T>
+static constexpr std::size_t seaqt_aligned_sizeof() {
+	constexpr auto alignment = sizeof(std::max_align_t);
+	return (sizeof(T) + alignment - 1) & ~(alignment - 1);
+}
+#endif
+
+
 #ifdef __cplusplus
 extern "C" {
 #endif
 
-QMetaObject* miqt_exec_callback_QRemoteObjectSettingsStore_metaObject(const QRemoteObjectSettingsStore*, intptr_t);
-void* miqt_exec_callback_QRemoteObjectSettingsStore_metacast(QRemoteObjectSettingsStore*, intptr_t, const char*);
-int miqt_exec_callback_QRemoteObjectSettingsStore_metacall(QRemoteObjectSettingsStore*, intptr_t, int, int, void**);
-void miqt_exec_callback_QRemoteObjectSettingsStore_saveProperties(QRemoteObjectSettingsStore*, intptr_t, struct seaqt_string, struct seaqt_string, struct seaqt_array /* of QVariant* */ );
-struct seaqt_array /* of QVariant* */  miqt_exec_callback_QRemoteObjectSettingsStore_restoreProperties(QRemoteObjectSettingsStore*, intptr_t, struct seaqt_string, struct seaqt_string);
-bool miqt_exec_callback_QRemoteObjectSettingsStore_event(QRemoteObjectSettingsStore*, intptr_t, QEvent*);
-bool miqt_exec_callback_QRemoteObjectSettingsStore_eventFilter(QRemoteObjectSettingsStore*, intptr_t, QObject*, QEvent*);
-void miqt_exec_callback_QRemoteObjectSettingsStore_timerEvent(QRemoteObjectSettingsStore*, intptr_t, QTimerEvent*);
-void miqt_exec_callback_QRemoteObjectSettingsStore_childEvent(QRemoteObjectSettingsStore*, intptr_t, QChildEvent*);
-void miqt_exec_callback_QRemoteObjectSettingsStore_customEvent(QRemoteObjectSettingsStore*, intptr_t, QEvent*);
-void miqt_exec_callback_QRemoteObjectSettingsStore_connectNotify(QRemoteObjectSettingsStore*, intptr_t, QMetaMethod*);
-void miqt_exec_callback_QRemoteObjectSettingsStore_disconnectNotify(QRemoteObjectSettingsStore*, intptr_t, QMetaMethod*);
 #ifdef __cplusplus
 } /* extern C */
 #endif
 
 class VirtualQRemoteObjectSettingsStore final : public QRemoteObjectSettingsStore {
+	const QRemoteObjectSettingsStore_VTable* vtbl;
 public:
+	friend void* QRemoteObjectSettingsStore_vdata(VirtualQRemoteObjectSettingsStore* self);
+	friend VirtualQRemoteObjectSettingsStore* vdata_QRemoteObjectSettingsStore(void* vdata);
 
-	VirtualQRemoteObjectSettingsStore(): QRemoteObjectSettingsStore() {}
-	VirtualQRemoteObjectSettingsStore(QObject* parent): QRemoteObjectSettingsStore(parent) {}
+	VirtualQRemoteObjectSettingsStore(const QRemoteObjectSettingsStore_VTable* vtbl): QRemoteObjectSettingsStore(), vtbl(vtbl) {}
+	VirtualQRemoteObjectSettingsStore(const QRemoteObjectSettingsStore_VTable* vtbl, QObject* parent): QRemoteObjectSettingsStore(parent), vtbl(vtbl) {}
 
-	virtual ~VirtualQRemoteObjectSettingsStore() override = default;
+	virtual ~VirtualQRemoteObjectSettingsStore() override { if(vtbl->destructor) vtbl->destructor(this); }
 
-	// cgo.Handle value for overwritten implementation
-	intptr_t handle__metaObject = 0;
-
-	// Subclass to allow providing a Go implementation
+	void operator delete(void* p) { ::operator delete(p); }
 	virtual const QMetaObject* metaObject() const override {
-		if (handle__metaObject == 0) {
+		if (vtbl->metaObject == 0) {
 			return QRemoteObjectSettingsStore::metaObject();
 		}
 
-		QMetaObject* callback_return_value = miqt_exec_callback_QRemoteObjectSettingsStore_metaObject(this, handle__metaObject);
+		QMetaObject* callback_return_value = vtbl->metaObject(this);
 		return callback_return_value;
 	}
 
-	friend QMetaObject* QRemoteObjectSettingsStore_virtualbase_metaObject(const void* self);
+	friend QMetaObject* QRemoteObjectSettingsStore_virtualbase_metaObject(const VirtualQRemoteObjectSettingsStore* self);
 
-	// cgo.Handle value for overwritten implementation
-	intptr_t handle__metacast = 0;
-
-	// Subclass to allow providing a Go implementation
 	virtual void* qt_metacast(const char* param1) override {
-		if (handle__metacast == 0) {
+		if (vtbl->metacast == 0) {
 			return QRemoteObjectSettingsStore::qt_metacast(param1);
 		}
 
 		const char* sigval1 = (const char*) param1;
-		void* callback_return_value = miqt_exec_callback_QRemoteObjectSettingsStore_metacast(this, handle__metacast, sigval1);
+		void* callback_return_value = vtbl->metacast(this, sigval1);
 		return callback_return_value;
 	}
 
-	friend void* QRemoteObjectSettingsStore_virtualbase_metacast(void* self, const char* param1);
+	friend void* QRemoteObjectSettingsStore_virtualbase_metacast(VirtualQRemoteObjectSettingsStore* self, const char* param1);
 
-	// cgo.Handle value for overwritten implementation
-	intptr_t handle__metacall = 0;
-
-	// Subclass to allow providing a Go implementation
 	virtual int qt_metacall(QMetaObject::Call param1, int param2, void** param3) override {
-		if (handle__metacall == 0) {
+		if (vtbl->metacall == 0) {
 			return QRemoteObjectSettingsStore::qt_metacall(param1, param2, param3);
 		}
 
@@ -87,18 +78,14 @@ public:
 		int sigval1 = static_cast<int>(param1_ret);
 		int sigval2 = param2;
 		void** sigval3 = param3;
-		int callback_return_value = miqt_exec_callback_QRemoteObjectSettingsStore_metacall(this, handle__metacall, sigval1, sigval2, sigval3);
+		int callback_return_value = vtbl->metacall(this, sigval1, sigval2, sigval3);
 		return static_cast<int>(callback_return_value);
 	}
 
-	friend int QRemoteObjectSettingsStore_virtualbase_metacall(void* self, int param1, int param2, void** param3);
+	friend int QRemoteObjectSettingsStore_virtualbase_metacall(VirtualQRemoteObjectSettingsStore* self, int param1, int param2, void** param3);
 
-	// cgo.Handle value for overwritten implementation
-	intptr_t handle__saveProperties = 0;
-
-	// Subclass to allow providing a Go implementation
 	virtual void saveProperties(const QString& repName, const QByteArray& repSig, const QVariantList& values) override {
-		if (handle__saveProperties == 0) {
+		if (vtbl->saveProperties == 0) {
 			QRemoteObjectSettingsStore::saveProperties(repName, repSig, values);
 			return;
 		}
@@ -127,18 +114,13 @@ public:
 		values_out.len = values_ret.length();
 		values_out.data = static_cast<void*>(values_arr);
 		struct seaqt_array /* of QVariant* */  sigval3 = values_out;
-		miqt_exec_callback_QRemoteObjectSettingsStore_saveProperties(this, handle__saveProperties, sigval1, sigval2, sigval3);
-
+		vtbl->saveProperties(this, sigval1, sigval2, sigval3);
 	}
 
-	friend void QRemoteObjectSettingsStore_virtualbase_saveProperties(void* self, struct seaqt_string repName, struct seaqt_string repSig, struct seaqt_array /* of QVariant* */  values);
+	friend void QRemoteObjectSettingsStore_virtualbase_saveProperties(VirtualQRemoteObjectSettingsStore* self, struct seaqt_string repName, struct seaqt_string repSig, struct seaqt_array /* of QVariant* */  values);
 
-	// cgo.Handle value for overwritten implementation
-	intptr_t handle__restoreProperties = 0;
-
-	// Subclass to allow providing a Go implementation
 	virtual QVariantList restoreProperties(const QString& repName, const QByteArray& repSig) override {
-		if (handle__restoreProperties == 0) {
+		if (vtbl->restoreProperties == 0) {
 			return QRemoteObjectSettingsStore::restoreProperties(repName, repSig);
 		}
 
@@ -156,109 +138,81 @@ public:
 		repSig_ms.data = static_cast<char*>(malloc(repSig_ms.len));
 		memcpy(repSig_ms.data, repSig_qb.data(), repSig_ms.len);
 		struct seaqt_string sigval2 = repSig_ms;
-		struct seaqt_array /* of QVariant* */  callback_return_value = miqt_exec_callback_QRemoteObjectSettingsStore_restoreProperties(this, handle__restoreProperties, sigval1, sigval2);
+		struct seaqt_array /* of QVariant* */  callback_return_value = vtbl->restoreProperties(this, sigval1, sigval2);
 		QVariantList callback_return_value_QList;
 		callback_return_value_QList.reserve(callback_return_value.len);
 		QVariant** callback_return_value_arr = static_cast<QVariant**>(callback_return_value.data);
 		for(size_t i = 0; i < callback_return_value.len; ++i) {
 			callback_return_value_QList.push_back(*(callback_return_value_arr[i]));
 		}
-		free(callback_return_value.data);
 		return callback_return_value_QList;
 	}
 
-	friend struct seaqt_array /* of QVariant* */  QRemoteObjectSettingsStore_virtualbase_restoreProperties(void* self, struct seaqt_string repName, struct seaqt_string repSig);
+	friend struct seaqt_array /* of QVariant* */  QRemoteObjectSettingsStore_virtualbase_restoreProperties(VirtualQRemoteObjectSettingsStore* self, struct seaqt_string repName, struct seaqt_string repSig);
 
-	// cgo.Handle value for overwritten implementation
-	intptr_t handle__event = 0;
-
-	// Subclass to allow providing a Go implementation
 	virtual bool event(QEvent* event) override {
-		if (handle__event == 0) {
+		if (vtbl->event == 0) {
 			return QRemoteObjectSettingsStore::event(event);
 		}
 
 		QEvent* sigval1 = event;
-		bool callback_return_value = miqt_exec_callback_QRemoteObjectSettingsStore_event(this, handle__event, sigval1);
+		bool callback_return_value = vtbl->event(this, sigval1);
 		return callback_return_value;
 	}
 
-	friend bool QRemoteObjectSettingsStore_virtualbase_event(void* self, QEvent* event);
+	friend bool QRemoteObjectSettingsStore_virtualbase_event(VirtualQRemoteObjectSettingsStore* self, QEvent* event);
 
-	// cgo.Handle value for overwritten implementation
-	intptr_t handle__eventFilter = 0;
-
-	// Subclass to allow providing a Go implementation
 	virtual bool eventFilter(QObject* watched, QEvent* event) override {
-		if (handle__eventFilter == 0) {
+		if (vtbl->eventFilter == 0) {
 			return QRemoteObjectSettingsStore::eventFilter(watched, event);
 		}
 
 		QObject* sigval1 = watched;
 		QEvent* sigval2 = event;
-		bool callback_return_value = miqt_exec_callback_QRemoteObjectSettingsStore_eventFilter(this, handle__eventFilter, sigval1, sigval2);
+		bool callback_return_value = vtbl->eventFilter(this, sigval1, sigval2);
 		return callback_return_value;
 	}
 
-	friend bool QRemoteObjectSettingsStore_virtualbase_eventFilter(void* self, QObject* watched, QEvent* event);
+	friend bool QRemoteObjectSettingsStore_virtualbase_eventFilter(VirtualQRemoteObjectSettingsStore* self, QObject* watched, QEvent* event);
 
-	// cgo.Handle value for overwritten implementation
-	intptr_t handle__timerEvent = 0;
-
-	// Subclass to allow providing a Go implementation
 	virtual void timerEvent(QTimerEvent* event) override {
-		if (handle__timerEvent == 0) {
+		if (vtbl->timerEvent == 0) {
 			QRemoteObjectSettingsStore::timerEvent(event);
 			return;
 		}
 
 		QTimerEvent* sigval1 = event;
-		miqt_exec_callback_QRemoteObjectSettingsStore_timerEvent(this, handle__timerEvent, sigval1);
-
+		vtbl->timerEvent(this, sigval1);
 	}
 
-	friend void QRemoteObjectSettingsStore_virtualbase_timerEvent(void* self, QTimerEvent* event);
+	friend void QRemoteObjectSettingsStore_virtualbase_timerEvent(VirtualQRemoteObjectSettingsStore* self, QTimerEvent* event);
 
-	// cgo.Handle value for overwritten implementation
-	intptr_t handle__childEvent = 0;
-
-	// Subclass to allow providing a Go implementation
 	virtual void childEvent(QChildEvent* event) override {
-		if (handle__childEvent == 0) {
+		if (vtbl->childEvent == 0) {
 			QRemoteObjectSettingsStore::childEvent(event);
 			return;
 		}
 
 		QChildEvent* sigval1 = event;
-		miqt_exec_callback_QRemoteObjectSettingsStore_childEvent(this, handle__childEvent, sigval1);
-
+		vtbl->childEvent(this, sigval1);
 	}
 
-	friend void QRemoteObjectSettingsStore_virtualbase_childEvent(void* self, QChildEvent* event);
+	friend void QRemoteObjectSettingsStore_virtualbase_childEvent(VirtualQRemoteObjectSettingsStore* self, QChildEvent* event);
 
-	// cgo.Handle value for overwritten implementation
-	intptr_t handle__customEvent = 0;
-
-	// Subclass to allow providing a Go implementation
 	virtual void customEvent(QEvent* event) override {
-		if (handle__customEvent == 0) {
+		if (vtbl->customEvent == 0) {
 			QRemoteObjectSettingsStore::customEvent(event);
 			return;
 		}
 
 		QEvent* sigval1 = event;
-		miqt_exec_callback_QRemoteObjectSettingsStore_customEvent(this, handle__customEvent, sigval1);
-
+		vtbl->customEvent(this, sigval1);
 	}
 
-	friend void QRemoteObjectSettingsStore_virtualbase_customEvent(void* self, QEvent* event);
+	friend void QRemoteObjectSettingsStore_virtualbase_customEvent(VirtualQRemoteObjectSettingsStore* self, QEvent* event);
 
-	// cgo.Handle value for overwritten implementation
-	intptr_t handle__connectNotify = 0;
-
-	// Subclass to allow providing a Go implementation
 	virtual void connectNotify(const QMetaMethod& signal) override {
-		if (handle__connectNotify == 0) {
+		if (vtbl->connectNotify == 0) {
 			QRemoteObjectSettingsStore::connectNotify(signal);
 			return;
 		}
@@ -266,18 +220,13 @@ public:
 		const QMetaMethod& signal_ret = signal;
 		// Cast returned reference into pointer
 		QMetaMethod* sigval1 = const_cast<QMetaMethod*>(&signal_ret);
-		miqt_exec_callback_QRemoteObjectSettingsStore_connectNotify(this, handle__connectNotify, sigval1);
-
+		vtbl->connectNotify(this, sigval1);
 	}
 
-	friend void QRemoteObjectSettingsStore_virtualbase_connectNotify(void* self, QMetaMethod* signal);
+	friend void QRemoteObjectSettingsStore_virtualbase_connectNotify(VirtualQRemoteObjectSettingsStore* self, QMetaMethod* signal);
 
-	// cgo.Handle value for overwritten implementation
-	intptr_t handle__disconnectNotify = 0;
-
-	// Subclass to allow providing a Go implementation
 	virtual void disconnectNotify(const QMetaMethod& signal) override {
-		if (handle__disconnectNotify == 0) {
+		if (vtbl->disconnectNotify == 0) {
 			QRemoteObjectSettingsStore::disconnectNotify(signal);
 			return;
 		}
@@ -285,25 +234,26 @@ public:
 		const QMetaMethod& signal_ret = signal;
 		// Cast returned reference into pointer
 		QMetaMethod* sigval1 = const_cast<QMetaMethod*>(&signal_ret);
-		miqt_exec_callback_QRemoteObjectSettingsStore_disconnectNotify(this, handle__disconnectNotify, sigval1);
-
+		vtbl->disconnectNotify(this, sigval1);
 	}
 
-	friend void QRemoteObjectSettingsStore_virtualbase_disconnectNotify(void* self, QMetaMethod* signal);
+	friend void QRemoteObjectSettingsStore_virtualbase_disconnectNotify(VirtualQRemoteObjectSettingsStore* self, QMetaMethod* signal);
 
 	// Wrappers to allow calling protected methods:
-	friend QObject* QRemoteObjectSettingsStore_protectedbase_sender(bool* _dynamic_cast_ok, const void* self);
-	friend int QRemoteObjectSettingsStore_protectedbase_senderSignalIndex(bool* _dynamic_cast_ok, const void* self);
-	friend int QRemoteObjectSettingsStore_protectedbase_receivers(bool* _dynamic_cast_ok, const void* self, const char* signal);
-	friend bool QRemoteObjectSettingsStore_protectedbase_isSignalConnected(bool* _dynamic_cast_ok, const void* self, QMetaMethod* signal);
+	friend QObject* QRemoteObjectSettingsStore_protectedbase_sender(const VirtualQRemoteObjectSettingsStore* self);
+	friend int QRemoteObjectSettingsStore_protectedbase_senderSignalIndex(const VirtualQRemoteObjectSettingsStore* self);
+	friend int QRemoteObjectSettingsStore_protectedbase_receivers(const VirtualQRemoteObjectSettingsStore* self, const char* signal);
+	friend bool QRemoteObjectSettingsStore_protectedbase_isSignalConnected(const VirtualQRemoteObjectSettingsStore* self, QMetaMethod* signal);
 };
 
-QRemoteObjectSettingsStore* QRemoteObjectSettingsStore_new() {
-	return new (std::nothrow) VirtualQRemoteObjectSettingsStore();
+VirtualQRemoteObjectSettingsStore* QRemoteObjectSettingsStore_new(const QRemoteObjectSettingsStore_VTable* vtbl, size_t vdata) {
+	void* _mem_ = ::operator new(seaqt_aligned_sizeof<VirtualQRemoteObjectSettingsStore>() + vdata, std::nothrow);
+	return _mem_ ? new (_mem_)VirtualQRemoteObjectSettingsStore(vtbl) : nullptr;
 }
 
-QRemoteObjectSettingsStore* QRemoteObjectSettingsStore_new2(QObject* parent) {
-	return new (std::nothrow) VirtualQRemoteObjectSettingsStore(parent);
+VirtualQRemoteObjectSettingsStore* QRemoteObjectSettingsStore_new2(const QRemoteObjectSettingsStore_VTable* vtbl, size_t vdata, QObject* parent) {
+	void* _mem_ = ::operator new(seaqt_aligned_sizeof<VirtualQRemoteObjectSettingsStore>() + vdata, std::nothrow);
+	return _mem_ ? new (_mem_)VirtualQRemoteObjectSettingsStore(vtbl, parent) : nullptr;
 }
 
 void QRemoteObjectSettingsStore_virtbase(QRemoteObjectSettingsStore* src, QRemoteObjectAbstractPersistedStore** outptr_QRemoteObjectAbstractPersistedStore) {
@@ -383,59 +333,25 @@ struct seaqt_string QRemoteObjectSettingsStore_tr3(const char* s, const char* c,
 }
 
 const QMetaObject* QRemoteObjectSettingsStore_staticMetaObject() { return &QRemoteObjectSettingsStore::staticMetaObject; }
-bool QRemoteObjectSettingsStore_override_virtual_metaObject(void* self, intptr_t slot) {
-	VirtualQRemoteObjectSettingsStore* self_cast = dynamic_cast<VirtualQRemoteObjectSettingsStore*>( (QRemoteObjectSettingsStore*)(self) );
-	if (self_cast == nullptr) {
-		return false;
-	}
+void* QRemoteObjectSettingsStore_vdata(VirtualQRemoteObjectSettingsStore* self) { return reinterpret_cast<void*>(reinterpret_cast<char*>(self) + seaqt_aligned_sizeof<VirtualQRemoteObjectSettingsStore>()); }
+VirtualQRemoteObjectSettingsStore* vdata_QRemoteObjectSettingsStore(void* vdata) { return reinterpret_cast<VirtualQRemoteObjectSettingsStore*>(reinterpret_cast<char*>(vdata) - seaqt_aligned_sizeof<VirtualQRemoteObjectSettingsStore>()); }
 
-	self_cast->handle__metaObject = slot;
-	return true;
+QMetaObject* QRemoteObjectSettingsStore_virtualbase_metaObject(const VirtualQRemoteObjectSettingsStore* self) {
+
+	return (QMetaObject*) self->QRemoteObjectSettingsStore::metaObject();
 }
 
-QMetaObject* QRemoteObjectSettingsStore_virtualbase_metaObject(const void* self) {
-	return (QMetaObject*) static_cast<const VirtualQRemoteObjectSettingsStore*>(self)->QRemoteObjectSettingsStore::metaObject();
+void* QRemoteObjectSettingsStore_virtualbase_metacast(VirtualQRemoteObjectSettingsStore* self, const char* param1) {
+
+	return self->QRemoteObjectSettingsStore::qt_metacast(param1);
 }
 
-bool QRemoteObjectSettingsStore_override_virtual_metacast(void* self, intptr_t slot) {
-	VirtualQRemoteObjectSettingsStore* self_cast = dynamic_cast<VirtualQRemoteObjectSettingsStore*>( (QRemoteObjectSettingsStore*)(self) );
-	if (self_cast == nullptr) {
-		return false;
-	}
+int QRemoteObjectSettingsStore_virtualbase_metacall(VirtualQRemoteObjectSettingsStore* self, int param1, int param2, void** param3) {
 
-	self_cast->handle__metacast = slot;
-	return true;
+	return self->QRemoteObjectSettingsStore::qt_metacall(static_cast<QMetaObject::Call>(param1), static_cast<int>(param2), param3);
 }
 
-void* QRemoteObjectSettingsStore_virtualbase_metacast(void* self, const char* param1) {
-	return static_cast<VirtualQRemoteObjectSettingsStore*>(self)->QRemoteObjectSettingsStore::qt_metacast(param1);
-}
-
-bool QRemoteObjectSettingsStore_override_virtual_metacall(void* self, intptr_t slot) {
-	VirtualQRemoteObjectSettingsStore* self_cast = dynamic_cast<VirtualQRemoteObjectSettingsStore*>( (QRemoteObjectSettingsStore*)(self) );
-	if (self_cast == nullptr) {
-		return false;
-	}
-
-	self_cast->handle__metacall = slot;
-	return true;
-}
-
-int QRemoteObjectSettingsStore_virtualbase_metacall(void* self, int param1, int param2, void** param3) {
-	return static_cast<VirtualQRemoteObjectSettingsStore*>(self)->QRemoteObjectSettingsStore::qt_metacall(static_cast<QMetaObject::Call>(param1), static_cast<int>(param2), param3);
-}
-
-bool QRemoteObjectSettingsStore_override_virtual_saveProperties(void* self, intptr_t slot) {
-	VirtualQRemoteObjectSettingsStore* self_cast = dynamic_cast<VirtualQRemoteObjectSettingsStore*>( (QRemoteObjectSettingsStore*)(self) );
-	if (self_cast == nullptr) {
-		return false;
-	}
-
-	self_cast->handle__saveProperties = slot;
-	return true;
-}
-
-void QRemoteObjectSettingsStore_virtualbase_saveProperties(void* self, struct seaqt_string repName, struct seaqt_string repSig, struct seaqt_array /* of QVariant* */  values) {
+void QRemoteObjectSettingsStore_virtualbase_saveProperties(VirtualQRemoteObjectSettingsStore* self, struct seaqt_string repName, struct seaqt_string repSig, struct seaqt_array /* of QVariant* */  values) {
 	QString repName_QString = QString::fromUtf8(repName.data, repName.len);
 	QByteArray repSig_QByteArray(repSig.data, repSig.len);
 	QVariantList values_QList;
@@ -444,23 +360,15 @@ void QRemoteObjectSettingsStore_virtualbase_saveProperties(void* self, struct se
 	for(size_t i = 0; i < values.len; ++i) {
 		values_QList.push_back(*(values_arr[i]));
 	}
-	static_cast<VirtualQRemoteObjectSettingsStore*>(self)->QRemoteObjectSettingsStore::saveProperties(repName_QString, repSig_QByteArray, values_QList);
+
+	self->QRemoteObjectSettingsStore::saveProperties(repName_QString, repSig_QByteArray, values_QList);
 }
 
-bool QRemoteObjectSettingsStore_override_virtual_restoreProperties(void* self, intptr_t slot) {
-	VirtualQRemoteObjectSettingsStore* self_cast = dynamic_cast<VirtualQRemoteObjectSettingsStore*>( (QRemoteObjectSettingsStore*)(self) );
-	if (self_cast == nullptr) {
-		return false;
-	}
-
-	self_cast->handle__restoreProperties = slot;
-	return true;
-}
-
-struct seaqt_array /* of QVariant* */  QRemoteObjectSettingsStore_virtualbase_restoreProperties(void* self, struct seaqt_string repName, struct seaqt_string repSig) {
+struct seaqt_array /* of QVariant* */  QRemoteObjectSettingsStore_virtualbase_restoreProperties(VirtualQRemoteObjectSettingsStore* self, struct seaqt_string repName, struct seaqt_string repSig) {
 	QString repName_QString = QString::fromUtf8(repName.data, repName.len);
 	QByteArray repSig_QByteArray(repSig.data, repSig.len);
-	QVariantList _ret = static_cast<VirtualQRemoteObjectSettingsStore*>(self)->QRemoteObjectSettingsStore::restoreProperties(repName_QString, repSig_QByteArray);
+
+	QVariantList _ret = self->QRemoteObjectSettingsStore::restoreProperties(repName_QString, repSig_QByteArray);
 	// Convert QList<> from C++ memory to manually-managed C memory
 	QVariant** _arr = static_cast<QVariant**>(malloc(sizeof(QVariant*) * _ret.length()));
 	for (size_t i = 0, e = _ret.length(); i < e; ++i) {
@@ -472,146 +380,55 @@ struct seaqt_array /* of QVariant* */  QRemoteObjectSettingsStore_virtualbase_re
 	return _out;
 }
 
-bool QRemoteObjectSettingsStore_override_virtual_event(void* self, intptr_t slot) {
-	VirtualQRemoteObjectSettingsStore* self_cast = dynamic_cast<VirtualQRemoteObjectSettingsStore*>( (QRemoteObjectSettingsStore*)(self) );
-	if (self_cast == nullptr) {
-		return false;
-	}
+bool QRemoteObjectSettingsStore_virtualbase_event(VirtualQRemoteObjectSettingsStore* self, QEvent* event) {
 
-	self_cast->handle__event = slot;
-	return true;
+	return self->QRemoteObjectSettingsStore::event(event);
 }
 
-bool QRemoteObjectSettingsStore_virtualbase_event(void* self, QEvent* event) {
-	return static_cast<VirtualQRemoteObjectSettingsStore*>(self)->QRemoteObjectSettingsStore::event(event);
+bool QRemoteObjectSettingsStore_virtualbase_eventFilter(VirtualQRemoteObjectSettingsStore* self, QObject* watched, QEvent* event) {
+
+	return self->QRemoteObjectSettingsStore::eventFilter(watched, event);
 }
 
-bool QRemoteObjectSettingsStore_override_virtual_eventFilter(void* self, intptr_t slot) {
-	VirtualQRemoteObjectSettingsStore* self_cast = dynamic_cast<VirtualQRemoteObjectSettingsStore*>( (QRemoteObjectSettingsStore*)(self) );
-	if (self_cast == nullptr) {
-		return false;
-	}
+void QRemoteObjectSettingsStore_virtualbase_timerEvent(VirtualQRemoteObjectSettingsStore* self, QTimerEvent* event) {
 
-	self_cast->handle__eventFilter = slot;
-	return true;
+	self->QRemoteObjectSettingsStore::timerEvent(event);
 }
 
-bool QRemoteObjectSettingsStore_virtualbase_eventFilter(void* self, QObject* watched, QEvent* event) {
-	return static_cast<VirtualQRemoteObjectSettingsStore*>(self)->QRemoteObjectSettingsStore::eventFilter(watched, event);
+void QRemoteObjectSettingsStore_virtualbase_childEvent(VirtualQRemoteObjectSettingsStore* self, QChildEvent* event) {
+
+	self->QRemoteObjectSettingsStore::childEvent(event);
 }
 
-bool QRemoteObjectSettingsStore_override_virtual_timerEvent(void* self, intptr_t slot) {
-	VirtualQRemoteObjectSettingsStore* self_cast = dynamic_cast<VirtualQRemoteObjectSettingsStore*>( (QRemoteObjectSettingsStore*)(self) );
-	if (self_cast == nullptr) {
-		return false;
-	}
+void QRemoteObjectSettingsStore_virtualbase_customEvent(VirtualQRemoteObjectSettingsStore* self, QEvent* event) {
 
-	self_cast->handle__timerEvent = slot;
-	return true;
+	self->QRemoteObjectSettingsStore::customEvent(event);
 }
 
-void QRemoteObjectSettingsStore_virtualbase_timerEvent(void* self, QTimerEvent* event) {
-	static_cast<VirtualQRemoteObjectSettingsStore*>(self)->QRemoteObjectSettingsStore::timerEvent(event);
+void QRemoteObjectSettingsStore_virtualbase_connectNotify(VirtualQRemoteObjectSettingsStore* self, QMetaMethod* signal) {
+
+	self->QRemoteObjectSettingsStore::connectNotify(*signal);
 }
 
-bool QRemoteObjectSettingsStore_override_virtual_childEvent(void* self, intptr_t slot) {
-	VirtualQRemoteObjectSettingsStore* self_cast = dynamic_cast<VirtualQRemoteObjectSettingsStore*>( (QRemoteObjectSettingsStore*)(self) );
-	if (self_cast == nullptr) {
-		return false;
-	}
+void QRemoteObjectSettingsStore_virtualbase_disconnectNotify(VirtualQRemoteObjectSettingsStore* self, QMetaMethod* signal) {
 
-	self_cast->handle__childEvent = slot;
-	return true;
+	self->QRemoteObjectSettingsStore::disconnectNotify(*signal);
 }
 
-void QRemoteObjectSettingsStore_virtualbase_childEvent(void* self, QChildEvent* event) {
-	static_cast<VirtualQRemoteObjectSettingsStore*>(self)->QRemoteObjectSettingsStore::childEvent(event);
+QObject* QRemoteObjectSettingsStore_protectedbase_sender(const VirtualQRemoteObjectSettingsStore* self) {
+	return self->sender();
 }
 
-bool QRemoteObjectSettingsStore_override_virtual_customEvent(void* self, intptr_t slot) {
-	VirtualQRemoteObjectSettingsStore* self_cast = dynamic_cast<VirtualQRemoteObjectSettingsStore*>( (QRemoteObjectSettingsStore*)(self) );
-	if (self_cast == nullptr) {
-		return false;
-	}
-
-	self_cast->handle__customEvent = slot;
-	return true;
+int QRemoteObjectSettingsStore_protectedbase_senderSignalIndex(const VirtualQRemoteObjectSettingsStore* self) {
+	return self->senderSignalIndex();
 }
 
-void QRemoteObjectSettingsStore_virtualbase_customEvent(void* self, QEvent* event) {
-	static_cast<VirtualQRemoteObjectSettingsStore*>(self)->QRemoteObjectSettingsStore::customEvent(event);
+int QRemoteObjectSettingsStore_protectedbase_receivers(const VirtualQRemoteObjectSettingsStore* self, const char* signal) {
+	return self->receivers(signal);
 }
 
-bool QRemoteObjectSettingsStore_override_virtual_connectNotify(void* self, intptr_t slot) {
-	VirtualQRemoteObjectSettingsStore* self_cast = dynamic_cast<VirtualQRemoteObjectSettingsStore*>( (QRemoteObjectSettingsStore*)(self) );
-	if (self_cast == nullptr) {
-		return false;
-	}
-
-	self_cast->handle__connectNotify = slot;
-	return true;
-}
-
-void QRemoteObjectSettingsStore_virtualbase_connectNotify(void* self, QMetaMethod* signal) {
-	static_cast<VirtualQRemoteObjectSettingsStore*>(self)->QRemoteObjectSettingsStore::connectNotify(*signal);
-}
-
-bool QRemoteObjectSettingsStore_override_virtual_disconnectNotify(void* self, intptr_t slot) {
-	VirtualQRemoteObjectSettingsStore* self_cast = dynamic_cast<VirtualQRemoteObjectSettingsStore*>( (QRemoteObjectSettingsStore*)(self) );
-	if (self_cast == nullptr) {
-		return false;
-	}
-
-	self_cast->handle__disconnectNotify = slot;
-	return true;
-}
-
-void QRemoteObjectSettingsStore_virtualbase_disconnectNotify(void* self, QMetaMethod* signal) {
-	static_cast<VirtualQRemoteObjectSettingsStore*>(self)->QRemoteObjectSettingsStore::disconnectNotify(*signal);
-}
-
-QObject* QRemoteObjectSettingsStore_protectedbase_sender(bool* _dynamic_cast_ok, const void* self) {
-	VirtualQRemoteObjectSettingsStore* self_cast = dynamic_cast<VirtualQRemoteObjectSettingsStore*>( (QRemoteObjectSettingsStore*)(self) );
-	if (self_cast == nullptr) {
-		*_dynamic_cast_ok = false;
-		return nullptr;
-	}
-
-	*_dynamic_cast_ok = true;
-	return self_cast->sender();
-}
-
-int QRemoteObjectSettingsStore_protectedbase_senderSignalIndex(bool* _dynamic_cast_ok, const void* self) {
-	VirtualQRemoteObjectSettingsStore* self_cast = dynamic_cast<VirtualQRemoteObjectSettingsStore*>( (QRemoteObjectSettingsStore*)(self) );
-	if (self_cast == nullptr) {
-		*_dynamic_cast_ok = false;
-		return 0;
-	}
-
-	*_dynamic_cast_ok = true;
-	return self_cast->senderSignalIndex();
-}
-
-int QRemoteObjectSettingsStore_protectedbase_receivers(bool* _dynamic_cast_ok, const void* self, const char* signal) {
-	VirtualQRemoteObjectSettingsStore* self_cast = dynamic_cast<VirtualQRemoteObjectSettingsStore*>( (QRemoteObjectSettingsStore*)(self) );
-	if (self_cast == nullptr) {
-		*_dynamic_cast_ok = false;
-		return 0;
-	}
-
-	*_dynamic_cast_ok = true;
-	return self_cast->receivers(signal);
-}
-
-bool QRemoteObjectSettingsStore_protectedbase_isSignalConnected(bool* _dynamic_cast_ok, const void* self, QMetaMethod* signal) {
-	VirtualQRemoteObjectSettingsStore* self_cast = dynamic_cast<VirtualQRemoteObjectSettingsStore*>( (QRemoteObjectSettingsStore*)(self) );
-	if (self_cast == nullptr) {
-		*_dynamic_cast_ok = false;
-		return false;
-	}
-
-	*_dynamic_cast_ok = true;
-	return self_cast->isSignalConnected(*signal);
+bool QRemoteObjectSettingsStore_protectedbase_isSignalConnected(const VirtualQRemoteObjectSettingsStore* self, QMetaMethod* signal) {
+	return self->isSignalConnected(*signal);
 }
 
 void QRemoteObjectSettingsStore_delete(QRemoteObjectSettingsStore* self) {

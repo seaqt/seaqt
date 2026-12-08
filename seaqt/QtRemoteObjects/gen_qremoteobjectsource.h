@@ -26,6 +26,7 @@ typedef struct SourceApiMap SourceApiMap;
 
 ModelInfo* ModelInfo_new(ModelInfo* param1);
 ModelInfo* ModelInfo_new2();
+
 QAbstractItemModel* ModelInfo_ptr(const ModelInfo* self);
 void ModelInfo_setPtr(ModelInfo* self, QAbstractItemModel* ptr);
 struct seaqt_string ModelInfo_name(const ModelInfo* self);

@@ -30,7 +30,19 @@ typedef struct QSGTexture QSGTexture;
 typedef struct QSGTextureMaterial QSGTextureMaterial;
 #endif
 
-QSGOpaqueTextureMaterial* QSGOpaqueTextureMaterial_new();
+typedef struct VirtualQSGOpaqueTextureMaterial VirtualQSGOpaqueTextureMaterial;
+typedef struct QSGOpaqueTextureMaterial_VTable{
+	void (*destructor)(VirtualQSGOpaqueTextureMaterial* self);
+	QSGMaterialType* (*type)(const VirtualQSGOpaqueTextureMaterial* self);
+	QSGMaterialShader* (*createShader)(const VirtualQSGOpaqueTextureMaterial* self, int renderMode);
+	int (*compare)(const VirtualQSGOpaqueTextureMaterial* self, QSGMaterial* other);
+}QSGOpaqueTextureMaterial_VTable;
+
+void* QSGOpaqueTextureMaterial_vdata(VirtualQSGOpaqueTextureMaterial* self);
+VirtualQSGOpaqueTextureMaterial* vdata_QSGOpaqueTextureMaterial(void* vdata);
+
+VirtualQSGOpaqueTextureMaterial* QSGOpaqueTextureMaterial_new(const QSGOpaqueTextureMaterial_VTable* vtbl, size_t vdata);
+
 void QSGOpaqueTextureMaterial_virtbase(QSGOpaqueTextureMaterial* src, QSGMaterial** outptr_QSGMaterial);
 QSGMaterialType* QSGOpaqueTextureMaterial_type(const QSGOpaqueTextureMaterial* self);
 QSGMaterialShader* QSGOpaqueTextureMaterial_createShader(const QSGOpaqueTextureMaterial* self, int renderMode);
@@ -48,26 +60,32 @@ int QSGOpaqueTextureMaterial_verticalWrapMode(const QSGOpaqueTextureMaterial* se
 void QSGOpaqueTextureMaterial_setAnisotropyLevel(QSGOpaqueTextureMaterial* self, int level);
 int QSGOpaqueTextureMaterial_anisotropyLevel(const QSGOpaqueTextureMaterial* self);
 
-bool QSGOpaqueTextureMaterial_override_virtual_type(void* self, intptr_t slot);
-QSGMaterialType* QSGOpaqueTextureMaterial_virtualbase_type(const void* self);
-bool QSGOpaqueTextureMaterial_override_virtual_createShader(void* self, intptr_t slot);
-QSGMaterialShader* QSGOpaqueTextureMaterial_virtualbase_createShader(const void* self, int renderMode);
-bool QSGOpaqueTextureMaterial_override_virtual_compare(void* self, intptr_t slot);
-int QSGOpaqueTextureMaterial_virtualbase_compare(const void* self, QSGMaterial* other);
+QSGMaterialType* QSGOpaqueTextureMaterial_virtualbase_type(const VirtualQSGOpaqueTextureMaterial* self);
+QSGMaterialShader* QSGOpaqueTextureMaterial_virtualbase_createShader(const VirtualQSGOpaqueTextureMaterial* self, int renderMode);
+int QSGOpaqueTextureMaterial_virtualbase_compare(const VirtualQSGOpaqueTextureMaterial* self, QSGMaterial* other);
 
 void QSGOpaqueTextureMaterial_delete(QSGOpaqueTextureMaterial* self);
 
-QSGTextureMaterial* QSGTextureMaterial_new();
+typedef struct VirtualQSGTextureMaterial VirtualQSGTextureMaterial;
+typedef struct QSGTextureMaterial_VTable{
+	void (*destructor)(VirtualQSGTextureMaterial* self);
+	QSGMaterialType* (*type)(const VirtualQSGTextureMaterial* self);
+	QSGMaterialShader* (*createShader)(const VirtualQSGTextureMaterial* self, int renderMode);
+	int (*compare)(const VirtualQSGTextureMaterial* self, QSGMaterial* other);
+}QSGTextureMaterial_VTable;
+
+void* QSGTextureMaterial_vdata(VirtualQSGTextureMaterial* self);
+VirtualQSGTextureMaterial* vdata_QSGTextureMaterial(void* vdata);
+
+VirtualQSGTextureMaterial* QSGTextureMaterial_new(const QSGTextureMaterial_VTable* vtbl, size_t vdata);
+
 void QSGTextureMaterial_virtbase(QSGTextureMaterial* src, QSGOpaqueTextureMaterial** outptr_QSGOpaqueTextureMaterial);
 QSGMaterialType* QSGTextureMaterial_type(const QSGTextureMaterial* self);
 QSGMaterialShader* QSGTextureMaterial_createShader(const QSGTextureMaterial* self, int renderMode);
 
-bool QSGTextureMaterial_override_virtual_type(void* self, intptr_t slot);
-QSGMaterialType* QSGTextureMaterial_virtualbase_type(const void* self);
-bool QSGTextureMaterial_override_virtual_createShader(void* self, intptr_t slot);
-QSGMaterialShader* QSGTextureMaterial_virtualbase_createShader(const void* self, int renderMode);
-bool QSGTextureMaterial_override_virtual_compare(void* self, intptr_t slot);
-int QSGTextureMaterial_virtualbase_compare(const void* self, QSGMaterial* other);
+QSGMaterialType* QSGTextureMaterial_virtualbase_type(const VirtualQSGTextureMaterial* self);
+QSGMaterialShader* QSGTextureMaterial_virtualbase_createShader(const VirtualQSGTextureMaterial* self, int renderMode);
+int QSGTextureMaterial_virtualbase_compare(const VirtualQSGTextureMaterial* self, QSGMaterial* other);
 
 void QSGTextureMaterial_delete(QSGTextureMaterial* self);
 

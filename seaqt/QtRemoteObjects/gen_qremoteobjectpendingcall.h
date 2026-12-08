@@ -38,6 +38,7 @@ typedef struct QVariant QVariant;
 
 QRemoteObjectPendingCall* QRemoteObjectPendingCall_new();
 QRemoteObjectPendingCall* QRemoteObjectPendingCall_new2(QRemoteObjectPendingCall* other);
+
 void QRemoteObjectPendingCall_operatorAssign(QRemoteObjectPendingCall* self, QRemoteObjectPendingCall* other);
 QVariant* QRemoteObjectPendingCall_returnValue(const QRemoteObjectPendingCall* self);
 int QRemoteObjectPendingCall_error(const QRemoteObjectPendingCall* self);
@@ -48,8 +49,27 @@ bool QRemoteObjectPendingCall_waitForFinishedWithTimeout(QRemoteObjectPendingCal
 
 void QRemoteObjectPendingCall_delete(QRemoteObjectPendingCall* self);
 
-QRemoteObjectPendingCallWatcher* QRemoteObjectPendingCallWatcher_new(QRemoteObjectPendingCall* call);
-QRemoteObjectPendingCallWatcher* QRemoteObjectPendingCallWatcher_new2(QRemoteObjectPendingCall* call, QObject* parent);
+typedef struct VirtualQRemoteObjectPendingCallWatcher VirtualQRemoteObjectPendingCallWatcher;
+typedef struct QRemoteObjectPendingCallWatcher_VTable{
+	void (*destructor)(VirtualQRemoteObjectPendingCallWatcher* self);
+	QMetaObject* (*metaObject)(const VirtualQRemoteObjectPendingCallWatcher* self);
+	void* (*metacast)(VirtualQRemoteObjectPendingCallWatcher* self, const char* param1);
+	int (*metacall)(VirtualQRemoteObjectPendingCallWatcher* self, int param1, int param2, void** param3);
+	bool (*event)(VirtualQRemoteObjectPendingCallWatcher* self, QEvent* event);
+	bool (*eventFilter)(VirtualQRemoteObjectPendingCallWatcher* self, QObject* watched, QEvent* event);
+	void (*timerEvent)(VirtualQRemoteObjectPendingCallWatcher* self, QTimerEvent* event);
+	void (*childEvent)(VirtualQRemoteObjectPendingCallWatcher* self, QChildEvent* event);
+	void (*customEvent)(VirtualQRemoteObjectPendingCallWatcher* self, QEvent* event);
+	void (*connectNotify)(VirtualQRemoteObjectPendingCallWatcher* self, QMetaMethod* signal);
+	void (*disconnectNotify)(VirtualQRemoteObjectPendingCallWatcher* self, QMetaMethod* signal);
+}QRemoteObjectPendingCallWatcher_VTable;
+
+void* QRemoteObjectPendingCallWatcher_vdata(VirtualQRemoteObjectPendingCallWatcher* self);
+VirtualQRemoteObjectPendingCallWatcher* vdata_QRemoteObjectPendingCallWatcher(void* vdata);
+
+VirtualQRemoteObjectPendingCallWatcher* QRemoteObjectPendingCallWatcher_new(const QRemoteObjectPendingCallWatcher_VTable* vtbl, size_t vdata, QRemoteObjectPendingCall* call);
+VirtualQRemoteObjectPendingCallWatcher* QRemoteObjectPendingCallWatcher_new2(const QRemoteObjectPendingCallWatcher_VTable* vtbl, size_t vdata, QRemoteObjectPendingCall* call, QObject* parent);
+
 void QRemoteObjectPendingCallWatcher_virtbase(QRemoteObjectPendingCallWatcher* src, QObject** outptr_QObject, QRemoteObjectPendingCall** outptr_QRemoteObjectPendingCall);
 QMetaObject* QRemoteObjectPendingCallWatcher_metaObject(const QRemoteObjectPendingCallWatcher* self);
 void* QRemoteObjectPendingCallWatcher_metacast(QRemoteObjectPendingCallWatcher* self, const char* param1);
@@ -62,31 +82,21 @@ void QRemoteObjectPendingCallWatcher_connect_finished(QRemoteObjectPendingCallWa
 struct seaqt_string QRemoteObjectPendingCallWatcher_tr2(const char* s, const char* c);
 struct seaqt_string QRemoteObjectPendingCallWatcher_tr3(const char* s, const char* c, int n);
 
-bool QRemoteObjectPendingCallWatcher_override_virtual_metaObject(void* self, intptr_t slot);
-QMetaObject* QRemoteObjectPendingCallWatcher_virtualbase_metaObject(const void* self);
-bool QRemoteObjectPendingCallWatcher_override_virtual_metacast(void* self, intptr_t slot);
-void* QRemoteObjectPendingCallWatcher_virtualbase_metacast(void* self, const char* param1);
-bool QRemoteObjectPendingCallWatcher_override_virtual_metacall(void* self, intptr_t slot);
-int QRemoteObjectPendingCallWatcher_virtualbase_metacall(void* self, int param1, int param2, void** param3);
-bool QRemoteObjectPendingCallWatcher_override_virtual_event(void* self, intptr_t slot);
-bool QRemoteObjectPendingCallWatcher_virtualbase_event(void* self, QEvent* event);
-bool QRemoteObjectPendingCallWatcher_override_virtual_eventFilter(void* self, intptr_t slot);
-bool QRemoteObjectPendingCallWatcher_virtualbase_eventFilter(void* self, QObject* watched, QEvent* event);
-bool QRemoteObjectPendingCallWatcher_override_virtual_timerEvent(void* self, intptr_t slot);
-void QRemoteObjectPendingCallWatcher_virtualbase_timerEvent(void* self, QTimerEvent* event);
-bool QRemoteObjectPendingCallWatcher_override_virtual_childEvent(void* self, intptr_t slot);
-void QRemoteObjectPendingCallWatcher_virtualbase_childEvent(void* self, QChildEvent* event);
-bool QRemoteObjectPendingCallWatcher_override_virtual_customEvent(void* self, intptr_t slot);
-void QRemoteObjectPendingCallWatcher_virtualbase_customEvent(void* self, QEvent* event);
-bool QRemoteObjectPendingCallWatcher_override_virtual_connectNotify(void* self, intptr_t slot);
-void QRemoteObjectPendingCallWatcher_virtualbase_connectNotify(void* self, QMetaMethod* signal);
-bool QRemoteObjectPendingCallWatcher_override_virtual_disconnectNotify(void* self, intptr_t slot);
-void QRemoteObjectPendingCallWatcher_virtualbase_disconnectNotify(void* self, QMetaMethod* signal);
+QMetaObject* QRemoteObjectPendingCallWatcher_virtualbase_metaObject(const VirtualQRemoteObjectPendingCallWatcher* self);
+void* QRemoteObjectPendingCallWatcher_virtualbase_metacast(VirtualQRemoteObjectPendingCallWatcher* self, const char* param1);
+int QRemoteObjectPendingCallWatcher_virtualbase_metacall(VirtualQRemoteObjectPendingCallWatcher* self, int param1, int param2, void** param3);
+bool QRemoteObjectPendingCallWatcher_virtualbase_event(VirtualQRemoteObjectPendingCallWatcher* self, QEvent* event);
+bool QRemoteObjectPendingCallWatcher_virtualbase_eventFilter(VirtualQRemoteObjectPendingCallWatcher* self, QObject* watched, QEvent* event);
+void QRemoteObjectPendingCallWatcher_virtualbase_timerEvent(VirtualQRemoteObjectPendingCallWatcher* self, QTimerEvent* event);
+void QRemoteObjectPendingCallWatcher_virtualbase_childEvent(VirtualQRemoteObjectPendingCallWatcher* self, QChildEvent* event);
+void QRemoteObjectPendingCallWatcher_virtualbase_customEvent(VirtualQRemoteObjectPendingCallWatcher* self, QEvent* event);
+void QRemoteObjectPendingCallWatcher_virtualbase_connectNotify(VirtualQRemoteObjectPendingCallWatcher* self, QMetaMethod* signal);
+void QRemoteObjectPendingCallWatcher_virtualbase_disconnectNotify(VirtualQRemoteObjectPendingCallWatcher* self, QMetaMethod* signal);
 
-QObject* QRemoteObjectPendingCallWatcher_protectedbase_sender(bool* _dynamic_cast_ok, const void* self);
-int QRemoteObjectPendingCallWatcher_protectedbase_senderSignalIndex(bool* _dynamic_cast_ok, const void* self);
-int QRemoteObjectPendingCallWatcher_protectedbase_receivers(bool* _dynamic_cast_ok, const void* self, const char* signal);
-bool QRemoteObjectPendingCallWatcher_protectedbase_isSignalConnected(bool* _dynamic_cast_ok, const void* self, QMetaMethod* signal);
+QObject* QRemoteObjectPendingCallWatcher_protectedbase_sender(const VirtualQRemoteObjectPendingCallWatcher* self);
+int QRemoteObjectPendingCallWatcher_protectedbase_senderSignalIndex(const VirtualQRemoteObjectPendingCallWatcher* self);
+int QRemoteObjectPendingCallWatcher_protectedbase_receivers(const VirtualQRemoteObjectPendingCallWatcher* self, const char* signal);
+bool QRemoteObjectPendingCallWatcher_protectedbase_isSignalConnected(const VirtualQRemoteObjectPendingCallWatcher* self, QMetaMethod* signal);
 
 const QMetaObject* QRemoteObjectPendingCallWatcher_staticMetaObject();
 void QRemoteObjectPendingCallWatcher_delete(QRemoteObjectPendingCallWatcher* self);

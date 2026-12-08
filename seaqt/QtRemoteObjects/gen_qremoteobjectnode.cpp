@@ -27,116 +27,67 @@
 #include <qremoteobjectnode.h>
 #include "gen_qremoteobjectnode.h"
 
+#ifndef SEAQT_ALIGNED_SIZEOF
+#define SEAQT_ALIGNED_SIZEOF 1
+#include <cstddef>
+template<typename T>
+static constexpr std::size_t seaqt_aligned_sizeof() {
+	constexpr auto alignment = sizeof(std::max_align_t);
+	return (sizeof(T) + alignment - 1) & ~(alignment - 1);
+}
+#endif
+
+
 #ifdef __cplusplus
 extern "C" {
 #endif
 
-QMetaObject* miqt_exec_callback_QRemoteObjectAbstractPersistedStore_metaObject(const QRemoteObjectAbstractPersistedStore*, intptr_t);
-void* miqt_exec_callback_QRemoteObjectAbstractPersistedStore_metacast(QRemoteObjectAbstractPersistedStore*, intptr_t, const char*);
-int miqt_exec_callback_QRemoteObjectAbstractPersistedStore_metacall(QRemoteObjectAbstractPersistedStore*, intptr_t, int, int, void**);
-void miqt_exec_callback_QRemoteObjectAbstractPersistedStore_saveProperties(QRemoteObjectAbstractPersistedStore*, intptr_t, struct seaqt_string, struct seaqt_string, struct seaqt_array /* of QVariant* */ );
-struct seaqt_array /* of QVariant* */  miqt_exec_callback_QRemoteObjectAbstractPersistedStore_restoreProperties(QRemoteObjectAbstractPersistedStore*, intptr_t, struct seaqt_string, struct seaqt_string);
-bool miqt_exec_callback_QRemoteObjectAbstractPersistedStore_event(QRemoteObjectAbstractPersistedStore*, intptr_t, QEvent*);
-bool miqt_exec_callback_QRemoteObjectAbstractPersistedStore_eventFilter(QRemoteObjectAbstractPersistedStore*, intptr_t, QObject*, QEvent*);
-void miqt_exec_callback_QRemoteObjectAbstractPersistedStore_timerEvent(QRemoteObjectAbstractPersistedStore*, intptr_t, QTimerEvent*);
-void miqt_exec_callback_QRemoteObjectAbstractPersistedStore_childEvent(QRemoteObjectAbstractPersistedStore*, intptr_t, QChildEvent*);
-void miqt_exec_callback_QRemoteObjectAbstractPersistedStore_customEvent(QRemoteObjectAbstractPersistedStore*, intptr_t, QEvent*);
-void miqt_exec_callback_QRemoteObjectAbstractPersistedStore_connectNotify(QRemoteObjectAbstractPersistedStore*, intptr_t, QMetaMethod*);
-void miqt_exec_callback_QRemoteObjectAbstractPersistedStore_disconnectNotify(QRemoteObjectAbstractPersistedStore*, intptr_t, QMetaMethod*);
 void miqt_exec_callback_QRemoteObjectNode_remoteObjectAdded(intptr_t, struct seaqt_map /* tuple of struct seaqt_string and QRemoteObjectSourceLocationInfo* */ );
 void miqt_exec_callback_QRemoteObjectNode_remoteObjectRemoved(intptr_t, struct seaqt_map /* tuple of struct seaqt_string and QRemoteObjectSourceLocationInfo* */ );
 void miqt_exec_callback_QRemoteObjectNode_error(intptr_t, int);
 void miqt_exec_callback_QRemoteObjectNode_heartbeatIntervalChanged(intptr_t, int);
-QMetaObject* miqt_exec_callback_QRemoteObjectNode_metaObject(const QRemoteObjectNode*, intptr_t);
-void* miqt_exec_callback_QRemoteObjectNode_metacast(QRemoteObjectNode*, intptr_t, const char*);
-int miqt_exec_callback_QRemoteObjectNode_metacall(QRemoteObjectNode*, intptr_t, int, int, void**);
-void miqt_exec_callback_QRemoteObjectNode_setName(QRemoteObjectNode*, intptr_t, struct seaqt_string);
-bool miqt_exec_callback_QRemoteObjectNode_setRegistryUrl(QRemoteObjectNode*, intptr_t, QUrl*);
-void miqt_exec_callback_QRemoteObjectNode_timerEvent(QRemoteObjectNode*, intptr_t, QTimerEvent*);
-bool miqt_exec_callback_QRemoteObjectNode_event(QRemoteObjectNode*, intptr_t, QEvent*);
-bool miqt_exec_callback_QRemoteObjectNode_eventFilter(QRemoteObjectNode*, intptr_t, QObject*, QEvent*);
-void miqt_exec_callback_QRemoteObjectNode_childEvent(QRemoteObjectNode*, intptr_t, QChildEvent*);
-void miqt_exec_callback_QRemoteObjectNode_customEvent(QRemoteObjectNode*, intptr_t, QEvent*);
-void miqt_exec_callback_QRemoteObjectNode_connectNotify(QRemoteObjectNode*, intptr_t, QMetaMethod*);
-void miqt_exec_callback_QRemoteObjectNode_disconnectNotify(QRemoteObjectNode*, intptr_t, QMetaMethod*);
 void miqt_exec_callback_QRemoteObjectHost_hostUrlChanged(intptr_t);
-QMetaObject* miqt_exec_callback_QRemoteObjectHost_metaObject(const QRemoteObjectHost*, intptr_t);
-void* miqt_exec_callback_QRemoteObjectHost_metacast(QRemoteObjectHost*, intptr_t, const char*);
-int miqt_exec_callback_QRemoteObjectHost_metacall(QRemoteObjectHost*, intptr_t, int, int, void**);
-QUrl* miqt_exec_callback_QRemoteObjectHost_hostUrl(const QRemoteObjectHost*, intptr_t);
-bool miqt_exec_callback_QRemoteObjectHost_setHostUrl(QRemoteObjectHost*, intptr_t, QUrl*, int);
-void miqt_exec_callback_QRemoteObjectHost_setName(QRemoteObjectHost*, intptr_t, struct seaqt_string);
-bool miqt_exec_callback_QRemoteObjectHost_setRegistryUrl(QRemoteObjectHost*, intptr_t, QUrl*);
-void miqt_exec_callback_QRemoteObjectHost_timerEvent(QRemoteObjectHost*, intptr_t, QTimerEvent*);
-bool miqt_exec_callback_QRemoteObjectHost_event(QRemoteObjectHost*, intptr_t, QEvent*);
-bool miqt_exec_callback_QRemoteObjectHost_eventFilter(QRemoteObjectHost*, intptr_t, QObject*, QEvent*);
-void miqt_exec_callback_QRemoteObjectHost_childEvent(QRemoteObjectHost*, intptr_t, QChildEvent*);
-void miqt_exec_callback_QRemoteObjectHost_customEvent(QRemoteObjectHost*, intptr_t, QEvent*);
-void miqt_exec_callback_QRemoteObjectHost_connectNotify(QRemoteObjectHost*, intptr_t, QMetaMethod*);
-void miqt_exec_callback_QRemoteObjectHost_disconnectNotify(QRemoteObjectHost*, intptr_t, QMetaMethod*);
-QMetaObject* miqt_exec_callback_QRemoteObjectRegistryHost_metaObject(const QRemoteObjectRegistryHost*, intptr_t);
-void* miqt_exec_callback_QRemoteObjectRegistryHost_metacast(QRemoteObjectRegistryHost*, intptr_t, const char*);
-int miqt_exec_callback_QRemoteObjectRegistryHost_metacall(QRemoteObjectRegistryHost*, intptr_t, int, int, void**);
-bool miqt_exec_callback_QRemoteObjectRegistryHost_setRegistryUrl(QRemoteObjectRegistryHost*, intptr_t, QUrl*);
-void miqt_exec_callback_QRemoteObjectRegistryHost_setName(QRemoteObjectRegistryHost*, intptr_t, struct seaqt_string);
-QUrl* miqt_exec_callback_QRemoteObjectRegistryHost_hostUrl(const QRemoteObjectRegistryHost*, intptr_t);
-bool miqt_exec_callback_QRemoteObjectRegistryHost_setHostUrl(QRemoteObjectRegistryHost*, intptr_t, QUrl*, int);
-void miqt_exec_callback_QRemoteObjectRegistryHost_timerEvent(QRemoteObjectRegistryHost*, intptr_t, QTimerEvent*);
-bool miqt_exec_callback_QRemoteObjectRegistryHost_event(QRemoteObjectRegistryHost*, intptr_t, QEvent*);
-bool miqt_exec_callback_QRemoteObjectRegistryHost_eventFilter(QRemoteObjectRegistryHost*, intptr_t, QObject*, QEvent*);
-void miqt_exec_callback_QRemoteObjectRegistryHost_childEvent(QRemoteObjectRegistryHost*, intptr_t, QChildEvent*);
-void miqt_exec_callback_QRemoteObjectRegistryHost_customEvent(QRemoteObjectRegistryHost*, intptr_t, QEvent*);
-void miqt_exec_callback_QRemoteObjectRegistryHost_connectNotify(QRemoteObjectRegistryHost*, intptr_t, QMetaMethod*);
-void miqt_exec_callback_QRemoteObjectRegistryHost_disconnectNotify(QRemoteObjectRegistryHost*, intptr_t, QMetaMethod*);
 #ifdef __cplusplus
 } /* extern C */
 #endif
 
 class VirtualQRemoteObjectAbstractPersistedStore final : public QRemoteObjectAbstractPersistedStore {
+	const QRemoteObjectAbstractPersistedStore_VTable* vtbl;
 public:
+	friend void* QRemoteObjectAbstractPersistedStore_vdata(VirtualQRemoteObjectAbstractPersistedStore* self);
+	friend VirtualQRemoteObjectAbstractPersistedStore* vdata_QRemoteObjectAbstractPersistedStore(void* vdata);
 
-	VirtualQRemoteObjectAbstractPersistedStore(): QRemoteObjectAbstractPersistedStore() {}
-	VirtualQRemoteObjectAbstractPersistedStore(QObject* parent): QRemoteObjectAbstractPersistedStore(parent) {}
+	VirtualQRemoteObjectAbstractPersistedStore(const QRemoteObjectAbstractPersistedStore_VTable* vtbl): QRemoteObjectAbstractPersistedStore(), vtbl(vtbl) {}
+	VirtualQRemoteObjectAbstractPersistedStore(const QRemoteObjectAbstractPersistedStore_VTable* vtbl, QObject* parent): QRemoteObjectAbstractPersistedStore(parent), vtbl(vtbl) {}
 
-	virtual ~VirtualQRemoteObjectAbstractPersistedStore() override = default;
+	virtual ~VirtualQRemoteObjectAbstractPersistedStore() override { if(vtbl->destructor) vtbl->destructor(this); }
 
-	// cgo.Handle value for overwritten implementation
-	intptr_t handle__metaObject = 0;
-
-	// Subclass to allow providing a Go implementation
+	void operator delete(void* p) { ::operator delete(p); }
 	virtual const QMetaObject* metaObject() const override {
-		if (handle__metaObject == 0) {
+		if (vtbl->metaObject == 0) {
 			return QRemoteObjectAbstractPersistedStore::metaObject();
 		}
 
-		QMetaObject* callback_return_value = miqt_exec_callback_QRemoteObjectAbstractPersistedStore_metaObject(this, handle__metaObject);
+		QMetaObject* callback_return_value = vtbl->metaObject(this);
 		return callback_return_value;
 	}
 
-	friend QMetaObject* QRemoteObjectAbstractPersistedStore_virtualbase_metaObject(const void* self);
+	friend QMetaObject* QRemoteObjectAbstractPersistedStore_virtualbase_metaObject(const VirtualQRemoteObjectAbstractPersistedStore* self);
 
-	// cgo.Handle value for overwritten implementation
-	intptr_t handle__metacast = 0;
-
-	// Subclass to allow providing a Go implementation
 	virtual void* qt_metacast(const char* param1) override {
-		if (handle__metacast == 0) {
+		if (vtbl->metacast == 0) {
 			return QRemoteObjectAbstractPersistedStore::qt_metacast(param1);
 		}
 
 		const char* sigval1 = (const char*) param1;
-		void* callback_return_value = miqt_exec_callback_QRemoteObjectAbstractPersistedStore_metacast(this, handle__metacast, sigval1);
+		void* callback_return_value = vtbl->metacast(this, sigval1);
 		return callback_return_value;
 	}
 
-	friend void* QRemoteObjectAbstractPersistedStore_virtualbase_metacast(void* self, const char* param1);
+	friend void* QRemoteObjectAbstractPersistedStore_virtualbase_metacast(VirtualQRemoteObjectAbstractPersistedStore* self, const char* param1);
 
-	// cgo.Handle value for overwritten implementation
-	intptr_t handle__metacall = 0;
-
-	// Subclass to allow providing a Go implementation
 	virtual int qt_metacall(QMetaObject::Call param1, int param2, void** param3) override {
-		if (handle__metacall == 0) {
+		if (vtbl->metacall == 0) {
 			return QRemoteObjectAbstractPersistedStore::qt_metacall(param1, param2, param3);
 		}
 
@@ -144,18 +95,14 @@ public:
 		int sigval1 = static_cast<int>(param1_ret);
 		int sigval2 = param2;
 		void** sigval3 = param3;
-		int callback_return_value = miqt_exec_callback_QRemoteObjectAbstractPersistedStore_metacall(this, handle__metacall, sigval1, sigval2, sigval3);
+		int callback_return_value = vtbl->metacall(this, sigval1, sigval2, sigval3);
 		return static_cast<int>(callback_return_value);
 	}
 
-	friend int QRemoteObjectAbstractPersistedStore_virtualbase_metacall(void* self, int param1, int param2, void** param3);
+	friend int QRemoteObjectAbstractPersistedStore_virtualbase_metacall(VirtualQRemoteObjectAbstractPersistedStore* self, int param1, int param2, void** param3);
 
-	// cgo.Handle value for overwritten implementation
-	intptr_t handle__saveProperties = 0;
-
-	// Subclass to allow providing a Go implementation
 	virtual void saveProperties(const QString& repName, const QByteArray& repSig, const QVariantList& values) override {
-		if (handle__saveProperties == 0) {
+		if (vtbl->saveProperties == 0) {
 			return; // Pure virtual, there is no base we can call
 		}
 
@@ -183,16 +130,11 @@ public:
 		values_out.len = values_ret.length();
 		values_out.data = static_cast<void*>(values_arr);
 		struct seaqt_array /* of QVariant* */  sigval3 = values_out;
-		miqt_exec_callback_QRemoteObjectAbstractPersistedStore_saveProperties(this, handle__saveProperties, sigval1, sigval2, sigval3);
-
+		vtbl->saveProperties(this, sigval1, sigval2, sigval3);
 	}
 
-	// cgo.Handle value for overwritten implementation
-	intptr_t handle__restoreProperties = 0;
-
-	// Subclass to allow providing a Go implementation
 	virtual QVariantList restoreProperties(const QString& repName, const QByteArray& repSig) override {
-		if (handle__restoreProperties == 0) {
+		if (vtbl->restoreProperties == 0) {
 			return QVariantList(); // Pure virtual, there is no base we can call
 		}
 
@@ -210,107 +152,79 @@ public:
 		repSig_ms.data = static_cast<char*>(malloc(repSig_ms.len));
 		memcpy(repSig_ms.data, repSig_qb.data(), repSig_ms.len);
 		struct seaqt_string sigval2 = repSig_ms;
-		struct seaqt_array /* of QVariant* */  callback_return_value = miqt_exec_callback_QRemoteObjectAbstractPersistedStore_restoreProperties(this, handle__restoreProperties, sigval1, sigval2);
+		struct seaqt_array /* of QVariant* */  callback_return_value = vtbl->restoreProperties(this, sigval1, sigval2);
 		QVariantList callback_return_value_QList;
 		callback_return_value_QList.reserve(callback_return_value.len);
 		QVariant** callback_return_value_arr = static_cast<QVariant**>(callback_return_value.data);
 		for(size_t i = 0; i < callback_return_value.len; ++i) {
 			callback_return_value_QList.push_back(*(callback_return_value_arr[i]));
 		}
-		free(callback_return_value.data);
 		return callback_return_value_QList;
 	}
 
-	// cgo.Handle value for overwritten implementation
-	intptr_t handle__event = 0;
-
-	// Subclass to allow providing a Go implementation
 	virtual bool event(QEvent* event) override {
-		if (handle__event == 0) {
+		if (vtbl->event == 0) {
 			return QRemoteObjectAbstractPersistedStore::event(event);
 		}
 
 		QEvent* sigval1 = event;
-		bool callback_return_value = miqt_exec_callback_QRemoteObjectAbstractPersistedStore_event(this, handle__event, sigval1);
+		bool callback_return_value = vtbl->event(this, sigval1);
 		return callback_return_value;
 	}
 
-	friend bool QRemoteObjectAbstractPersistedStore_virtualbase_event(void* self, QEvent* event);
+	friend bool QRemoteObjectAbstractPersistedStore_virtualbase_event(VirtualQRemoteObjectAbstractPersistedStore* self, QEvent* event);
 
-	// cgo.Handle value for overwritten implementation
-	intptr_t handle__eventFilter = 0;
-
-	// Subclass to allow providing a Go implementation
 	virtual bool eventFilter(QObject* watched, QEvent* event) override {
-		if (handle__eventFilter == 0) {
+		if (vtbl->eventFilter == 0) {
 			return QRemoteObjectAbstractPersistedStore::eventFilter(watched, event);
 		}
 
 		QObject* sigval1 = watched;
 		QEvent* sigval2 = event;
-		bool callback_return_value = miqt_exec_callback_QRemoteObjectAbstractPersistedStore_eventFilter(this, handle__eventFilter, sigval1, sigval2);
+		bool callback_return_value = vtbl->eventFilter(this, sigval1, sigval2);
 		return callback_return_value;
 	}
 
-	friend bool QRemoteObjectAbstractPersistedStore_virtualbase_eventFilter(void* self, QObject* watched, QEvent* event);
+	friend bool QRemoteObjectAbstractPersistedStore_virtualbase_eventFilter(VirtualQRemoteObjectAbstractPersistedStore* self, QObject* watched, QEvent* event);
 
-	// cgo.Handle value for overwritten implementation
-	intptr_t handle__timerEvent = 0;
-
-	// Subclass to allow providing a Go implementation
 	virtual void timerEvent(QTimerEvent* event) override {
-		if (handle__timerEvent == 0) {
+		if (vtbl->timerEvent == 0) {
 			QRemoteObjectAbstractPersistedStore::timerEvent(event);
 			return;
 		}
 
 		QTimerEvent* sigval1 = event;
-		miqt_exec_callback_QRemoteObjectAbstractPersistedStore_timerEvent(this, handle__timerEvent, sigval1);
-
+		vtbl->timerEvent(this, sigval1);
 	}
 
-	friend void QRemoteObjectAbstractPersistedStore_virtualbase_timerEvent(void* self, QTimerEvent* event);
+	friend void QRemoteObjectAbstractPersistedStore_virtualbase_timerEvent(VirtualQRemoteObjectAbstractPersistedStore* self, QTimerEvent* event);
 
-	// cgo.Handle value for overwritten implementation
-	intptr_t handle__childEvent = 0;
-
-	// Subclass to allow providing a Go implementation
 	virtual void childEvent(QChildEvent* event) override {
-		if (handle__childEvent == 0) {
+		if (vtbl->childEvent == 0) {
 			QRemoteObjectAbstractPersistedStore::childEvent(event);
 			return;
 		}
 
 		QChildEvent* sigval1 = event;
-		miqt_exec_callback_QRemoteObjectAbstractPersistedStore_childEvent(this, handle__childEvent, sigval1);
-
+		vtbl->childEvent(this, sigval1);
 	}
 
-	friend void QRemoteObjectAbstractPersistedStore_virtualbase_childEvent(void* self, QChildEvent* event);
+	friend void QRemoteObjectAbstractPersistedStore_virtualbase_childEvent(VirtualQRemoteObjectAbstractPersistedStore* self, QChildEvent* event);
 
-	// cgo.Handle value for overwritten implementation
-	intptr_t handle__customEvent = 0;
-
-	// Subclass to allow providing a Go implementation
 	virtual void customEvent(QEvent* event) override {
-		if (handle__customEvent == 0) {
+		if (vtbl->customEvent == 0) {
 			QRemoteObjectAbstractPersistedStore::customEvent(event);
 			return;
 		}
 
 		QEvent* sigval1 = event;
-		miqt_exec_callback_QRemoteObjectAbstractPersistedStore_customEvent(this, handle__customEvent, sigval1);
-
+		vtbl->customEvent(this, sigval1);
 	}
 
-	friend void QRemoteObjectAbstractPersistedStore_virtualbase_customEvent(void* self, QEvent* event);
+	friend void QRemoteObjectAbstractPersistedStore_virtualbase_customEvent(VirtualQRemoteObjectAbstractPersistedStore* self, QEvent* event);
 
-	// cgo.Handle value for overwritten implementation
-	intptr_t handle__connectNotify = 0;
-
-	// Subclass to allow providing a Go implementation
 	virtual void connectNotify(const QMetaMethod& signal) override {
-		if (handle__connectNotify == 0) {
+		if (vtbl->connectNotify == 0) {
 			QRemoteObjectAbstractPersistedStore::connectNotify(signal);
 			return;
 		}
@@ -318,18 +232,13 @@ public:
 		const QMetaMethod& signal_ret = signal;
 		// Cast returned reference into pointer
 		QMetaMethod* sigval1 = const_cast<QMetaMethod*>(&signal_ret);
-		miqt_exec_callback_QRemoteObjectAbstractPersistedStore_connectNotify(this, handle__connectNotify, sigval1);
-
+		vtbl->connectNotify(this, sigval1);
 	}
 
-	friend void QRemoteObjectAbstractPersistedStore_virtualbase_connectNotify(void* self, QMetaMethod* signal);
+	friend void QRemoteObjectAbstractPersistedStore_virtualbase_connectNotify(VirtualQRemoteObjectAbstractPersistedStore* self, QMetaMethod* signal);
 
-	// cgo.Handle value for overwritten implementation
-	intptr_t handle__disconnectNotify = 0;
-
-	// Subclass to allow providing a Go implementation
 	virtual void disconnectNotify(const QMetaMethod& signal) override {
-		if (handle__disconnectNotify == 0) {
+		if (vtbl->disconnectNotify == 0) {
 			QRemoteObjectAbstractPersistedStore::disconnectNotify(signal);
 			return;
 		}
@@ -337,25 +246,26 @@ public:
 		const QMetaMethod& signal_ret = signal;
 		// Cast returned reference into pointer
 		QMetaMethod* sigval1 = const_cast<QMetaMethod*>(&signal_ret);
-		miqt_exec_callback_QRemoteObjectAbstractPersistedStore_disconnectNotify(this, handle__disconnectNotify, sigval1);
-
+		vtbl->disconnectNotify(this, sigval1);
 	}
 
-	friend void QRemoteObjectAbstractPersistedStore_virtualbase_disconnectNotify(void* self, QMetaMethod* signal);
+	friend void QRemoteObjectAbstractPersistedStore_virtualbase_disconnectNotify(VirtualQRemoteObjectAbstractPersistedStore* self, QMetaMethod* signal);
 
 	// Wrappers to allow calling protected methods:
-	friend QObject* QRemoteObjectAbstractPersistedStore_protectedbase_sender(bool* _dynamic_cast_ok, const void* self);
-	friend int QRemoteObjectAbstractPersistedStore_protectedbase_senderSignalIndex(bool* _dynamic_cast_ok, const void* self);
-	friend int QRemoteObjectAbstractPersistedStore_protectedbase_receivers(bool* _dynamic_cast_ok, const void* self, const char* signal);
-	friend bool QRemoteObjectAbstractPersistedStore_protectedbase_isSignalConnected(bool* _dynamic_cast_ok, const void* self, QMetaMethod* signal);
+	friend QObject* QRemoteObjectAbstractPersistedStore_protectedbase_sender(const VirtualQRemoteObjectAbstractPersistedStore* self);
+	friend int QRemoteObjectAbstractPersistedStore_protectedbase_senderSignalIndex(const VirtualQRemoteObjectAbstractPersistedStore* self);
+	friend int QRemoteObjectAbstractPersistedStore_protectedbase_receivers(const VirtualQRemoteObjectAbstractPersistedStore* self, const char* signal);
+	friend bool QRemoteObjectAbstractPersistedStore_protectedbase_isSignalConnected(const VirtualQRemoteObjectAbstractPersistedStore* self, QMetaMethod* signal);
 };
 
-QRemoteObjectAbstractPersistedStore* QRemoteObjectAbstractPersistedStore_new() {
-	return new (std::nothrow) VirtualQRemoteObjectAbstractPersistedStore();
+VirtualQRemoteObjectAbstractPersistedStore* QRemoteObjectAbstractPersistedStore_new(const QRemoteObjectAbstractPersistedStore_VTable* vtbl, size_t vdata) {
+	void* _mem_ = ::operator new(seaqt_aligned_sizeof<VirtualQRemoteObjectAbstractPersistedStore>() + vdata, std::nothrow);
+	return _mem_ ? new (_mem_)VirtualQRemoteObjectAbstractPersistedStore(vtbl) : nullptr;
 }
 
-QRemoteObjectAbstractPersistedStore* QRemoteObjectAbstractPersistedStore_new2(QObject* parent) {
-	return new (std::nothrow) VirtualQRemoteObjectAbstractPersistedStore(parent);
+VirtualQRemoteObjectAbstractPersistedStore* QRemoteObjectAbstractPersistedStore_new2(const QRemoteObjectAbstractPersistedStore_VTable* vtbl, size_t vdata, QObject* parent) {
+	void* _mem_ = ::operator new(seaqt_aligned_sizeof<VirtualQRemoteObjectAbstractPersistedStore>() + vdata, std::nothrow);
+	return _mem_ ? new (_mem_)VirtualQRemoteObjectAbstractPersistedStore(vtbl, parent) : nullptr;
 }
 
 void QRemoteObjectAbstractPersistedStore_virtbase(QRemoteObjectAbstractPersistedStore* src, QObject** outptr_QObject) {
@@ -435,208 +345,73 @@ struct seaqt_string QRemoteObjectAbstractPersistedStore_tr3(const char* s, const
 }
 
 const QMetaObject* QRemoteObjectAbstractPersistedStore_staticMetaObject() { return &QRemoteObjectAbstractPersistedStore::staticMetaObject; }
-bool QRemoteObjectAbstractPersistedStore_override_virtual_metaObject(void* self, intptr_t slot) {
-	VirtualQRemoteObjectAbstractPersistedStore* self_cast = dynamic_cast<VirtualQRemoteObjectAbstractPersistedStore*>( (QRemoteObjectAbstractPersistedStore*)(self) );
-	if (self_cast == nullptr) {
-		return false;
-	}
+void* QRemoteObjectAbstractPersistedStore_vdata(VirtualQRemoteObjectAbstractPersistedStore* self) { return reinterpret_cast<void*>(reinterpret_cast<char*>(self) + seaqt_aligned_sizeof<VirtualQRemoteObjectAbstractPersistedStore>()); }
+VirtualQRemoteObjectAbstractPersistedStore* vdata_QRemoteObjectAbstractPersistedStore(void* vdata) { return reinterpret_cast<VirtualQRemoteObjectAbstractPersistedStore*>(reinterpret_cast<char*>(vdata) - seaqt_aligned_sizeof<VirtualQRemoteObjectAbstractPersistedStore>()); }
 
-	self_cast->handle__metaObject = slot;
-	return true;
+QMetaObject* QRemoteObjectAbstractPersistedStore_virtualbase_metaObject(const VirtualQRemoteObjectAbstractPersistedStore* self) {
+
+	return (QMetaObject*) self->QRemoteObjectAbstractPersistedStore::metaObject();
 }
 
-QMetaObject* QRemoteObjectAbstractPersistedStore_virtualbase_metaObject(const void* self) {
-	return (QMetaObject*) static_cast<const VirtualQRemoteObjectAbstractPersistedStore*>(self)->QRemoteObjectAbstractPersistedStore::metaObject();
+void* QRemoteObjectAbstractPersistedStore_virtualbase_metacast(VirtualQRemoteObjectAbstractPersistedStore* self, const char* param1) {
+
+	return self->QRemoteObjectAbstractPersistedStore::qt_metacast(param1);
 }
 
-bool QRemoteObjectAbstractPersistedStore_override_virtual_metacast(void* self, intptr_t slot) {
-	VirtualQRemoteObjectAbstractPersistedStore* self_cast = dynamic_cast<VirtualQRemoteObjectAbstractPersistedStore*>( (QRemoteObjectAbstractPersistedStore*)(self) );
-	if (self_cast == nullptr) {
-		return false;
-	}
+int QRemoteObjectAbstractPersistedStore_virtualbase_metacall(VirtualQRemoteObjectAbstractPersistedStore* self, int param1, int param2, void** param3) {
 
-	self_cast->handle__metacast = slot;
-	return true;
+	return self->QRemoteObjectAbstractPersistedStore::qt_metacall(static_cast<QMetaObject::Call>(param1), static_cast<int>(param2), param3);
 }
 
-void* QRemoteObjectAbstractPersistedStore_virtualbase_metacast(void* self, const char* param1) {
-	return static_cast<VirtualQRemoteObjectAbstractPersistedStore*>(self)->QRemoteObjectAbstractPersistedStore::qt_metacast(param1);
+bool QRemoteObjectAbstractPersistedStore_virtualbase_event(VirtualQRemoteObjectAbstractPersistedStore* self, QEvent* event) {
+
+	return self->QRemoteObjectAbstractPersistedStore::event(event);
 }
 
-bool QRemoteObjectAbstractPersistedStore_override_virtual_metacall(void* self, intptr_t slot) {
-	VirtualQRemoteObjectAbstractPersistedStore* self_cast = dynamic_cast<VirtualQRemoteObjectAbstractPersistedStore*>( (QRemoteObjectAbstractPersistedStore*)(self) );
-	if (self_cast == nullptr) {
-		return false;
-	}
+bool QRemoteObjectAbstractPersistedStore_virtualbase_eventFilter(VirtualQRemoteObjectAbstractPersistedStore* self, QObject* watched, QEvent* event) {
 
-	self_cast->handle__metacall = slot;
-	return true;
+	return self->QRemoteObjectAbstractPersistedStore::eventFilter(watched, event);
 }
 
-int QRemoteObjectAbstractPersistedStore_virtualbase_metacall(void* self, int param1, int param2, void** param3) {
-	return static_cast<VirtualQRemoteObjectAbstractPersistedStore*>(self)->QRemoteObjectAbstractPersistedStore::qt_metacall(static_cast<QMetaObject::Call>(param1), static_cast<int>(param2), param3);
+void QRemoteObjectAbstractPersistedStore_virtualbase_timerEvent(VirtualQRemoteObjectAbstractPersistedStore* self, QTimerEvent* event) {
+
+	self->QRemoteObjectAbstractPersistedStore::timerEvent(event);
 }
 
-bool QRemoteObjectAbstractPersistedStore_override_virtual_saveProperties(void* self, intptr_t slot) {
-	VirtualQRemoteObjectAbstractPersistedStore* self_cast = dynamic_cast<VirtualQRemoteObjectAbstractPersistedStore*>( (QRemoteObjectAbstractPersistedStore*)(self) );
-	if (self_cast == nullptr) {
-		return false;
-	}
+void QRemoteObjectAbstractPersistedStore_virtualbase_childEvent(VirtualQRemoteObjectAbstractPersistedStore* self, QChildEvent* event) {
 
-	self_cast->handle__saveProperties = slot;
-	return true;
+	self->QRemoteObjectAbstractPersistedStore::childEvent(event);
 }
 
-bool QRemoteObjectAbstractPersistedStore_override_virtual_restoreProperties(void* self, intptr_t slot) {
-	VirtualQRemoteObjectAbstractPersistedStore* self_cast = dynamic_cast<VirtualQRemoteObjectAbstractPersistedStore*>( (QRemoteObjectAbstractPersistedStore*)(self) );
-	if (self_cast == nullptr) {
-		return false;
-	}
+void QRemoteObjectAbstractPersistedStore_virtualbase_customEvent(VirtualQRemoteObjectAbstractPersistedStore* self, QEvent* event) {
 
-	self_cast->handle__restoreProperties = slot;
-	return true;
+	self->QRemoteObjectAbstractPersistedStore::customEvent(event);
 }
 
-bool QRemoteObjectAbstractPersistedStore_override_virtual_event(void* self, intptr_t slot) {
-	VirtualQRemoteObjectAbstractPersistedStore* self_cast = dynamic_cast<VirtualQRemoteObjectAbstractPersistedStore*>( (QRemoteObjectAbstractPersistedStore*)(self) );
-	if (self_cast == nullptr) {
-		return false;
-	}
+void QRemoteObjectAbstractPersistedStore_virtualbase_connectNotify(VirtualQRemoteObjectAbstractPersistedStore* self, QMetaMethod* signal) {
 
-	self_cast->handle__event = slot;
-	return true;
+	self->QRemoteObjectAbstractPersistedStore::connectNotify(*signal);
 }
 
-bool QRemoteObjectAbstractPersistedStore_virtualbase_event(void* self, QEvent* event) {
-	return static_cast<VirtualQRemoteObjectAbstractPersistedStore*>(self)->QRemoteObjectAbstractPersistedStore::event(event);
+void QRemoteObjectAbstractPersistedStore_virtualbase_disconnectNotify(VirtualQRemoteObjectAbstractPersistedStore* self, QMetaMethod* signal) {
+
+	self->QRemoteObjectAbstractPersistedStore::disconnectNotify(*signal);
 }
 
-bool QRemoteObjectAbstractPersistedStore_override_virtual_eventFilter(void* self, intptr_t slot) {
-	VirtualQRemoteObjectAbstractPersistedStore* self_cast = dynamic_cast<VirtualQRemoteObjectAbstractPersistedStore*>( (QRemoteObjectAbstractPersistedStore*)(self) );
-	if (self_cast == nullptr) {
-		return false;
-	}
-
-	self_cast->handle__eventFilter = slot;
-	return true;
+QObject* QRemoteObjectAbstractPersistedStore_protectedbase_sender(const VirtualQRemoteObjectAbstractPersistedStore* self) {
+	return self->sender();
 }
 
-bool QRemoteObjectAbstractPersistedStore_virtualbase_eventFilter(void* self, QObject* watched, QEvent* event) {
-	return static_cast<VirtualQRemoteObjectAbstractPersistedStore*>(self)->QRemoteObjectAbstractPersistedStore::eventFilter(watched, event);
+int QRemoteObjectAbstractPersistedStore_protectedbase_senderSignalIndex(const VirtualQRemoteObjectAbstractPersistedStore* self) {
+	return self->senderSignalIndex();
 }
 
-bool QRemoteObjectAbstractPersistedStore_override_virtual_timerEvent(void* self, intptr_t slot) {
-	VirtualQRemoteObjectAbstractPersistedStore* self_cast = dynamic_cast<VirtualQRemoteObjectAbstractPersistedStore*>( (QRemoteObjectAbstractPersistedStore*)(self) );
-	if (self_cast == nullptr) {
-		return false;
-	}
-
-	self_cast->handle__timerEvent = slot;
-	return true;
+int QRemoteObjectAbstractPersistedStore_protectedbase_receivers(const VirtualQRemoteObjectAbstractPersistedStore* self, const char* signal) {
+	return self->receivers(signal);
 }
 
-void QRemoteObjectAbstractPersistedStore_virtualbase_timerEvent(void* self, QTimerEvent* event) {
-	static_cast<VirtualQRemoteObjectAbstractPersistedStore*>(self)->QRemoteObjectAbstractPersistedStore::timerEvent(event);
-}
-
-bool QRemoteObjectAbstractPersistedStore_override_virtual_childEvent(void* self, intptr_t slot) {
-	VirtualQRemoteObjectAbstractPersistedStore* self_cast = dynamic_cast<VirtualQRemoteObjectAbstractPersistedStore*>( (QRemoteObjectAbstractPersistedStore*)(self) );
-	if (self_cast == nullptr) {
-		return false;
-	}
-
-	self_cast->handle__childEvent = slot;
-	return true;
-}
-
-void QRemoteObjectAbstractPersistedStore_virtualbase_childEvent(void* self, QChildEvent* event) {
-	static_cast<VirtualQRemoteObjectAbstractPersistedStore*>(self)->QRemoteObjectAbstractPersistedStore::childEvent(event);
-}
-
-bool QRemoteObjectAbstractPersistedStore_override_virtual_customEvent(void* self, intptr_t slot) {
-	VirtualQRemoteObjectAbstractPersistedStore* self_cast = dynamic_cast<VirtualQRemoteObjectAbstractPersistedStore*>( (QRemoteObjectAbstractPersistedStore*)(self) );
-	if (self_cast == nullptr) {
-		return false;
-	}
-
-	self_cast->handle__customEvent = slot;
-	return true;
-}
-
-void QRemoteObjectAbstractPersistedStore_virtualbase_customEvent(void* self, QEvent* event) {
-	static_cast<VirtualQRemoteObjectAbstractPersistedStore*>(self)->QRemoteObjectAbstractPersistedStore::customEvent(event);
-}
-
-bool QRemoteObjectAbstractPersistedStore_override_virtual_connectNotify(void* self, intptr_t slot) {
-	VirtualQRemoteObjectAbstractPersistedStore* self_cast = dynamic_cast<VirtualQRemoteObjectAbstractPersistedStore*>( (QRemoteObjectAbstractPersistedStore*)(self) );
-	if (self_cast == nullptr) {
-		return false;
-	}
-
-	self_cast->handle__connectNotify = slot;
-	return true;
-}
-
-void QRemoteObjectAbstractPersistedStore_virtualbase_connectNotify(void* self, QMetaMethod* signal) {
-	static_cast<VirtualQRemoteObjectAbstractPersistedStore*>(self)->QRemoteObjectAbstractPersistedStore::connectNotify(*signal);
-}
-
-bool QRemoteObjectAbstractPersistedStore_override_virtual_disconnectNotify(void* self, intptr_t slot) {
-	VirtualQRemoteObjectAbstractPersistedStore* self_cast = dynamic_cast<VirtualQRemoteObjectAbstractPersistedStore*>( (QRemoteObjectAbstractPersistedStore*)(self) );
-	if (self_cast == nullptr) {
-		return false;
-	}
-
-	self_cast->handle__disconnectNotify = slot;
-	return true;
-}
-
-void QRemoteObjectAbstractPersistedStore_virtualbase_disconnectNotify(void* self, QMetaMethod* signal) {
-	static_cast<VirtualQRemoteObjectAbstractPersistedStore*>(self)->QRemoteObjectAbstractPersistedStore::disconnectNotify(*signal);
-}
-
-QObject* QRemoteObjectAbstractPersistedStore_protectedbase_sender(bool* _dynamic_cast_ok, const void* self) {
-	VirtualQRemoteObjectAbstractPersistedStore* self_cast = dynamic_cast<VirtualQRemoteObjectAbstractPersistedStore*>( (QRemoteObjectAbstractPersistedStore*)(self) );
-	if (self_cast == nullptr) {
-		*_dynamic_cast_ok = false;
-		return nullptr;
-	}
-
-	*_dynamic_cast_ok = true;
-	return self_cast->sender();
-}
-
-int QRemoteObjectAbstractPersistedStore_protectedbase_senderSignalIndex(bool* _dynamic_cast_ok, const void* self) {
-	VirtualQRemoteObjectAbstractPersistedStore* self_cast = dynamic_cast<VirtualQRemoteObjectAbstractPersistedStore*>( (QRemoteObjectAbstractPersistedStore*)(self) );
-	if (self_cast == nullptr) {
-		*_dynamic_cast_ok = false;
-		return 0;
-	}
-
-	*_dynamic_cast_ok = true;
-	return self_cast->senderSignalIndex();
-}
-
-int QRemoteObjectAbstractPersistedStore_protectedbase_receivers(bool* _dynamic_cast_ok, const void* self, const char* signal) {
-	VirtualQRemoteObjectAbstractPersistedStore* self_cast = dynamic_cast<VirtualQRemoteObjectAbstractPersistedStore*>( (QRemoteObjectAbstractPersistedStore*)(self) );
-	if (self_cast == nullptr) {
-		*_dynamic_cast_ok = false;
-		return 0;
-	}
-
-	*_dynamic_cast_ok = true;
-	return self_cast->receivers(signal);
-}
-
-bool QRemoteObjectAbstractPersistedStore_protectedbase_isSignalConnected(bool* _dynamic_cast_ok, const void* self, QMetaMethod* signal) {
-	VirtualQRemoteObjectAbstractPersistedStore* self_cast = dynamic_cast<VirtualQRemoteObjectAbstractPersistedStore*>( (QRemoteObjectAbstractPersistedStore*)(self) );
-	if (self_cast == nullptr) {
-		*_dynamic_cast_ok = false;
-		return false;
-	}
-
-	*_dynamic_cast_ok = true;
-	return self_cast->isSignalConnected(*signal);
+bool QRemoteObjectAbstractPersistedStore_protectedbase_isSignalConnected(const VirtualQRemoteObjectAbstractPersistedStore* self, QMetaMethod* signal) {
+	return self->isSignalConnected(*signal);
 }
 
 void QRemoteObjectAbstractPersistedStore_delete(QRemoteObjectAbstractPersistedStore* self) {
@@ -644,52 +419,44 @@ void QRemoteObjectAbstractPersistedStore_delete(QRemoteObjectAbstractPersistedSt
 }
 
 class VirtualQRemoteObjectNode final : public QRemoteObjectNode {
+	const QRemoteObjectNode_VTable* vtbl;
 public:
+	friend void* QRemoteObjectNode_vdata(VirtualQRemoteObjectNode* self);
+	friend VirtualQRemoteObjectNode* vdata_QRemoteObjectNode(void* vdata);
 
-	VirtualQRemoteObjectNode(): QRemoteObjectNode() {}
-	VirtualQRemoteObjectNode(const QUrl& registryAddress): QRemoteObjectNode(registryAddress) {}
-	VirtualQRemoteObjectNode(QObject* parent): QRemoteObjectNode(parent) {}
-	VirtualQRemoteObjectNode(const QUrl& registryAddress, QObject* parent): QRemoteObjectNode(registryAddress, parent) {}
+	VirtualQRemoteObjectNode(const QRemoteObjectNode_VTable* vtbl): QRemoteObjectNode(), vtbl(vtbl) {}
+	VirtualQRemoteObjectNode(const QRemoteObjectNode_VTable* vtbl, const QUrl& registryAddress): QRemoteObjectNode(registryAddress), vtbl(vtbl) {}
+	VirtualQRemoteObjectNode(const QRemoteObjectNode_VTable* vtbl, QObject* parent): QRemoteObjectNode(parent), vtbl(vtbl) {}
+	VirtualQRemoteObjectNode(const QRemoteObjectNode_VTable* vtbl, const QUrl& registryAddress, QObject* parent): QRemoteObjectNode(registryAddress, parent), vtbl(vtbl) {}
 
-	virtual ~VirtualQRemoteObjectNode() override = default;
+	virtual ~VirtualQRemoteObjectNode() override { if(vtbl->destructor) vtbl->destructor(this); }
 
-	// cgo.Handle value for overwritten implementation
-	intptr_t handle__metaObject = 0;
-
-	// Subclass to allow providing a Go implementation
+	void operator delete(void* p) { ::operator delete(p); }
 	virtual const QMetaObject* metaObject() const override {
-		if (handle__metaObject == 0) {
+		if (vtbl->metaObject == 0) {
 			return QRemoteObjectNode::metaObject();
 		}
 
-		QMetaObject* callback_return_value = miqt_exec_callback_QRemoteObjectNode_metaObject(this, handle__metaObject);
+		QMetaObject* callback_return_value = vtbl->metaObject(this);
 		return callback_return_value;
 	}
 
-	friend QMetaObject* QRemoteObjectNode_virtualbase_metaObject(const void* self);
+	friend QMetaObject* QRemoteObjectNode_virtualbase_metaObject(const VirtualQRemoteObjectNode* self);
 
-	// cgo.Handle value for overwritten implementation
-	intptr_t handle__metacast = 0;
-
-	// Subclass to allow providing a Go implementation
 	virtual void* qt_metacast(const char* param1) override {
-		if (handle__metacast == 0) {
+		if (vtbl->metacast == 0) {
 			return QRemoteObjectNode::qt_metacast(param1);
 		}
 
 		const char* sigval1 = (const char*) param1;
-		void* callback_return_value = miqt_exec_callback_QRemoteObjectNode_metacast(this, handle__metacast, sigval1);
+		void* callback_return_value = vtbl->metacast(this, sigval1);
 		return callback_return_value;
 	}
 
-	friend void* QRemoteObjectNode_virtualbase_metacast(void* self, const char* param1);
+	friend void* QRemoteObjectNode_virtualbase_metacast(VirtualQRemoteObjectNode* self, const char* param1);
 
-	// cgo.Handle value for overwritten implementation
-	intptr_t handle__metacall = 0;
-
-	// Subclass to allow providing a Go implementation
 	virtual int qt_metacall(QMetaObject::Call param1, int param2, void** param3) override {
-		if (handle__metacall == 0) {
+		if (vtbl->metacall == 0) {
 			return QRemoteObjectNode::qt_metacall(param1, param2, param3);
 		}
 
@@ -697,18 +464,14 @@ public:
 		int sigval1 = static_cast<int>(param1_ret);
 		int sigval2 = param2;
 		void** sigval3 = param3;
-		int callback_return_value = miqt_exec_callback_QRemoteObjectNode_metacall(this, handle__metacall, sigval1, sigval2, sigval3);
+		int callback_return_value = vtbl->metacall(this, sigval1, sigval2, sigval3);
 		return static_cast<int>(callback_return_value);
 	}
 
-	friend int QRemoteObjectNode_virtualbase_metacall(void* self, int param1, int param2, void** param3);
+	friend int QRemoteObjectNode_virtualbase_metacall(VirtualQRemoteObjectNode* self, int param1, int param2, void** param3);
 
-	// cgo.Handle value for overwritten implementation
-	intptr_t handle__setName = 0;
-
-	// Subclass to allow providing a Go implementation
 	virtual void setName(const QString& name) override {
-		if (handle__setName == 0) {
+		if (vtbl->setName == 0) {
 			QRemoteObjectNode::setName(name);
 			return;
 		}
@@ -721,120 +484,88 @@ public:
 		name_ms.data = static_cast<char*>(malloc(name_ms.len));
 		memcpy(name_ms.data, name_b.data(), name_ms.len);
 		struct seaqt_string sigval1 = name_ms;
-		miqt_exec_callback_QRemoteObjectNode_setName(this, handle__setName, sigval1);
-
+		vtbl->setName(this, sigval1);
 	}
 
-	friend void QRemoteObjectNode_virtualbase_setName(void* self, struct seaqt_string name);
+	friend void QRemoteObjectNode_virtualbase_setName(VirtualQRemoteObjectNode* self, struct seaqt_string name);
 
-	// cgo.Handle value for overwritten implementation
-	intptr_t handle__setRegistryUrl = 0;
-
-	// Subclass to allow providing a Go implementation
 	virtual bool setRegistryUrl(const QUrl& registryAddress) override {
-		if (handle__setRegistryUrl == 0) {
+		if (vtbl->setRegistryUrl == 0) {
 			return QRemoteObjectNode::setRegistryUrl(registryAddress);
 		}
 
 		const QUrl& registryAddress_ret = registryAddress;
 		// Cast returned reference into pointer
 		QUrl* sigval1 = const_cast<QUrl*>(&registryAddress_ret);
-		bool callback_return_value = miqt_exec_callback_QRemoteObjectNode_setRegistryUrl(this, handle__setRegistryUrl, sigval1);
+		bool callback_return_value = vtbl->setRegistryUrl(this, sigval1);
 		return callback_return_value;
 	}
 
-	friend bool QRemoteObjectNode_virtualbase_setRegistryUrl(void* self, QUrl* registryAddress);
+	friend bool QRemoteObjectNode_virtualbase_setRegistryUrl(VirtualQRemoteObjectNode* self, QUrl* registryAddress);
 
-	// cgo.Handle value for overwritten implementation
-	intptr_t handle__timerEvent = 0;
-
-	// Subclass to allow providing a Go implementation
 	virtual void timerEvent(QTimerEvent* param1) override {
-		if (handle__timerEvent == 0) {
+		if (vtbl->timerEvent == 0) {
 			QRemoteObjectNode::timerEvent(param1);
 			return;
 		}
 
 		QTimerEvent* sigval1 = param1;
-		miqt_exec_callback_QRemoteObjectNode_timerEvent(this, handle__timerEvent, sigval1);
-
+		vtbl->timerEvent(this, sigval1);
 	}
 
-	friend void QRemoteObjectNode_virtualbase_timerEvent(void* self, QTimerEvent* param1);
+	friend void QRemoteObjectNode_virtualbase_timerEvent(VirtualQRemoteObjectNode* self, QTimerEvent* param1);
 
-	// cgo.Handle value for overwritten implementation
-	intptr_t handle__event = 0;
-
-	// Subclass to allow providing a Go implementation
 	virtual bool event(QEvent* event) override {
-		if (handle__event == 0) {
+		if (vtbl->event == 0) {
 			return QRemoteObjectNode::event(event);
 		}
 
 		QEvent* sigval1 = event;
-		bool callback_return_value = miqt_exec_callback_QRemoteObjectNode_event(this, handle__event, sigval1);
+		bool callback_return_value = vtbl->event(this, sigval1);
 		return callback_return_value;
 	}
 
-	friend bool QRemoteObjectNode_virtualbase_event(void* self, QEvent* event);
+	friend bool QRemoteObjectNode_virtualbase_event(VirtualQRemoteObjectNode* self, QEvent* event);
 
-	// cgo.Handle value for overwritten implementation
-	intptr_t handle__eventFilter = 0;
-
-	// Subclass to allow providing a Go implementation
 	virtual bool eventFilter(QObject* watched, QEvent* event) override {
-		if (handle__eventFilter == 0) {
+		if (vtbl->eventFilter == 0) {
 			return QRemoteObjectNode::eventFilter(watched, event);
 		}
 
 		QObject* sigval1 = watched;
 		QEvent* sigval2 = event;
-		bool callback_return_value = miqt_exec_callback_QRemoteObjectNode_eventFilter(this, handle__eventFilter, sigval1, sigval2);
+		bool callback_return_value = vtbl->eventFilter(this, sigval1, sigval2);
 		return callback_return_value;
 	}
 
-	friend bool QRemoteObjectNode_virtualbase_eventFilter(void* self, QObject* watched, QEvent* event);
+	friend bool QRemoteObjectNode_virtualbase_eventFilter(VirtualQRemoteObjectNode* self, QObject* watched, QEvent* event);
 
-	// cgo.Handle value for overwritten implementation
-	intptr_t handle__childEvent = 0;
-
-	// Subclass to allow providing a Go implementation
 	virtual void childEvent(QChildEvent* event) override {
-		if (handle__childEvent == 0) {
+		if (vtbl->childEvent == 0) {
 			QRemoteObjectNode::childEvent(event);
 			return;
 		}
 
 		QChildEvent* sigval1 = event;
-		miqt_exec_callback_QRemoteObjectNode_childEvent(this, handle__childEvent, sigval1);
-
+		vtbl->childEvent(this, sigval1);
 	}
 
-	friend void QRemoteObjectNode_virtualbase_childEvent(void* self, QChildEvent* event);
+	friend void QRemoteObjectNode_virtualbase_childEvent(VirtualQRemoteObjectNode* self, QChildEvent* event);
 
-	// cgo.Handle value for overwritten implementation
-	intptr_t handle__customEvent = 0;
-
-	// Subclass to allow providing a Go implementation
 	virtual void customEvent(QEvent* event) override {
-		if (handle__customEvent == 0) {
+		if (vtbl->customEvent == 0) {
 			QRemoteObjectNode::customEvent(event);
 			return;
 		}
 
 		QEvent* sigval1 = event;
-		miqt_exec_callback_QRemoteObjectNode_customEvent(this, handle__customEvent, sigval1);
-
+		vtbl->customEvent(this, sigval1);
 	}
 
-	friend void QRemoteObjectNode_virtualbase_customEvent(void* self, QEvent* event);
+	friend void QRemoteObjectNode_virtualbase_customEvent(VirtualQRemoteObjectNode* self, QEvent* event);
 
-	// cgo.Handle value for overwritten implementation
-	intptr_t handle__connectNotify = 0;
-
-	// Subclass to allow providing a Go implementation
 	virtual void connectNotify(const QMetaMethod& signal) override {
-		if (handle__connectNotify == 0) {
+		if (vtbl->connectNotify == 0) {
 			QRemoteObjectNode::connectNotify(signal);
 			return;
 		}
@@ -842,18 +573,13 @@ public:
 		const QMetaMethod& signal_ret = signal;
 		// Cast returned reference into pointer
 		QMetaMethod* sigval1 = const_cast<QMetaMethod*>(&signal_ret);
-		miqt_exec_callback_QRemoteObjectNode_connectNotify(this, handle__connectNotify, sigval1);
-
+		vtbl->connectNotify(this, sigval1);
 	}
 
-	friend void QRemoteObjectNode_virtualbase_connectNotify(void* self, QMetaMethod* signal);
+	friend void QRemoteObjectNode_virtualbase_connectNotify(VirtualQRemoteObjectNode* self, QMetaMethod* signal);
 
-	// cgo.Handle value for overwritten implementation
-	intptr_t handle__disconnectNotify = 0;
-
-	// Subclass to allow providing a Go implementation
 	virtual void disconnectNotify(const QMetaMethod& signal) override {
-		if (handle__disconnectNotify == 0) {
+		if (vtbl->disconnectNotify == 0) {
 			QRemoteObjectNode::disconnectNotify(signal);
 			return;
 		}
@@ -861,33 +587,36 @@ public:
 		const QMetaMethod& signal_ret = signal;
 		// Cast returned reference into pointer
 		QMetaMethod* sigval1 = const_cast<QMetaMethod*>(&signal_ret);
-		miqt_exec_callback_QRemoteObjectNode_disconnectNotify(this, handle__disconnectNotify, sigval1);
-
+		vtbl->disconnectNotify(this, sigval1);
 	}
 
-	friend void QRemoteObjectNode_virtualbase_disconnectNotify(void* self, QMetaMethod* signal);
+	friend void QRemoteObjectNode_virtualbase_disconnectNotify(VirtualQRemoteObjectNode* self, QMetaMethod* signal);
 
 	// Wrappers to allow calling protected methods:
-	friend QObject* QRemoteObjectNode_protectedbase_sender(bool* _dynamic_cast_ok, const void* self);
-	friend int QRemoteObjectNode_protectedbase_senderSignalIndex(bool* _dynamic_cast_ok, const void* self);
-	friend int QRemoteObjectNode_protectedbase_receivers(bool* _dynamic_cast_ok, const void* self, const char* signal);
-	friend bool QRemoteObjectNode_protectedbase_isSignalConnected(bool* _dynamic_cast_ok, const void* self, QMetaMethod* signal);
+	friend QObject* QRemoteObjectNode_protectedbase_sender(const VirtualQRemoteObjectNode* self);
+	friend int QRemoteObjectNode_protectedbase_senderSignalIndex(const VirtualQRemoteObjectNode* self);
+	friend int QRemoteObjectNode_protectedbase_receivers(const VirtualQRemoteObjectNode* self, const char* signal);
+	friend bool QRemoteObjectNode_protectedbase_isSignalConnected(const VirtualQRemoteObjectNode* self, QMetaMethod* signal);
 };
 
-QRemoteObjectNode* QRemoteObjectNode_new() {
-	return new (std::nothrow) VirtualQRemoteObjectNode();
+VirtualQRemoteObjectNode* QRemoteObjectNode_new(const QRemoteObjectNode_VTable* vtbl, size_t vdata) {
+	void* _mem_ = ::operator new(seaqt_aligned_sizeof<VirtualQRemoteObjectNode>() + vdata, std::nothrow);
+	return _mem_ ? new (_mem_)VirtualQRemoteObjectNode(vtbl) : nullptr;
 }
 
-QRemoteObjectNode* QRemoteObjectNode_new2(QUrl* registryAddress) {
-	return new (std::nothrow) VirtualQRemoteObjectNode(*registryAddress);
+VirtualQRemoteObjectNode* QRemoteObjectNode_new2(const QRemoteObjectNode_VTable* vtbl, size_t vdata, QUrl* registryAddress) {
+	void* _mem_ = ::operator new(seaqt_aligned_sizeof<VirtualQRemoteObjectNode>() + vdata, std::nothrow);
+	return _mem_ ? new (_mem_)VirtualQRemoteObjectNode(vtbl, *registryAddress) : nullptr;
 }
 
-QRemoteObjectNode* QRemoteObjectNode_new3(QObject* parent) {
-	return new (std::nothrow) VirtualQRemoteObjectNode(parent);
+VirtualQRemoteObjectNode* QRemoteObjectNode_new3(const QRemoteObjectNode_VTable* vtbl, size_t vdata, QObject* parent) {
+	void* _mem_ = ::operator new(seaqt_aligned_sizeof<VirtualQRemoteObjectNode>() + vdata, std::nothrow);
+	return _mem_ ? new (_mem_)VirtualQRemoteObjectNode(vtbl, parent) : nullptr;
 }
 
-QRemoteObjectNode* QRemoteObjectNode_new4(QUrl* registryAddress, QObject* parent) {
-	return new (std::nothrow) VirtualQRemoteObjectNode(*registryAddress, parent);
+VirtualQRemoteObjectNode* QRemoteObjectNode_new4(const QRemoteObjectNode_VTable* vtbl, size_t vdata, QUrl* registryAddress, QObject* parent) {
+	void* _mem_ = ::operator new(seaqt_aligned_sizeof<VirtualQRemoteObjectNode>() + vdata, std::nothrow);
+	return _mem_ ? new (_mem_)VirtualQRemoteObjectNode(vtbl, *registryAddress, parent) : nullptr;
 }
 
 void QRemoteObjectNode_virtbase(QRemoteObjectNode* src, QObject** outptr_QObject) {
@@ -1111,217 +840,84 @@ bool QRemoteObjectNode_waitForRegistryWithTimeout(QRemoteObjectNode* self, int t
 }
 
 const QMetaObject* QRemoteObjectNode_staticMetaObject() { return &QRemoteObjectNode::staticMetaObject; }
-bool QRemoteObjectNode_override_virtual_metaObject(void* self, intptr_t slot) {
-	VirtualQRemoteObjectNode* self_cast = dynamic_cast<VirtualQRemoteObjectNode*>( (QRemoteObjectNode*)(self) );
-	if (self_cast == nullptr) {
-		return false;
-	}
+void* QRemoteObjectNode_vdata(VirtualQRemoteObjectNode* self) { return reinterpret_cast<void*>(reinterpret_cast<char*>(self) + seaqt_aligned_sizeof<VirtualQRemoteObjectNode>()); }
+VirtualQRemoteObjectNode* vdata_QRemoteObjectNode(void* vdata) { return reinterpret_cast<VirtualQRemoteObjectNode*>(reinterpret_cast<char*>(vdata) - seaqt_aligned_sizeof<VirtualQRemoteObjectNode>()); }
 
-	self_cast->handle__metaObject = slot;
-	return true;
+QMetaObject* QRemoteObjectNode_virtualbase_metaObject(const VirtualQRemoteObjectNode* self) {
+
+	return (QMetaObject*) self->QRemoteObjectNode::metaObject();
 }
 
-QMetaObject* QRemoteObjectNode_virtualbase_metaObject(const void* self) {
-	return (QMetaObject*) static_cast<const VirtualQRemoteObjectNode*>(self)->QRemoteObjectNode::metaObject();
+void* QRemoteObjectNode_virtualbase_metacast(VirtualQRemoteObjectNode* self, const char* param1) {
+
+	return self->QRemoteObjectNode::qt_metacast(param1);
 }
 
-bool QRemoteObjectNode_override_virtual_metacast(void* self, intptr_t slot) {
-	VirtualQRemoteObjectNode* self_cast = dynamic_cast<VirtualQRemoteObjectNode*>( (QRemoteObjectNode*)(self) );
-	if (self_cast == nullptr) {
-		return false;
-	}
+int QRemoteObjectNode_virtualbase_metacall(VirtualQRemoteObjectNode* self, int param1, int param2, void** param3) {
 
-	self_cast->handle__metacast = slot;
-	return true;
+	return self->QRemoteObjectNode::qt_metacall(static_cast<QMetaObject::Call>(param1), static_cast<int>(param2), param3);
 }
 
-void* QRemoteObjectNode_virtualbase_metacast(void* self, const char* param1) {
-	return static_cast<VirtualQRemoteObjectNode*>(self)->QRemoteObjectNode::qt_metacast(param1);
-}
-
-bool QRemoteObjectNode_override_virtual_metacall(void* self, intptr_t slot) {
-	VirtualQRemoteObjectNode* self_cast = dynamic_cast<VirtualQRemoteObjectNode*>( (QRemoteObjectNode*)(self) );
-	if (self_cast == nullptr) {
-		return false;
-	}
-
-	self_cast->handle__metacall = slot;
-	return true;
-}
-
-int QRemoteObjectNode_virtualbase_metacall(void* self, int param1, int param2, void** param3) {
-	return static_cast<VirtualQRemoteObjectNode*>(self)->QRemoteObjectNode::qt_metacall(static_cast<QMetaObject::Call>(param1), static_cast<int>(param2), param3);
-}
-
-bool QRemoteObjectNode_override_virtual_setName(void* self, intptr_t slot) {
-	VirtualQRemoteObjectNode* self_cast = dynamic_cast<VirtualQRemoteObjectNode*>( (QRemoteObjectNode*)(self) );
-	if (self_cast == nullptr) {
-		return false;
-	}
-
-	self_cast->handle__setName = slot;
-	return true;
-}
-
-void QRemoteObjectNode_virtualbase_setName(void* self, struct seaqt_string name) {
+void QRemoteObjectNode_virtualbase_setName(VirtualQRemoteObjectNode* self, struct seaqt_string name) {
 	QString name_QString = QString::fromUtf8(name.data, name.len);
-	static_cast<VirtualQRemoteObjectNode*>(self)->QRemoteObjectNode::setName(name_QString);
+
+	self->QRemoteObjectNode::setName(name_QString);
 }
 
-bool QRemoteObjectNode_override_virtual_setRegistryUrl(void* self, intptr_t slot) {
-	VirtualQRemoteObjectNode* self_cast = dynamic_cast<VirtualQRemoteObjectNode*>( (QRemoteObjectNode*)(self) );
-	if (self_cast == nullptr) {
-		return false;
-	}
+bool QRemoteObjectNode_virtualbase_setRegistryUrl(VirtualQRemoteObjectNode* self, QUrl* registryAddress) {
 
-	self_cast->handle__setRegistryUrl = slot;
-	return true;
+	return self->QRemoteObjectNode::setRegistryUrl(*registryAddress);
 }
 
-bool QRemoteObjectNode_virtualbase_setRegistryUrl(void* self, QUrl* registryAddress) {
-	return static_cast<VirtualQRemoteObjectNode*>(self)->QRemoteObjectNode::setRegistryUrl(*registryAddress);
+void QRemoteObjectNode_virtualbase_timerEvent(VirtualQRemoteObjectNode* self, QTimerEvent* param1) {
+
+	self->QRemoteObjectNode::timerEvent(param1);
 }
 
-bool QRemoteObjectNode_override_virtual_timerEvent(void* self, intptr_t slot) {
-	VirtualQRemoteObjectNode* self_cast = dynamic_cast<VirtualQRemoteObjectNode*>( (QRemoteObjectNode*)(self) );
-	if (self_cast == nullptr) {
-		return false;
-	}
+bool QRemoteObjectNode_virtualbase_event(VirtualQRemoteObjectNode* self, QEvent* event) {
 
-	self_cast->handle__timerEvent = slot;
-	return true;
+	return self->QRemoteObjectNode::event(event);
 }
 
-void QRemoteObjectNode_virtualbase_timerEvent(void* self, QTimerEvent* param1) {
-	static_cast<VirtualQRemoteObjectNode*>(self)->QRemoteObjectNode::timerEvent(param1);
+bool QRemoteObjectNode_virtualbase_eventFilter(VirtualQRemoteObjectNode* self, QObject* watched, QEvent* event) {
+
+	return self->QRemoteObjectNode::eventFilter(watched, event);
 }
 
-bool QRemoteObjectNode_override_virtual_event(void* self, intptr_t slot) {
-	VirtualQRemoteObjectNode* self_cast = dynamic_cast<VirtualQRemoteObjectNode*>( (QRemoteObjectNode*)(self) );
-	if (self_cast == nullptr) {
-		return false;
-	}
+void QRemoteObjectNode_virtualbase_childEvent(VirtualQRemoteObjectNode* self, QChildEvent* event) {
 
-	self_cast->handle__event = slot;
-	return true;
+	self->QRemoteObjectNode::childEvent(event);
 }
 
-bool QRemoteObjectNode_virtualbase_event(void* self, QEvent* event) {
-	return static_cast<VirtualQRemoteObjectNode*>(self)->QRemoteObjectNode::event(event);
+void QRemoteObjectNode_virtualbase_customEvent(VirtualQRemoteObjectNode* self, QEvent* event) {
+
+	self->QRemoteObjectNode::customEvent(event);
 }
 
-bool QRemoteObjectNode_override_virtual_eventFilter(void* self, intptr_t slot) {
-	VirtualQRemoteObjectNode* self_cast = dynamic_cast<VirtualQRemoteObjectNode*>( (QRemoteObjectNode*)(self) );
-	if (self_cast == nullptr) {
-		return false;
-	}
+void QRemoteObjectNode_virtualbase_connectNotify(VirtualQRemoteObjectNode* self, QMetaMethod* signal) {
 
-	self_cast->handle__eventFilter = slot;
-	return true;
+	self->QRemoteObjectNode::connectNotify(*signal);
 }
 
-bool QRemoteObjectNode_virtualbase_eventFilter(void* self, QObject* watched, QEvent* event) {
-	return static_cast<VirtualQRemoteObjectNode*>(self)->QRemoteObjectNode::eventFilter(watched, event);
+void QRemoteObjectNode_virtualbase_disconnectNotify(VirtualQRemoteObjectNode* self, QMetaMethod* signal) {
+
+	self->QRemoteObjectNode::disconnectNotify(*signal);
 }
 
-bool QRemoteObjectNode_override_virtual_childEvent(void* self, intptr_t slot) {
-	VirtualQRemoteObjectNode* self_cast = dynamic_cast<VirtualQRemoteObjectNode*>( (QRemoteObjectNode*)(self) );
-	if (self_cast == nullptr) {
-		return false;
-	}
-
-	self_cast->handle__childEvent = slot;
-	return true;
+QObject* QRemoteObjectNode_protectedbase_sender(const VirtualQRemoteObjectNode* self) {
+	return self->sender();
 }
 
-void QRemoteObjectNode_virtualbase_childEvent(void* self, QChildEvent* event) {
-	static_cast<VirtualQRemoteObjectNode*>(self)->QRemoteObjectNode::childEvent(event);
+int QRemoteObjectNode_protectedbase_senderSignalIndex(const VirtualQRemoteObjectNode* self) {
+	return self->senderSignalIndex();
 }
 
-bool QRemoteObjectNode_override_virtual_customEvent(void* self, intptr_t slot) {
-	VirtualQRemoteObjectNode* self_cast = dynamic_cast<VirtualQRemoteObjectNode*>( (QRemoteObjectNode*)(self) );
-	if (self_cast == nullptr) {
-		return false;
-	}
-
-	self_cast->handle__customEvent = slot;
-	return true;
+int QRemoteObjectNode_protectedbase_receivers(const VirtualQRemoteObjectNode* self, const char* signal) {
+	return self->receivers(signal);
 }
 
-void QRemoteObjectNode_virtualbase_customEvent(void* self, QEvent* event) {
-	static_cast<VirtualQRemoteObjectNode*>(self)->QRemoteObjectNode::customEvent(event);
-}
-
-bool QRemoteObjectNode_override_virtual_connectNotify(void* self, intptr_t slot) {
-	VirtualQRemoteObjectNode* self_cast = dynamic_cast<VirtualQRemoteObjectNode*>( (QRemoteObjectNode*)(self) );
-	if (self_cast == nullptr) {
-		return false;
-	}
-
-	self_cast->handle__connectNotify = slot;
-	return true;
-}
-
-void QRemoteObjectNode_virtualbase_connectNotify(void* self, QMetaMethod* signal) {
-	static_cast<VirtualQRemoteObjectNode*>(self)->QRemoteObjectNode::connectNotify(*signal);
-}
-
-bool QRemoteObjectNode_override_virtual_disconnectNotify(void* self, intptr_t slot) {
-	VirtualQRemoteObjectNode* self_cast = dynamic_cast<VirtualQRemoteObjectNode*>( (QRemoteObjectNode*)(self) );
-	if (self_cast == nullptr) {
-		return false;
-	}
-
-	self_cast->handle__disconnectNotify = slot;
-	return true;
-}
-
-void QRemoteObjectNode_virtualbase_disconnectNotify(void* self, QMetaMethod* signal) {
-	static_cast<VirtualQRemoteObjectNode*>(self)->QRemoteObjectNode::disconnectNotify(*signal);
-}
-
-QObject* QRemoteObjectNode_protectedbase_sender(bool* _dynamic_cast_ok, const void* self) {
-	VirtualQRemoteObjectNode* self_cast = dynamic_cast<VirtualQRemoteObjectNode*>( (QRemoteObjectNode*)(self) );
-	if (self_cast == nullptr) {
-		*_dynamic_cast_ok = false;
-		return nullptr;
-	}
-
-	*_dynamic_cast_ok = true;
-	return self_cast->sender();
-}
-
-int QRemoteObjectNode_protectedbase_senderSignalIndex(bool* _dynamic_cast_ok, const void* self) {
-	VirtualQRemoteObjectNode* self_cast = dynamic_cast<VirtualQRemoteObjectNode*>( (QRemoteObjectNode*)(self) );
-	if (self_cast == nullptr) {
-		*_dynamic_cast_ok = false;
-		return 0;
-	}
-
-	*_dynamic_cast_ok = true;
-	return self_cast->senderSignalIndex();
-}
-
-int QRemoteObjectNode_protectedbase_receivers(bool* _dynamic_cast_ok, const void* self, const char* signal) {
-	VirtualQRemoteObjectNode* self_cast = dynamic_cast<VirtualQRemoteObjectNode*>( (QRemoteObjectNode*)(self) );
-	if (self_cast == nullptr) {
-		*_dynamic_cast_ok = false;
-		return 0;
-	}
-
-	*_dynamic_cast_ok = true;
-	return self_cast->receivers(signal);
-}
-
-bool QRemoteObjectNode_protectedbase_isSignalConnected(bool* _dynamic_cast_ok, const void* self, QMetaMethod* signal) {
-	VirtualQRemoteObjectNode* self_cast = dynamic_cast<VirtualQRemoteObjectNode*>( (QRemoteObjectNode*)(self) );
-	if (self_cast == nullptr) {
-		*_dynamic_cast_ok = false;
-		return false;
-	}
-
-	*_dynamic_cast_ok = true;
-	return self_cast->isSignalConnected(*signal);
+bool QRemoteObjectNode_protectedbase_isSignalConnected(const VirtualQRemoteObjectNode* self, QMetaMethod* signal) {
+	return self->isSignalConnected(*signal);
 }
 
 void QRemoteObjectNode_delete(QRemoteObjectNode* self) {
@@ -1439,55 +1035,47 @@ void QRemoteObjectHostBase_delete(QRemoteObjectHostBase* self) {
 }
 
 class VirtualQRemoteObjectHost final : public QRemoteObjectHost {
+	const QRemoteObjectHost_VTable* vtbl;
 public:
+	friend void* QRemoteObjectHost_vdata(VirtualQRemoteObjectHost* self);
+	friend VirtualQRemoteObjectHost* vdata_QRemoteObjectHost(void* vdata);
 
-	VirtualQRemoteObjectHost(): QRemoteObjectHost() {}
-	VirtualQRemoteObjectHost(const QUrl& address): QRemoteObjectHost(address) {}
-	VirtualQRemoteObjectHost(const QUrl& address, QObject* parent): QRemoteObjectHost(address, parent) {}
-	VirtualQRemoteObjectHost(QObject* parent): QRemoteObjectHost(parent) {}
-	VirtualQRemoteObjectHost(const QUrl& address, const QUrl& registryAddress): QRemoteObjectHost(address, registryAddress) {}
-	VirtualQRemoteObjectHost(const QUrl& address, const QUrl& registryAddress, QRemoteObjectHostBase::AllowedSchemas allowedSchemas): QRemoteObjectHost(address, registryAddress, allowedSchemas) {}
-	VirtualQRemoteObjectHost(const QUrl& address, const QUrl& registryAddress, QRemoteObjectHostBase::AllowedSchemas allowedSchemas, QObject* parent): QRemoteObjectHost(address, registryAddress, allowedSchemas, parent) {}
+	VirtualQRemoteObjectHost(const QRemoteObjectHost_VTable* vtbl): QRemoteObjectHost(), vtbl(vtbl) {}
+	VirtualQRemoteObjectHost(const QRemoteObjectHost_VTable* vtbl, const QUrl& address): QRemoteObjectHost(address), vtbl(vtbl) {}
+	VirtualQRemoteObjectHost(const QRemoteObjectHost_VTable* vtbl, const QUrl& address, QObject* parent): QRemoteObjectHost(address, parent), vtbl(vtbl) {}
+	VirtualQRemoteObjectHost(const QRemoteObjectHost_VTable* vtbl, QObject* parent): QRemoteObjectHost(parent), vtbl(vtbl) {}
+	VirtualQRemoteObjectHost(const QRemoteObjectHost_VTable* vtbl, const QUrl& address, const QUrl& registryAddress): QRemoteObjectHost(address, registryAddress), vtbl(vtbl) {}
+	VirtualQRemoteObjectHost(const QRemoteObjectHost_VTable* vtbl, const QUrl& address, const QUrl& registryAddress, QRemoteObjectHostBase::AllowedSchemas allowedSchemas): QRemoteObjectHost(address, registryAddress, allowedSchemas), vtbl(vtbl) {}
+	VirtualQRemoteObjectHost(const QRemoteObjectHost_VTable* vtbl, const QUrl& address, const QUrl& registryAddress, QRemoteObjectHostBase::AllowedSchemas allowedSchemas, QObject* parent): QRemoteObjectHost(address, registryAddress, allowedSchemas, parent), vtbl(vtbl) {}
 
-	virtual ~VirtualQRemoteObjectHost() override = default;
+	virtual ~VirtualQRemoteObjectHost() override { if(vtbl->destructor) vtbl->destructor(this); }
 
-	// cgo.Handle value for overwritten implementation
-	intptr_t handle__metaObject = 0;
-
-	// Subclass to allow providing a Go implementation
+	void operator delete(void* p) { ::operator delete(p); }
 	virtual const QMetaObject* metaObject() const override {
-		if (handle__metaObject == 0) {
+		if (vtbl->metaObject == 0) {
 			return QRemoteObjectHost::metaObject();
 		}
 
-		QMetaObject* callback_return_value = miqt_exec_callback_QRemoteObjectHost_metaObject(this, handle__metaObject);
+		QMetaObject* callback_return_value = vtbl->metaObject(this);
 		return callback_return_value;
 	}
 
-	friend QMetaObject* QRemoteObjectHost_virtualbase_metaObject(const void* self);
+	friend QMetaObject* QRemoteObjectHost_virtualbase_metaObject(const VirtualQRemoteObjectHost* self);
 
-	// cgo.Handle value for overwritten implementation
-	intptr_t handle__metacast = 0;
-
-	// Subclass to allow providing a Go implementation
 	virtual void* qt_metacast(const char* param1) override {
-		if (handle__metacast == 0) {
+		if (vtbl->metacast == 0) {
 			return QRemoteObjectHost::qt_metacast(param1);
 		}
 
 		const char* sigval1 = (const char*) param1;
-		void* callback_return_value = miqt_exec_callback_QRemoteObjectHost_metacast(this, handle__metacast, sigval1);
+		void* callback_return_value = vtbl->metacast(this, sigval1);
 		return callback_return_value;
 	}
 
-	friend void* QRemoteObjectHost_virtualbase_metacast(void* self, const char* param1);
+	friend void* QRemoteObjectHost_virtualbase_metacast(VirtualQRemoteObjectHost* self, const char* param1);
 
-	// cgo.Handle value for overwritten implementation
-	intptr_t handle__metacall = 0;
-
-	// Subclass to allow providing a Go implementation
 	virtual int qt_metacall(QMetaObject::Call param1, int param2, void** param3) override {
-		if (handle__metacall == 0) {
+		if (vtbl->metacall == 0) {
 			return QRemoteObjectHost::qt_metacall(param1, param2, param3);
 		}
 
@@ -1495,33 +1083,25 @@ public:
 		int sigval1 = static_cast<int>(param1_ret);
 		int sigval2 = param2;
 		void** sigval3 = param3;
-		int callback_return_value = miqt_exec_callback_QRemoteObjectHost_metacall(this, handle__metacall, sigval1, sigval2, sigval3);
+		int callback_return_value = vtbl->metacall(this, sigval1, sigval2, sigval3);
 		return static_cast<int>(callback_return_value);
 	}
 
-	friend int QRemoteObjectHost_virtualbase_metacall(void* self, int param1, int param2, void** param3);
+	friend int QRemoteObjectHost_virtualbase_metacall(VirtualQRemoteObjectHost* self, int param1, int param2, void** param3);
 
-	// cgo.Handle value for overwritten implementation
-	intptr_t handle__hostUrl = 0;
-
-	// Subclass to allow providing a Go implementation
 	virtual QUrl hostUrl() const override {
-		if (handle__hostUrl == 0) {
+		if (vtbl->hostUrl == 0) {
 			return QRemoteObjectHost::hostUrl();
 		}
 
-		QUrl* callback_return_value = miqt_exec_callback_QRemoteObjectHost_hostUrl(this, handle__hostUrl);
+		QUrl* callback_return_value = vtbl->hostUrl(this);
 		return *callback_return_value;
 	}
 
-	friend QUrl* QRemoteObjectHost_virtualbase_hostUrl(const void* self);
+	friend QUrl* QRemoteObjectHost_virtualbase_hostUrl(const VirtualQRemoteObjectHost* self);
 
-	// cgo.Handle value for overwritten implementation
-	intptr_t handle__setHostUrl = 0;
-
-	// Subclass to allow providing a Go implementation
 	virtual bool setHostUrl(const QUrl& hostAddress, QRemoteObjectHostBase::AllowedSchemas allowedSchemas) override {
-		if (handle__setHostUrl == 0) {
+		if (vtbl->setHostUrl == 0) {
 			return QRemoteObjectHost::setHostUrl(hostAddress, allowedSchemas);
 		}
 
@@ -1530,18 +1110,14 @@ public:
 		QUrl* sigval1 = const_cast<QUrl*>(&hostAddress_ret);
 		QRemoteObjectHostBase::AllowedSchemas allowedSchemas_ret = allowedSchemas;
 		int sigval2 = static_cast<int>(allowedSchemas_ret);
-		bool callback_return_value = miqt_exec_callback_QRemoteObjectHost_setHostUrl(this, handle__setHostUrl, sigval1, sigval2);
+		bool callback_return_value = vtbl->setHostUrl(this, sigval1, sigval2);
 		return callback_return_value;
 	}
 
-	friend bool QRemoteObjectHost_virtualbase_setHostUrl(void* self, QUrl* hostAddress, int allowedSchemas);
+	friend bool QRemoteObjectHost_virtualbase_setHostUrl(VirtualQRemoteObjectHost* self, QUrl* hostAddress, int allowedSchemas);
 
-	// cgo.Handle value for overwritten implementation
-	intptr_t handle__setName = 0;
-
-	// Subclass to allow providing a Go implementation
 	virtual void setName(const QString& name) override {
-		if (handle__setName == 0) {
+		if (vtbl->setName == 0) {
 			QRemoteObjectHost::setName(name);
 			return;
 		}
@@ -1554,120 +1130,88 @@ public:
 		name_ms.data = static_cast<char*>(malloc(name_ms.len));
 		memcpy(name_ms.data, name_b.data(), name_ms.len);
 		struct seaqt_string sigval1 = name_ms;
-		miqt_exec_callback_QRemoteObjectHost_setName(this, handle__setName, sigval1);
-
+		vtbl->setName(this, sigval1);
 	}
 
-	friend void QRemoteObjectHost_virtualbase_setName(void* self, struct seaqt_string name);
+	friend void QRemoteObjectHost_virtualbase_setName(VirtualQRemoteObjectHost* self, struct seaqt_string name);
 
-	// cgo.Handle value for overwritten implementation
-	intptr_t handle__setRegistryUrl = 0;
-
-	// Subclass to allow providing a Go implementation
 	virtual bool setRegistryUrl(const QUrl& registryAddress) override {
-		if (handle__setRegistryUrl == 0) {
+		if (vtbl->setRegistryUrl == 0) {
 			return QRemoteObjectHost::setRegistryUrl(registryAddress);
 		}
 
 		const QUrl& registryAddress_ret = registryAddress;
 		// Cast returned reference into pointer
 		QUrl* sigval1 = const_cast<QUrl*>(&registryAddress_ret);
-		bool callback_return_value = miqt_exec_callback_QRemoteObjectHost_setRegistryUrl(this, handle__setRegistryUrl, sigval1);
+		bool callback_return_value = vtbl->setRegistryUrl(this, sigval1);
 		return callback_return_value;
 	}
 
-	friend bool QRemoteObjectHost_virtualbase_setRegistryUrl(void* self, QUrl* registryAddress);
+	friend bool QRemoteObjectHost_virtualbase_setRegistryUrl(VirtualQRemoteObjectHost* self, QUrl* registryAddress);
 
-	// cgo.Handle value for overwritten implementation
-	intptr_t handle__timerEvent = 0;
-
-	// Subclass to allow providing a Go implementation
 	virtual void timerEvent(QTimerEvent* param1) override {
-		if (handle__timerEvent == 0) {
+		if (vtbl->timerEvent == 0) {
 			QRemoteObjectHost::timerEvent(param1);
 			return;
 		}
 
 		QTimerEvent* sigval1 = param1;
-		miqt_exec_callback_QRemoteObjectHost_timerEvent(this, handle__timerEvent, sigval1);
-
+		vtbl->timerEvent(this, sigval1);
 	}
 
-	friend void QRemoteObjectHost_virtualbase_timerEvent(void* self, QTimerEvent* param1);
+	friend void QRemoteObjectHost_virtualbase_timerEvent(VirtualQRemoteObjectHost* self, QTimerEvent* param1);
 
-	// cgo.Handle value for overwritten implementation
-	intptr_t handle__event = 0;
-
-	// Subclass to allow providing a Go implementation
 	virtual bool event(QEvent* event) override {
-		if (handle__event == 0) {
+		if (vtbl->event == 0) {
 			return QRemoteObjectHost::event(event);
 		}
 
 		QEvent* sigval1 = event;
-		bool callback_return_value = miqt_exec_callback_QRemoteObjectHost_event(this, handle__event, sigval1);
+		bool callback_return_value = vtbl->event(this, sigval1);
 		return callback_return_value;
 	}
 
-	friend bool QRemoteObjectHost_virtualbase_event(void* self, QEvent* event);
+	friend bool QRemoteObjectHost_virtualbase_event(VirtualQRemoteObjectHost* self, QEvent* event);
 
-	// cgo.Handle value for overwritten implementation
-	intptr_t handle__eventFilter = 0;
-
-	// Subclass to allow providing a Go implementation
 	virtual bool eventFilter(QObject* watched, QEvent* event) override {
-		if (handle__eventFilter == 0) {
+		if (vtbl->eventFilter == 0) {
 			return QRemoteObjectHost::eventFilter(watched, event);
 		}
 
 		QObject* sigval1 = watched;
 		QEvent* sigval2 = event;
-		bool callback_return_value = miqt_exec_callback_QRemoteObjectHost_eventFilter(this, handle__eventFilter, sigval1, sigval2);
+		bool callback_return_value = vtbl->eventFilter(this, sigval1, sigval2);
 		return callback_return_value;
 	}
 
-	friend bool QRemoteObjectHost_virtualbase_eventFilter(void* self, QObject* watched, QEvent* event);
+	friend bool QRemoteObjectHost_virtualbase_eventFilter(VirtualQRemoteObjectHost* self, QObject* watched, QEvent* event);
 
-	// cgo.Handle value for overwritten implementation
-	intptr_t handle__childEvent = 0;
-
-	// Subclass to allow providing a Go implementation
 	virtual void childEvent(QChildEvent* event) override {
-		if (handle__childEvent == 0) {
+		if (vtbl->childEvent == 0) {
 			QRemoteObjectHost::childEvent(event);
 			return;
 		}
 
 		QChildEvent* sigval1 = event;
-		miqt_exec_callback_QRemoteObjectHost_childEvent(this, handle__childEvent, sigval1);
-
+		vtbl->childEvent(this, sigval1);
 	}
 
-	friend void QRemoteObjectHost_virtualbase_childEvent(void* self, QChildEvent* event);
+	friend void QRemoteObjectHost_virtualbase_childEvent(VirtualQRemoteObjectHost* self, QChildEvent* event);
 
-	// cgo.Handle value for overwritten implementation
-	intptr_t handle__customEvent = 0;
-
-	// Subclass to allow providing a Go implementation
 	virtual void customEvent(QEvent* event) override {
-		if (handle__customEvent == 0) {
+		if (vtbl->customEvent == 0) {
 			QRemoteObjectHost::customEvent(event);
 			return;
 		}
 
 		QEvent* sigval1 = event;
-		miqt_exec_callback_QRemoteObjectHost_customEvent(this, handle__customEvent, sigval1);
-
+		vtbl->customEvent(this, sigval1);
 	}
 
-	friend void QRemoteObjectHost_virtualbase_customEvent(void* self, QEvent* event);
+	friend void QRemoteObjectHost_virtualbase_customEvent(VirtualQRemoteObjectHost* self, QEvent* event);
 
-	// cgo.Handle value for overwritten implementation
-	intptr_t handle__connectNotify = 0;
-
-	// Subclass to allow providing a Go implementation
 	virtual void connectNotify(const QMetaMethod& signal) override {
-		if (handle__connectNotify == 0) {
+		if (vtbl->connectNotify == 0) {
 			QRemoteObjectHost::connectNotify(signal);
 			return;
 		}
@@ -1675,18 +1219,13 @@ public:
 		const QMetaMethod& signal_ret = signal;
 		// Cast returned reference into pointer
 		QMetaMethod* sigval1 = const_cast<QMetaMethod*>(&signal_ret);
-		miqt_exec_callback_QRemoteObjectHost_connectNotify(this, handle__connectNotify, sigval1);
-
+		vtbl->connectNotify(this, sigval1);
 	}
 
-	friend void QRemoteObjectHost_virtualbase_connectNotify(void* self, QMetaMethod* signal);
+	friend void QRemoteObjectHost_virtualbase_connectNotify(VirtualQRemoteObjectHost* self, QMetaMethod* signal);
 
-	// cgo.Handle value for overwritten implementation
-	intptr_t handle__disconnectNotify = 0;
-
-	// Subclass to allow providing a Go implementation
 	virtual void disconnectNotify(const QMetaMethod& signal) override {
-		if (handle__disconnectNotify == 0) {
+		if (vtbl->disconnectNotify == 0) {
 			QRemoteObjectHost::disconnectNotify(signal);
 			return;
 		}
@@ -1694,45 +1233,51 @@ public:
 		const QMetaMethod& signal_ret = signal;
 		// Cast returned reference into pointer
 		QMetaMethod* sigval1 = const_cast<QMetaMethod*>(&signal_ret);
-		miqt_exec_callback_QRemoteObjectHost_disconnectNotify(this, handle__disconnectNotify, sigval1);
-
+		vtbl->disconnectNotify(this, sigval1);
 	}
 
-	friend void QRemoteObjectHost_virtualbase_disconnectNotify(void* self, QMetaMethod* signal);
+	friend void QRemoteObjectHost_virtualbase_disconnectNotify(VirtualQRemoteObjectHost* self, QMetaMethod* signal);
 
 	// Wrappers to allow calling protected methods:
-	friend QObject* QRemoteObjectHost_protectedbase_sender(bool* _dynamic_cast_ok, const void* self);
-	friend int QRemoteObjectHost_protectedbase_senderSignalIndex(bool* _dynamic_cast_ok, const void* self);
-	friend int QRemoteObjectHost_protectedbase_receivers(bool* _dynamic_cast_ok, const void* self, const char* signal);
-	friend bool QRemoteObjectHost_protectedbase_isSignalConnected(bool* _dynamic_cast_ok, const void* self, QMetaMethod* signal);
+	friend QObject* QRemoteObjectHost_protectedbase_sender(const VirtualQRemoteObjectHost* self);
+	friend int QRemoteObjectHost_protectedbase_senderSignalIndex(const VirtualQRemoteObjectHost* self);
+	friend int QRemoteObjectHost_protectedbase_receivers(const VirtualQRemoteObjectHost* self, const char* signal);
+	friend bool QRemoteObjectHost_protectedbase_isSignalConnected(const VirtualQRemoteObjectHost* self, QMetaMethod* signal);
 };
 
-QRemoteObjectHost* QRemoteObjectHost_new() {
-	return new (std::nothrow) VirtualQRemoteObjectHost();
+VirtualQRemoteObjectHost* QRemoteObjectHost_new(const QRemoteObjectHost_VTable* vtbl, size_t vdata) {
+	void* _mem_ = ::operator new(seaqt_aligned_sizeof<VirtualQRemoteObjectHost>() + vdata, std::nothrow);
+	return _mem_ ? new (_mem_)VirtualQRemoteObjectHost(vtbl) : nullptr;
 }
 
-QRemoteObjectHost* QRemoteObjectHost_new2(QUrl* address) {
-	return new (std::nothrow) VirtualQRemoteObjectHost(*address);
+VirtualQRemoteObjectHost* QRemoteObjectHost_new2(const QRemoteObjectHost_VTable* vtbl, size_t vdata, QUrl* address) {
+	void* _mem_ = ::operator new(seaqt_aligned_sizeof<VirtualQRemoteObjectHost>() + vdata, std::nothrow);
+	return _mem_ ? new (_mem_)VirtualQRemoteObjectHost(vtbl, *address) : nullptr;
 }
 
-QRemoteObjectHost* QRemoteObjectHost_new3(QUrl* address, QObject* parent) {
-	return new (std::nothrow) VirtualQRemoteObjectHost(*address, parent);
+VirtualQRemoteObjectHost* QRemoteObjectHost_new3(const QRemoteObjectHost_VTable* vtbl, size_t vdata, QUrl* address, QObject* parent) {
+	void* _mem_ = ::operator new(seaqt_aligned_sizeof<VirtualQRemoteObjectHost>() + vdata, std::nothrow);
+	return _mem_ ? new (_mem_)VirtualQRemoteObjectHost(vtbl, *address, parent) : nullptr;
 }
 
-QRemoteObjectHost* QRemoteObjectHost_new4(QObject* parent) {
-	return new (std::nothrow) VirtualQRemoteObjectHost(parent);
+VirtualQRemoteObjectHost* QRemoteObjectHost_new4(const QRemoteObjectHost_VTable* vtbl, size_t vdata, QObject* parent) {
+	void* _mem_ = ::operator new(seaqt_aligned_sizeof<VirtualQRemoteObjectHost>() + vdata, std::nothrow);
+	return _mem_ ? new (_mem_)VirtualQRemoteObjectHost(vtbl, parent) : nullptr;
 }
 
-QRemoteObjectHost* QRemoteObjectHost_new5(QUrl* address, QUrl* registryAddress) {
-	return new (std::nothrow) VirtualQRemoteObjectHost(*address, *registryAddress);
+VirtualQRemoteObjectHost* QRemoteObjectHost_new5(const QRemoteObjectHost_VTable* vtbl, size_t vdata, QUrl* address, QUrl* registryAddress) {
+	void* _mem_ = ::operator new(seaqt_aligned_sizeof<VirtualQRemoteObjectHost>() + vdata, std::nothrow);
+	return _mem_ ? new (_mem_)VirtualQRemoteObjectHost(vtbl, *address, *registryAddress) : nullptr;
 }
 
-QRemoteObjectHost* QRemoteObjectHost_new6(QUrl* address, QUrl* registryAddress, int allowedSchemas) {
-	return new (std::nothrow) VirtualQRemoteObjectHost(*address, *registryAddress, static_cast<QRemoteObjectHostBase::AllowedSchemas>(allowedSchemas));
+VirtualQRemoteObjectHost* QRemoteObjectHost_new6(const QRemoteObjectHost_VTable* vtbl, size_t vdata, QUrl* address, QUrl* registryAddress, int allowedSchemas) {
+	void* _mem_ = ::operator new(seaqt_aligned_sizeof<VirtualQRemoteObjectHost>() + vdata, std::nothrow);
+	return _mem_ ? new (_mem_)VirtualQRemoteObjectHost(vtbl, *address, *registryAddress, static_cast<QRemoteObjectHostBase::AllowedSchemas>(allowedSchemas)) : nullptr;
 }
 
-QRemoteObjectHost* QRemoteObjectHost_new7(QUrl* address, QUrl* registryAddress, int allowedSchemas, QObject* parent) {
-	return new (std::nothrow) VirtualQRemoteObjectHost(*address, *registryAddress, static_cast<QRemoteObjectHostBase::AllowedSchemas>(allowedSchemas), parent);
+VirtualQRemoteObjectHost* QRemoteObjectHost_new7(const QRemoteObjectHost_VTable* vtbl, size_t vdata, QUrl* address, QUrl* registryAddress, int allowedSchemas, QObject* parent) {
+	void* _mem_ = ::operator new(seaqt_aligned_sizeof<VirtualQRemoteObjectHost>() + vdata, std::nothrow);
+	return _mem_ ? new (_mem_)VirtualQRemoteObjectHost(vtbl, *address, *registryAddress, static_cast<QRemoteObjectHostBase::AllowedSchemas>(allowedSchemas), parent) : nullptr;
 }
 
 void QRemoteObjectHost_virtbase(QRemoteObjectHost* src, QRemoteObjectHostBase** outptr_QRemoteObjectHostBase) {
@@ -1803,245 +1348,94 @@ struct seaqt_string QRemoteObjectHost_tr3(const char* s, const char* c, int n) {
 }
 
 const QMetaObject* QRemoteObjectHost_staticMetaObject() { return &QRemoteObjectHost::staticMetaObject; }
-bool QRemoteObjectHost_override_virtual_metaObject(void* self, intptr_t slot) {
-	VirtualQRemoteObjectHost* self_cast = dynamic_cast<VirtualQRemoteObjectHost*>( (QRemoteObjectHost*)(self) );
-	if (self_cast == nullptr) {
-		return false;
-	}
+void* QRemoteObjectHost_vdata(VirtualQRemoteObjectHost* self) { return reinterpret_cast<void*>(reinterpret_cast<char*>(self) + seaqt_aligned_sizeof<VirtualQRemoteObjectHost>()); }
+VirtualQRemoteObjectHost* vdata_QRemoteObjectHost(void* vdata) { return reinterpret_cast<VirtualQRemoteObjectHost*>(reinterpret_cast<char*>(vdata) - seaqt_aligned_sizeof<VirtualQRemoteObjectHost>()); }
 
-	self_cast->handle__metaObject = slot;
-	return true;
+QMetaObject* QRemoteObjectHost_virtualbase_metaObject(const VirtualQRemoteObjectHost* self) {
+
+	return (QMetaObject*) self->QRemoteObjectHost::metaObject();
 }
 
-QMetaObject* QRemoteObjectHost_virtualbase_metaObject(const void* self) {
-	return (QMetaObject*) static_cast<const VirtualQRemoteObjectHost*>(self)->QRemoteObjectHost::metaObject();
+void* QRemoteObjectHost_virtualbase_metacast(VirtualQRemoteObjectHost* self, const char* param1) {
+
+	return self->QRemoteObjectHost::qt_metacast(param1);
 }
 
-bool QRemoteObjectHost_override_virtual_metacast(void* self, intptr_t slot) {
-	VirtualQRemoteObjectHost* self_cast = dynamic_cast<VirtualQRemoteObjectHost*>( (QRemoteObjectHost*)(self) );
-	if (self_cast == nullptr) {
-		return false;
-	}
+int QRemoteObjectHost_virtualbase_metacall(VirtualQRemoteObjectHost* self, int param1, int param2, void** param3) {
 
-	self_cast->handle__metacast = slot;
-	return true;
+	return self->QRemoteObjectHost::qt_metacall(static_cast<QMetaObject::Call>(param1), static_cast<int>(param2), param3);
 }
 
-void* QRemoteObjectHost_virtualbase_metacast(void* self, const char* param1) {
-	return static_cast<VirtualQRemoteObjectHost*>(self)->QRemoteObjectHost::qt_metacast(param1);
+QUrl* QRemoteObjectHost_virtualbase_hostUrl(const VirtualQRemoteObjectHost* self) {
+
+	return new QUrl(self->QRemoteObjectHost::hostUrl());
 }
 
-bool QRemoteObjectHost_override_virtual_metacall(void* self, intptr_t slot) {
-	VirtualQRemoteObjectHost* self_cast = dynamic_cast<VirtualQRemoteObjectHost*>( (QRemoteObjectHost*)(self) );
-	if (self_cast == nullptr) {
-		return false;
-	}
+bool QRemoteObjectHost_virtualbase_setHostUrl(VirtualQRemoteObjectHost* self, QUrl* hostAddress, int allowedSchemas) {
 
-	self_cast->handle__metacall = slot;
-	return true;
+	return self->QRemoteObjectHost::setHostUrl(*hostAddress, static_cast<VirtualQRemoteObjectHost::AllowedSchemas>(allowedSchemas));
 }
 
-int QRemoteObjectHost_virtualbase_metacall(void* self, int param1, int param2, void** param3) {
-	return static_cast<VirtualQRemoteObjectHost*>(self)->QRemoteObjectHost::qt_metacall(static_cast<QMetaObject::Call>(param1), static_cast<int>(param2), param3);
-}
-
-bool QRemoteObjectHost_override_virtual_hostUrl(void* self, intptr_t slot) {
-	VirtualQRemoteObjectHost* self_cast = dynamic_cast<VirtualQRemoteObjectHost*>( (QRemoteObjectHost*)(self) );
-	if (self_cast == nullptr) {
-		return false;
-	}
-
-	self_cast->handle__hostUrl = slot;
-	return true;
-}
-
-QUrl* QRemoteObjectHost_virtualbase_hostUrl(const void* self) {
-	return new QUrl(static_cast<const VirtualQRemoteObjectHost*>(self)->QRemoteObjectHost::hostUrl());
-}
-
-bool QRemoteObjectHost_override_virtual_setHostUrl(void* self, intptr_t slot) {
-	VirtualQRemoteObjectHost* self_cast = dynamic_cast<VirtualQRemoteObjectHost*>( (QRemoteObjectHost*)(self) );
-	if (self_cast == nullptr) {
-		return false;
-	}
-
-	self_cast->handle__setHostUrl = slot;
-	return true;
-}
-
-bool QRemoteObjectHost_virtualbase_setHostUrl(void* self, QUrl* hostAddress, int allowedSchemas) {
-	return static_cast<VirtualQRemoteObjectHost*>(self)->QRemoteObjectHost::setHostUrl(*hostAddress, static_cast<VirtualQRemoteObjectHost::AllowedSchemas>(allowedSchemas));
-}
-
-bool QRemoteObjectHost_override_virtual_setName(void* self, intptr_t slot) {
-	VirtualQRemoteObjectHost* self_cast = dynamic_cast<VirtualQRemoteObjectHost*>( (QRemoteObjectHost*)(self) );
-	if (self_cast == nullptr) {
-		return false;
-	}
-
-	self_cast->handle__setName = slot;
-	return true;
-}
-
-void QRemoteObjectHost_virtualbase_setName(void* self, struct seaqt_string name) {
+void QRemoteObjectHost_virtualbase_setName(VirtualQRemoteObjectHost* self, struct seaqt_string name) {
 	QString name_QString = QString::fromUtf8(name.data, name.len);
-	static_cast<VirtualQRemoteObjectHost*>(self)->QRemoteObjectHost::setName(name_QString);
+
+	self->QRemoteObjectHost::setName(name_QString);
 }
 
-bool QRemoteObjectHost_override_virtual_setRegistryUrl(void* self, intptr_t slot) {
-	VirtualQRemoteObjectHost* self_cast = dynamic_cast<VirtualQRemoteObjectHost*>( (QRemoteObjectHost*)(self) );
-	if (self_cast == nullptr) {
-		return false;
-	}
+bool QRemoteObjectHost_virtualbase_setRegistryUrl(VirtualQRemoteObjectHost* self, QUrl* registryAddress) {
 
-	self_cast->handle__setRegistryUrl = slot;
-	return true;
+	return self->QRemoteObjectHost::setRegistryUrl(*registryAddress);
 }
 
-bool QRemoteObjectHost_virtualbase_setRegistryUrl(void* self, QUrl* registryAddress) {
-	return static_cast<VirtualQRemoteObjectHost*>(self)->QRemoteObjectHost::setRegistryUrl(*registryAddress);
+void QRemoteObjectHost_virtualbase_timerEvent(VirtualQRemoteObjectHost* self, QTimerEvent* param1) {
+
+	self->QRemoteObjectHost::timerEvent(param1);
 }
 
-bool QRemoteObjectHost_override_virtual_timerEvent(void* self, intptr_t slot) {
-	VirtualQRemoteObjectHost* self_cast = dynamic_cast<VirtualQRemoteObjectHost*>( (QRemoteObjectHost*)(self) );
-	if (self_cast == nullptr) {
-		return false;
-	}
+bool QRemoteObjectHost_virtualbase_event(VirtualQRemoteObjectHost* self, QEvent* event) {
 
-	self_cast->handle__timerEvent = slot;
-	return true;
+	return self->QRemoteObjectHost::event(event);
 }
 
-void QRemoteObjectHost_virtualbase_timerEvent(void* self, QTimerEvent* param1) {
-	static_cast<VirtualQRemoteObjectHost*>(self)->QRemoteObjectHost::timerEvent(param1);
+bool QRemoteObjectHost_virtualbase_eventFilter(VirtualQRemoteObjectHost* self, QObject* watched, QEvent* event) {
+
+	return self->QRemoteObjectHost::eventFilter(watched, event);
 }
 
-bool QRemoteObjectHost_override_virtual_event(void* self, intptr_t slot) {
-	VirtualQRemoteObjectHost* self_cast = dynamic_cast<VirtualQRemoteObjectHost*>( (QRemoteObjectHost*)(self) );
-	if (self_cast == nullptr) {
-		return false;
-	}
+void QRemoteObjectHost_virtualbase_childEvent(VirtualQRemoteObjectHost* self, QChildEvent* event) {
 
-	self_cast->handle__event = slot;
-	return true;
+	self->QRemoteObjectHost::childEvent(event);
 }
 
-bool QRemoteObjectHost_virtualbase_event(void* self, QEvent* event) {
-	return static_cast<VirtualQRemoteObjectHost*>(self)->QRemoteObjectHost::event(event);
+void QRemoteObjectHost_virtualbase_customEvent(VirtualQRemoteObjectHost* self, QEvent* event) {
+
+	self->QRemoteObjectHost::customEvent(event);
 }
 
-bool QRemoteObjectHost_override_virtual_eventFilter(void* self, intptr_t slot) {
-	VirtualQRemoteObjectHost* self_cast = dynamic_cast<VirtualQRemoteObjectHost*>( (QRemoteObjectHost*)(self) );
-	if (self_cast == nullptr) {
-		return false;
-	}
+void QRemoteObjectHost_virtualbase_connectNotify(VirtualQRemoteObjectHost* self, QMetaMethod* signal) {
 
-	self_cast->handle__eventFilter = slot;
-	return true;
+	self->QRemoteObjectHost::connectNotify(*signal);
 }
 
-bool QRemoteObjectHost_virtualbase_eventFilter(void* self, QObject* watched, QEvent* event) {
-	return static_cast<VirtualQRemoteObjectHost*>(self)->QRemoteObjectHost::eventFilter(watched, event);
+void QRemoteObjectHost_virtualbase_disconnectNotify(VirtualQRemoteObjectHost* self, QMetaMethod* signal) {
+
+	self->QRemoteObjectHost::disconnectNotify(*signal);
 }
 
-bool QRemoteObjectHost_override_virtual_childEvent(void* self, intptr_t slot) {
-	VirtualQRemoteObjectHost* self_cast = dynamic_cast<VirtualQRemoteObjectHost*>( (QRemoteObjectHost*)(self) );
-	if (self_cast == nullptr) {
-		return false;
-	}
-
-	self_cast->handle__childEvent = slot;
-	return true;
+QObject* QRemoteObjectHost_protectedbase_sender(const VirtualQRemoteObjectHost* self) {
+	return self->sender();
 }
 
-void QRemoteObjectHost_virtualbase_childEvent(void* self, QChildEvent* event) {
-	static_cast<VirtualQRemoteObjectHost*>(self)->QRemoteObjectHost::childEvent(event);
+int QRemoteObjectHost_protectedbase_senderSignalIndex(const VirtualQRemoteObjectHost* self) {
+	return self->senderSignalIndex();
 }
 
-bool QRemoteObjectHost_override_virtual_customEvent(void* self, intptr_t slot) {
-	VirtualQRemoteObjectHost* self_cast = dynamic_cast<VirtualQRemoteObjectHost*>( (QRemoteObjectHost*)(self) );
-	if (self_cast == nullptr) {
-		return false;
-	}
-
-	self_cast->handle__customEvent = slot;
-	return true;
+int QRemoteObjectHost_protectedbase_receivers(const VirtualQRemoteObjectHost* self, const char* signal) {
+	return self->receivers(signal);
 }
 
-void QRemoteObjectHost_virtualbase_customEvent(void* self, QEvent* event) {
-	static_cast<VirtualQRemoteObjectHost*>(self)->QRemoteObjectHost::customEvent(event);
-}
-
-bool QRemoteObjectHost_override_virtual_connectNotify(void* self, intptr_t slot) {
-	VirtualQRemoteObjectHost* self_cast = dynamic_cast<VirtualQRemoteObjectHost*>( (QRemoteObjectHost*)(self) );
-	if (self_cast == nullptr) {
-		return false;
-	}
-
-	self_cast->handle__connectNotify = slot;
-	return true;
-}
-
-void QRemoteObjectHost_virtualbase_connectNotify(void* self, QMetaMethod* signal) {
-	static_cast<VirtualQRemoteObjectHost*>(self)->QRemoteObjectHost::connectNotify(*signal);
-}
-
-bool QRemoteObjectHost_override_virtual_disconnectNotify(void* self, intptr_t slot) {
-	VirtualQRemoteObjectHost* self_cast = dynamic_cast<VirtualQRemoteObjectHost*>( (QRemoteObjectHost*)(self) );
-	if (self_cast == nullptr) {
-		return false;
-	}
-
-	self_cast->handle__disconnectNotify = slot;
-	return true;
-}
-
-void QRemoteObjectHost_virtualbase_disconnectNotify(void* self, QMetaMethod* signal) {
-	static_cast<VirtualQRemoteObjectHost*>(self)->QRemoteObjectHost::disconnectNotify(*signal);
-}
-
-QObject* QRemoteObjectHost_protectedbase_sender(bool* _dynamic_cast_ok, const void* self) {
-	VirtualQRemoteObjectHost* self_cast = dynamic_cast<VirtualQRemoteObjectHost*>( (QRemoteObjectHost*)(self) );
-	if (self_cast == nullptr) {
-		*_dynamic_cast_ok = false;
-		return nullptr;
-	}
-
-	*_dynamic_cast_ok = true;
-	return self_cast->sender();
-}
-
-int QRemoteObjectHost_protectedbase_senderSignalIndex(bool* _dynamic_cast_ok, const void* self) {
-	VirtualQRemoteObjectHost* self_cast = dynamic_cast<VirtualQRemoteObjectHost*>( (QRemoteObjectHost*)(self) );
-	if (self_cast == nullptr) {
-		*_dynamic_cast_ok = false;
-		return 0;
-	}
-
-	*_dynamic_cast_ok = true;
-	return self_cast->senderSignalIndex();
-}
-
-int QRemoteObjectHost_protectedbase_receivers(bool* _dynamic_cast_ok, const void* self, const char* signal) {
-	VirtualQRemoteObjectHost* self_cast = dynamic_cast<VirtualQRemoteObjectHost*>( (QRemoteObjectHost*)(self) );
-	if (self_cast == nullptr) {
-		*_dynamic_cast_ok = false;
-		return 0;
-	}
-
-	*_dynamic_cast_ok = true;
-	return self_cast->receivers(signal);
-}
-
-bool QRemoteObjectHost_protectedbase_isSignalConnected(bool* _dynamic_cast_ok, const void* self, QMetaMethod* signal) {
-	VirtualQRemoteObjectHost* self_cast = dynamic_cast<VirtualQRemoteObjectHost*>( (QRemoteObjectHost*)(self) );
-	if (self_cast == nullptr) {
-		*_dynamic_cast_ok = false;
-		return false;
-	}
-
-	*_dynamic_cast_ok = true;
-	return self_cast->isSignalConnected(*signal);
+bool QRemoteObjectHost_protectedbase_isSignalConnected(const VirtualQRemoteObjectHost* self, QMetaMethod* signal) {
+	return self->isSignalConnected(*signal);
 }
 
 void QRemoteObjectHost_delete(QRemoteObjectHost* self) {
@@ -2049,51 +1443,43 @@ void QRemoteObjectHost_delete(QRemoteObjectHost* self) {
 }
 
 class VirtualQRemoteObjectRegistryHost final : public QRemoteObjectRegistryHost {
+	const QRemoteObjectRegistryHost_VTable* vtbl;
 public:
+	friend void* QRemoteObjectRegistryHost_vdata(VirtualQRemoteObjectRegistryHost* self);
+	friend VirtualQRemoteObjectRegistryHost* vdata_QRemoteObjectRegistryHost(void* vdata);
 
-	VirtualQRemoteObjectRegistryHost(): QRemoteObjectRegistryHost() {}
-	VirtualQRemoteObjectRegistryHost(const QUrl& registryAddress): QRemoteObjectRegistryHost(registryAddress) {}
-	VirtualQRemoteObjectRegistryHost(const QUrl& registryAddress, QObject* parent): QRemoteObjectRegistryHost(registryAddress, parent) {}
+	VirtualQRemoteObjectRegistryHost(const QRemoteObjectRegistryHost_VTable* vtbl): QRemoteObjectRegistryHost(), vtbl(vtbl) {}
+	VirtualQRemoteObjectRegistryHost(const QRemoteObjectRegistryHost_VTable* vtbl, const QUrl& registryAddress): QRemoteObjectRegistryHost(registryAddress), vtbl(vtbl) {}
+	VirtualQRemoteObjectRegistryHost(const QRemoteObjectRegistryHost_VTable* vtbl, const QUrl& registryAddress, QObject* parent): QRemoteObjectRegistryHost(registryAddress, parent), vtbl(vtbl) {}
 
-	virtual ~VirtualQRemoteObjectRegistryHost() override = default;
+	virtual ~VirtualQRemoteObjectRegistryHost() override { if(vtbl->destructor) vtbl->destructor(this); }
 
-	// cgo.Handle value for overwritten implementation
-	intptr_t handle__metaObject = 0;
-
-	// Subclass to allow providing a Go implementation
+	void operator delete(void* p) { ::operator delete(p); }
 	virtual const QMetaObject* metaObject() const override {
-		if (handle__metaObject == 0) {
+		if (vtbl->metaObject == 0) {
 			return QRemoteObjectRegistryHost::metaObject();
 		}
 
-		QMetaObject* callback_return_value = miqt_exec_callback_QRemoteObjectRegistryHost_metaObject(this, handle__metaObject);
+		QMetaObject* callback_return_value = vtbl->metaObject(this);
 		return callback_return_value;
 	}
 
-	friend QMetaObject* QRemoteObjectRegistryHost_virtualbase_metaObject(const void* self);
+	friend QMetaObject* QRemoteObjectRegistryHost_virtualbase_metaObject(const VirtualQRemoteObjectRegistryHost* self);
 
-	// cgo.Handle value for overwritten implementation
-	intptr_t handle__metacast = 0;
-
-	// Subclass to allow providing a Go implementation
 	virtual void* qt_metacast(const char* param1) override {
-		if (handle__metacast == 0) {
+		if (vtbl->metacast == 0) {
 			return QRemoteObjectRegistryHost::qt_metacast(param1);
 		}
 
 		const char* sigval1 = (const char*) param1;
-		void* callback_return_value = miqt_exec_callback_QRemoteObjectRegistryHost_metacast(this, handle__metacast, sigval1);
+		void* callback_return_value = vtbl->metacast(this, sigval1);
 		return callback_return_value;
 	}
 
-	friend void* QRemoteObjectRegistryHost_virtualbase_metacast(void* self, const char* param1);
+	friend void* QRemoteObjectRegistryHost_virtualbase_metacast(VirtualQRemoteObjectRegistryHost* self, const char* param1);
 
-	// cgo.Handle value for overwritten implementation
-	intptr_t handle__metacall = 0;
-
-	// Subclass to allow providing a Go implementation
 	virtual int qt_metacall(QMetaObject::Call param1, int param2, void** param3) override {
-		if (handle__metacall == 0) {
+		if (vtbl->metacall == 0) {
 			return QRemoteObjectRegistryHost::qt_metacall(param1, param2, param3);
 		}
 
@@ -2101,36 +1487,28 @@ public:
 		int sigval1 = static_cast<int>(param1_ret);
 		int sigval2 = param2;
 		void** sigval3 = param3;
-		int callback_return_value = miqt_exec_callback_QRemoteObjectRegistryHost_metacall(this, handle__metacall, sigval1, sigval2, sigval3);
+		int callback_return_value = vtbl->metacall(this, sigval1, sigval2, sigval3);
 		return static_cast<int>(callback_return_value);
 	}
 
-	friend int QRemoteObjectRegistryHost_virtualbase_metacall(void* self, int param1, int param2, void** param3);
+	friend int QRemoteObjectRegistryHost_virtualbase_metacall(VirtualQRemoteObjectRegistryHost* self, int param1, int param2, void** param3);
 
-	// cgo.Handle value for overwritten implementation
-	intptr_t handle__setRegistryUrl = 0;
-
-	// Subclass to allow providing a Go implementation
 	virtual bool setRegistryUrl(const QUrl& registryUrl) override {
-		if (handle__setRegistryUrl == 0) {
+		if (vtbl->setRegistryUrl == 0) {
 			return QRemoteObjectRegistryHost::setRegistryUrl(registryUrl);
 		}
 
 		const QUrl& registryUrl_ret = registryUrl;
 		// Cast returned reference into pointer
 		QUrl* sigval1 = const_cast<QUrl*>(&registryUrl_ret);
-		bool callback_return_value = miqt_exec_callback_QRemoteObjectRegistryHost_setRegistryUrl(this, handle__setRegistryUrl, sigval1);
+		bool callback_return_value = vtbl->setRegistryUrl(this, sigval1);
 		return callback_return_value;
 	}
 
-	friend bool QRemoteObjectRegistryHost_virtualbase_setRegistryUrl(void* self, QUrl* registryUrl);
+	friend bool QRemoteObjectRegistryHost_virtualbase_setRegistryUrl(VirtualQRemoteObjectRegistryHost* self, QUrl* registryUrl);
 
-	// cgo.Handle value for overwritten implementation
-	intptr_t handle__setName = 0;
-
-	// Subclass to allow providing a Go implementation
 	virtual void setName(const QString& name) override {
-		if (handle__setName == 0) {
+		if (vtbl->setName == 0) {
 			QRemoteObjectRegistryHost::setName(name);
 			return;
 		}
@@ -2143,33 +1521,24 @@ public:
 		name_ms.data = static_cast<char*>(malloc(name_ms.len));
 		memcpy(name_ms.data, name_b.data(), name_ms.len);
 		struct seaqt_string sigval1 = name_ms;
-		miqt_exec_callback_QRemoteObjectRegistryHost_setName(this, handle__setName, sigval1);
-
+		vtbl->setName(this, sigval1);
 	}
 
-	friend void QRemoteObjectRegistryHost_virtualbase_setName(void* self, struct seaqt_string name);
+	friend void QRemoteObjectRegistryHost_virtualbase_setName(VirtualQRemoteObjectRegistryHost* self, struct seaqt_string name);
 
-	// cgo.Handle value for overwritten implementation
-	intptr_t handle__hostUrl = 0;
-
-	// Subclass to allow providing a Go implementation
 	virtual QUrl hostUrl() const override {
-		if (handle__hostUrl == 0) {
+		if (vtbl->hostUrl == 0) {
 			return QRemoteObjectRegistryHost::hostUrl();
 		}
 
-		QUrl* callback_return_value = miqt_exec_callback_QRemoteObjectRegistryHost_hostUrl(this, handle__hostUrl);
+		QUrl* callback_return_value = vtbl->hostUrl(this);
 		return *callback_return_value;
 	}
 
-	friend QUrl* QRemoteObjectRegistryHost_virtualbase_hostUrl(const void* self);
+	friend QUrl* QRemoteObjectRegistryHost_virtualbase_hostUrl(const VirtualQRemoteObjectRegistryHost* self);
 
-	// cgo.Handle value for overwritten implementation
-	intptr_t handle__setHostUrl = 0;
-
-	// Subclass to allow providing a Go implementation
 	virtual bool setHostUrl(const QUrl& hostAddress, QRemoteObjectHostBase::AllowedSchemas allowedSchemas) override {
-		if (handle__setHostUrl == 0) {
+		if (vtbl->setHostUrl == 0) {
 			return QRemoteObjectRegistryHost::setHostUrl(hostAddress, allowedSchemas);
 		}
 
@@ -2178,102 +1547,75 @@ public:
 		QUrl* sigval1 = const_cast<QUrl*>(&hostAddress_ret);
 		QRemoteObjectHostBase::AllowedSchemas allowedSchemas_ret = allowedSchemas;
 		int sigval2 = static_cast<int>(allowedSchemas_ret);
-		bool callback_return_value = miqt_exec_callback_QRemoteObjectRegistryHost_setHostUrl(this, handle__setHostUrl, sigval1, sigval2);
+		bool callback_return_value = vtbl->setHostUrl(this, sigval1, sigval2);
 		return callback_return_value;
 	}
 
-	friend bool QRemoteObjectRegistryHost_virtualbase_setHostUrl(void* self, QUrl* hostAddress, int allowedSchemas);
+	friend bool QRemoteObjectRegistryHost_virtualbase_setHostUrl(VirtualQRemoteObjectRegistryHost* self, QUrl* hostAddress, int allowedSchemas);
 
-	// cgo.Handle value for overwritten implementation
-	intptr_t handle__timerEvent = 0;
-
-	// Subclass to allow providing a Go implementation
 	virtual void timerEvent(QTimerEvent* param1) override {
-		if (handle__timerEvent == 0) {
+		if (vtbl->timerEvent == 0) {
 			QRemoteObjectRegistryHost::timerEvent(param1);
 			return;
 		}
 
 		QTimerEvent* sigval1 = param1;
-		miqt_exec_callback_QRemoteObjectRegistryHost_timerEvent(this, handle__timerEvent, sigval1);
-
+		vtbl->timerEvent(this, sigval1);
 	}
 
-	friend void QRemoteObjectRegistryHost_virtualbase_timerEvent(void* self, QTimerEvent* param1);
+	friend void QRemoteObjectRegistryHost_virtualbase_timerEvent(VirtualQRemoteObjectRegistryHost* self, QTimerEvent* param1);
 
-	// cgo.Handle value for overwritten implementation
-	intptr_t handle__event = 0;
-
-	// Subclass to allow providing a Go implementation
 	virtual bool event(QEvent* event) override {
-		if (handle__event == 0) {
+		if (vtbl->event == 0) {
 			return QRemoteObjectRegistryHost::event(event);
 		}
 
 		QEvent* sigval1 = event;
-		bool callback_return_value = miqt_exec_callback_QRemoteObjectRegistryHost_event(this, handle__event, sigval1);
+		bool callback_return_value = vtbl->event(this, sigval1);
 		return callback_return_value;
 	}
 
-	friend bool QRemoteObjectRegistryHost_virtualbase_event(void* self, QEvent* event);
+	friend bool QRemoteObjectRegistryHost_virtualbase_event(VirtualQRemoteObjectRegistryHost* self, QEvent* event);
 
-	// cgo.Handle value for overwritten implementation
-	intptr_t handle__eventFilter = 0;
-
-	// Subclass to allow providing a Go implementation
 	virtual bool eventFilter(QObject* watched, QEvent* event) override {
-		if (handle__eventFilter == 0) {
+		if (vtbl->eventFilter == 0) {
 			return QRemoteObjectRegistryHost::eventFilter(watched, event);
 		}
 
 		QObject* sigval1 = watched;
 		QEvent* sigval2 = event;
-		bool callback_return_value = miqt_exec_callback_QRemoteObjectRegistryHost_eventFilter(this, handle__eventFilter, sigval1, sigval2);
+		bool callback_return_value = vtbl->eventFilter(this, sigval1, sigval2);
 		return callback_return_value;
 	}
 
-	friend bool QRemoteObjectRegistryHost_virtualbase_eventFilter(void* self, QObject* watched, QEvent* event);
+	friend bool QRemoteObjectRegistryHost_virtualbase_eventFilter(VirtualQRemoteObjectRegistryHost* self, QObject* watched, QEvent* event);
 
-	// cgo.Handle value for overwritten implementation
-	intptr_t handle__childEvent = 0;
-
-	// Subclass to allow providing a Go implementation
 	virtual void childEvent(QChildEvent* event) override {
-		if (handle__childEvent == 0) {
+		if (vtbl->childEvent == 0) {
 			QRemoteObjectRegistryHost::childEvent(event);
 			return;
 		}
 
 		QChildEvent* sigval1 = event;
-		miqt_exec_callback_QRemoteObjectRegistryHost_childEvent(this, handle__childEvent, sigval1);
-
+		vtbl->childEvent(this, sigval1);
 	}
 
-	friend void QRemoteObjectRegistryHost_virtualbase_childEvent(void* self, QChildEvent* event);
+	friend void QRemoteObjectRegistryHost_virtualbase_childEvent(VirtualQRemoteObjectRegistryHost* self, QChildEvent* event);
 
-	// cgo.Handle value for overwritten implementation
-	intptr_t handle__customEvent = 0;
-
-	// Subclass to allow providing a Go implementation
 	virtual void customEvent(QEvent* event) override {
-		if (handle__customEvent == 0) {
+		if (vtbl->customEvent == 0) {
 			QRemoteObjectRegistryHost::customEvent(event);
 			return;
 		}
 
 		QEvent* sigval1 = event;
-		miqt_exec_callback_QRemoteObjectRegistryHost_customEvent(this, handle__customEvent, sigval1);
-
+		vtbl->customEvent(this, sigval1);
 	}
 
-	friend void QRemoteObjectRegistryHost_virtualbase_customEvent(void* self, QEvent* event);
+	friend void QRemoteObjectRegistryHost_virtualbase_customEvent(VirtualQRemoteObjectRegistryHost* self, QEvent* event);
 
-	// cgo.Handle value for overwritten implementation
-	intptr_t handle__connectNotify = 0;
-
-	// Subclass to allow providing a Go implementation
 	virtual void connectNotify(const QMetaMethod& signal) override {
-		if (handle__connectNotify == 0) {
+		if (vtbl->connectNotify == 0) {
 			QRemoteObjectRegistryHost::connectNotify(signal);
 			return;
 		}
@@ -2281,18 +1623,13 @@ public:
 		const QMetaMethod& signal_ret = signal;
 		// Cast returned reference into pointer
 		QMetaMethod* sigval1 = const_cast<QMetaMethod*>(&signal_ret);
-		miqt_exec_callback_QRemoteObjectRegistryHost_connectNotify(this, handle__connectNotify, sigval1);
-
+		vtbl->connectNotify(this, sigval1);
 	}
 
-	friend void QRemoteObjectRegistryHost_virtualbase_connectNotify(void* self, QMetaMethod* signal);
+	friend void QRemoteObjectRegistryHost_virtualbase_connectNotify(VirtualQRemoteObjectRegistryHost* self, QMetaMethod* signal);
 
-	// cgo.Handle value for overwritten implementation
-	intptr_t handle__disconnectNotify = 0;
-
-	// Subclass to allow providing a Go implementation
 	virtual void disconnectNotify(const QMetaMethod& signal) override {
-		if (handle__disconnectNotify == 0) {
+		if (vtbl->disconnectNotify == 0) {
 			QRemoteObjectRegistryHost::disconnectNotify(signal);
 			return;
 		}
@@ -2300,29 +1637,31 @@ public:
 		const QMetaMethod& signal_ret = signal;
 		// Cast returned reference into pointer
 		QMetaMethod* sigval1 = const_cast<QMetaMethod*>(&signal_ret);
-		miqt_exec_callback_QRemoteObjectRegistryHost_disconnectNotify(this, handle__disconnectNotify, sigval1);
-
+		vtbl->disconnectNotify(this, sigval1);
 	}
 
-	friend void QRemoteObjectRegistryHost_virtualbase_disconnectNotify(void* self, QMetaMethod* signal);
+	friend void QRemoteObjectRegistryHost_virtualbase_disconnectNotify(VirtualQRemoteObjectRegistryHost* self, QMetaMethod* signal);
 
 	// Wrappers to allow calling protected methods:
-	friend QObject* QRemoteObjectRegistryHost_protectedbase_sender(bool* _dynamic_cast_ok, const void* self);
-	friend int QRemoteObjectRegistryHost_protectedbase_senderSignalIndex(bool* _dynamic_cast_ok, const void* self);
-	friend int QRemoteObjectRegistryHost_protectedbase_receivers(bool* _dynamic_cast_ok, const void* self, const char* signal);
-	friend bool QRemoteObjectRegistryHost_protectedbase_isSignalConnected(bool* _dynamic_cast_ok, const void* self, QMetaMethod* signal);
+	friend QObject* QRemoteObjectRegistryHost_protectedbase_sender(const VirtualQRemoteObjectRegistryHost* self);
+	friend int QRemoteObjectRegistryHost_protectedbase_senderSignalIndex(const VirtualQRemoteObjectRegistryHost* self);
+	friend int QRemoteObjectRegistryHost_protectedbase_receivers(const VirtualQRemoteObjectRegistryHost* self, const char* signal);
+	friend bool QRemoteObjectRegistryHost_protectedbase_isSignalConnected(const VirtualQRemoteObjectRegistryHost* self, QMetaMethod* signal);
 };
 
-QRemoteObjectRegistryHost* QRemoteObjectRegistryHost_new() {
-	return new (std::nothrow) VirtualQRemoteObjectRegistryHost();
+VirtualQRemoteObjectRegistryHost* QRemoteObjectRegistryHost_new(const QRemoteObjectRegistryHost_VTable* vtbl, size_t vdata) {
+	void* _mem_ = ::operator new(seaqt_aligned_sizeof<VirtualQRemoteObjectRegistryHost>() + vdata, std::nothrow);
+	return _mem_ ? new (_mem_)VirtualQRemoteObjectRegistryHost(vtbl) : nullptr;
 }
 
-QRemoteObjectRegistryHost* QRemoteObjectRegistryHost_new2(QUrl* registryAddress) {
-	return new (std::nothrow) VirtualQRemoteObjectRegistryHost(*registryAddress);
+VirtualQRemoteObjectRegistryHost* QRemoteObjectRegistryHost_new2(const QRemoteObjectRegistryHost_VTable* vtbl, size_t vdata, QUrl* registryAddress) {
+	void* _mem_ = ::operator new(seaqt_aligned_sizeof<VirtualQRemoteObjectRegistryHost>() + vdata, std::nothrow);
+	return _mem_ ? new (_mem_)VirtualQRemoteObjectRegistryHost(vtbl, *registryAddress) : nullptr;
 }
 
-QRemoteObjectRegistryHost* QRemoteObjectRegistryHost_new3(QUrl* registryAddress, QObject* parent) {
-	return new (std::nothrow) VirtualQRemoteObjectRegistryHost(*registryAddress, parent);
+VirtualQRemoteObjectRegistryHost* QRemoteObjectRegistryHost_new3(const QRemoteObjectRegistryHost_VTable* vtbl, size_t vdata, QUrl* registryAddress, QObject* parent) {
+	void* _mem_ = ::operator new(seaqt_aligned_sizeof<VirtualQRemoteObjectRegistryHost>() + vdata, std::nothrow);
+	return _mem_ ? new (_mem_)VirtualQRemoteObjectRegistryHost(vtbl, *registryAddress, parent) : nullptr;
 }
 
 void QRemoteObjectRegistryHost_virtbase(QRemoteObjectRegistryHost* src, QRemoteObjectHostBase** outptr_QRemoteObjectHostBase) {
@@ -2379,245 +1718,94 @@ struct seaqt_string QRemoteObjectRegistryHost_tr3(const char* s, const char* c, 
 }
 
 const QMetaObject* QRemoteObjectRegistryHost_staticMetaObject() { return &QRemoteObjectRegistryHost::staticMetaObject; }
-bool QRemoteObjectRegistryHost_override_virtual_metaObject(void* self, intptr_t slot) {
-	VirtualQRemoteObjectRegistryHost* self_cast = dynamic_cast<VirtualQRemoteObjectRegistryHost*>( (QRemoteObjectRegistryHost*)(self) );
-	if (self_cast == nullptr) {
-		return false;
-	}
+void* QRemoteObjectRegistryHost_vdata(VirtualQRemoteObjectRegistryHost* self) { return reinterpret_cast<void*>(reinterpret_cast<char*>(self) + seaqt_aligned_sizeof<VirtualQRemoteObjectRegistryHost>()); }
+VirtualQRemoteObjectRegistryHost* vdata_QRemoteObjectRegistryHost(void* vdata) { return reinterpret_cast<VirtualQRemoteObjectRegistryHost*>(reinterpret_cast<char*>(vdata) - seaqt_aligned_sizeof<VirtualQRemoteObjectRegistryHost>()); }
 
-	self_cast->handle__metaObject = slot;
-	return true;
+QMetaObject* QRemoteObjectRegistryHost_virtualbase_metaObject(const VirtualQRemoteObjectRegistryHost* self) {
+
+	return (QMetaObject*) self->QRemoteObjectRegistryHost::metaObject();
 }
 
-QMetaObject* QRemoteObjectRegistryHost_virtualbase_metaObject(const void* self) {
-	return (QMetaObject*) static_cast<const VirtualQRemoteObjectRegistryHost*>(self)->QRemoteObjectRegistryHost::metaObject();
+void* QRemoteObjectRegistryHost_virtualbase_metacast(VirtualQRemoteObjectRegistryHost* self, const char* param1) {
+
+	return self->QRemoteObjectRegistryHost::qt_metacast(param1);
 }
 
-bool QRemoteObjectRegistryHost_override_virtual_metacast(void* self, intptr_t slot) {
-	VirtualQRemoteObjectRegistryHost* self_cast = dynamic_cast<VirtualQRemoteObjectRegistryHost*>( (QRemoteObjectRegistryHost*)(self) );
-	if (self_cast == nullptr) {
-		return false;
-	}
+int QRemoteObjectRegistryHost_virtualbase_metacall(VirtualQRemoteObjectRegistryHost* self, int param1, int param2, void** param3) {
 
-	self_cast->handle__metacast = slot;
-	return true;
+	return self->QRemoteObjectRegistryHost::qt_metacall(static_cast<QMetaObject::Call>(param1), static_cast<int>(param2), param3);
 }
 
-void* QRemoteObjectRegistryHost_virtualbase_metacast(void* self, const char* param1) {
-	return static_cast<VirtualQRemoteObjectRegistryHost*>(self)->QRemoteObjectRegistryHost::qt_metacast(param1);
+bool QRemoteObjectRegistryHost_virtualbase_setRegistryUrl(VirtualQRemoteObjectRegistryHost* self, QUrl* registryUrl) {
+
+	return self->QRemoteObjectRegistryHost::setRegistryUrl(*registryUrl);
 }
 
-bool QRemoteObjectRegistryHost_override_virtual_metacall(void* self, intptr_t slot) {
-	VirtualQRemoteObjectRegistryHost* self_cast = dynamic_cast<VirtualQRemoteObjectRegistryHost*>( (QRemoteObjectRegistryHost*)(self) );
-	if (self_cast == nullptr) {
-		return false;
-	}
-
-	self_cast->handle__metacall = slot;
-	return true;
-}
-
-int QRemoteObjectRegistryHost_virtualbase_metacall(void* self, int param1, int param2, void** param3) {
-	return static_cast<VirtualQRemoteObjectRegistryHost*>(self)->QRemoteObjectRegistryHost::qt_metacall(static_cast<QMetaObject::Call>(param1), static_cast<int>(param2), param3);
-}
-
-bool QRemoteObjectRegistryHost_override_virtual_setRegistryUrl(void* self, intptr_t slot) {
-	VirtualQRemoteObjectRegistryHost* self_cast = dynamic_cast<VirtualQRemoteObjectRegistryHost*>( (QRemoteObjectRegistryHost*)(self) );
-	if (self_cast == nullptr) {
-		return false;
-	}
-
-	self_cast->handle__setRegistryUrl = slot;
-	return true;
-}
-
-bool QRemoteObjectRegistryHost_virtualbase_setRegistryUrl(void* self, QUrl* registryUrl) {
-	return static_cast<VirtualQRemoteObjectRegistryHost*>(self)->QRemoteObjectRegistryHost::setRegistryUrl(*registryUrl);
-}
-
-bool QRemoteObjectRegistryHost_override_virtual_setName(void* self, intptr_t slot) {
-	VirtualQRemoteObjectRegistryHost* self_cast = dynamic_cast<VirtualQRemoteObjectRegistryHost*>( (QRemoteObjectRegistryHost*)(self) );
-	if (self_cast == nullptr) {
-		return false;
-	}
-
-	self_cast->handle__setName = slot;
-	return true;
-}
-
-void QRemoteObjectRegistryHost_virtualbase_setName(void* self, struct seaqt_string name) {
+void QRemoteObjectRegistryHost_virtualbase_setName(VirtualQRemoteObjectRegistryHost* self, struct seaqt_string name) {
 	QString name_QString = QString::fromUtf8(name.data, name.len);
-	static_cast<VirtualQRemoteObjectRegistryHost*>(self)->QRemoteObjectRegistryHost::setName(name_QString);
+
+	self->QRemoteObjectRegistryHost::setName(name_QString);
 }
 
-bool QRemoteObjectRegistryHost_override_virtual_hostUrl(void* self, intptr_t slot) {
-	VirtualQRemoteObjectRegistryHost* self_cast = dynamic_cast<VirtualQRemoteObjectRegistryHost*>( (QRemoteObjectRegistryHost*)(self) );
-	if (self_cast == nullptr) {
-		return false;
-	}
+QUrl* QRemoteObjectRegistryHost_virtualbase_hostUrl(const VirtualQRemoteObjectRegistryHost* self) {
 
-	self_cast->handle__hostUrl = slot;
-	return true;
+	return new QUrl(self->QRemoteObjectRegistryHost::hostUrl());
 }
 
-QUrl* QRemoteObjectRegistryHost_virtualbase_hostUrl(const void* self) {
-	return new QUrl(static_cast<const VirtualQRemoteObjectRegistryHost*>(self)->QRemoteObjectRegistryHost::hostUrl());
+bool QRemoteObjectRegistryHost_virtualbase_setHostUrl(VirtualQRemoteObjectRegistryHost* self, QUrl* hostAddress, int allowedSchemas) {
+
+	return self->QRemoteObjectRegistryHost::setHostUrl(*hostAddress, static_cast<VirtualQRemoteObjectRegistryHost::AllowedSchemas>(allowedSchemas));
 }
 
-bool QRemoteObjectRegistryHost_override_virtual_setHostUrl(void* self, intptr_t slot) {
-	VirtualQRemoteObjectRegistryHost* self_cast = dynamic_cast<VirtualQRemoteObjectRegistryHost*>( (QRemoteObjectRegistryHost*)(self) );
-	if (self_cast == nullptr) {
-		return false;
-	}
+void QRemoteObjectRegistryHost_virtualbase_timerEvent(VirtualQRemoteObjectRegistryHost* self, QTimerEvent* param1) {
 
-	self_cast->handle__setHostUrl = slot;
-	return true;
+	self->QRemoteObjectRegistryHost::timerEvent(param1);
 }
 
-bool QRemoteObjectRegistryHost_virtualbase_setHostUrl(void* self, QUrl* hostAddress, int allowedSchemas) {
-	return static_cast<VirtualQRemoteObjectRegistryHost*>(self)->QRemoteObjectRegistryHost::setHostUrl(*hostAddress, static_cast<VirtualQRemoteObjectRegistryHost::AllowedSchemas>(allowedSchemas));
+bool QRemoteObjectRegistryHost_virtualbase_event(VirtualQRemoteObjectRegistryHost* self, QEvent* event) {
+
+	return self->QRemoteObjectRegistryHost::event(event);
 }
 
-bool QRemoteObjectRegistryHost_override_virtual_timerEvent(void* self, intptr_t slot) {
-	VirtualQRemoteObjectRegistryHost* self_cast = dynamic_cast<VirtualQRemoteObjectRegistryHost*>( (QRemoteObjectRegistryHost*)(self) );
-	if (self_cast == nullptr) {
-		return false;
-	}
+bool QRemoteObjectRegistryHost_virtualbase_eventFilter(VirtualQRemoteObjectRegistryHost* self, QObject* watched, QEvent* event) {
 
-	self_cast->handle__timerEvent = slot;
-	return true;
+	return self->QRemoteObjectRegistryHost::eventFilter(watched, event);
 }
 
-void QRemoteObjectRegistryHost_virtualbase_timerEvent(void* self, QTimerEvent* param1) {
-	static_cast<VirtualQRemoteObjectRegistryHost*>(self)->QRemoteObjectRegistryHost::timerEvent(param1);
+void QRemoteObjectRegistryHost_virtualbase_childEvent(VirtualQRemoteObjectRegistryHost* self, QChildEvent* event) {
+
+	self->QRemoteObjectRegistryHost::childEvent(event);
 }
 
-bool QRemoteObjectRegistryHost_override_virtual_event(void* self, intptr_t slot) {
-	VirtualQRemoteObjectRegistryHost* self_cast = dynamic_cast<VirtualQRemoteObjectRegistryHost*>( (QRemoteObjectRegistryHost*)(self) );
-	if (self_cast == nullptr) {
-		return false;
-	}
+void QRemoteObjectRegistryHost_virtualbase_customEvent(VirtualQRemoteObjectRegistryHost* self, QEvent* event) {
 
-	self_cast->handle__event = slot;
-	return true;
+	self->QRemoteObjectRegistryHost::customEvent(event);
 }
 
-bool QRemoteObjectRegistryHost_virtualbase_event(void* self, QEvent* event) {
-	return static_cast<VirtualQRemoteObjectRegistryHost*>(self)->QRemoteObjectRegistryHost::event(event);
+void QRemoteObjectRegistryHost_virtualbase_connectNotify(VirtualQRemoteObjectRegistryHost* self, QMetaMethod* signal) {
+
+	self->QRemoteObjectRegistryHost::connectNotify(*signal);
 }
 
-bool QRemoteObjectRegistryHost_override_virtual_eventFilter(void* self, intptr_t slot) {
-	VirtualQRemoteObjectRegistryHost* self_cast = dynamic_cast<VirtualQRemoteObjectRegistryHost*>( (QRemoteObjectRegistryHost*)(self) );
-	if (self_cast == nullptr) {
-		return false;
-	}
+void QRemoteObjectRegistryHost_virtualbase_disconnectNotify(VirtualQRemoteObjectRegistryHost* self, QMetaMethod* signal) {
 
-	self_cast->handle__eventFilter = slot;
-	return true;
+	self->QRemoteObjectRegistryHost::disconnectNotify(*signal);
 }
 
-bool QRemoteObjectRegistryHost_virtualbase_eventFilter(void* self, QObject* watched, QEvent* event) {
-	return static_cast<VirtualQRemoteObjectRegistryHost*>(self)->QRemoteObjectRegistryHost::eventFilter(watched, event);
+QObject* QRemoteObjectRegistryHost_protectedbase_sender(const VirtualQRemoteObjectRegistryHost* self) {
+	return self->sender();
 }
 
-bool QRemoteObjectRegistryHost_override_virtual_childEvent(void* self, intptr_t slot) {
-	VirtualQRemoteObjectRegistryHost* self_cast = dynamic_cast<VirtualQRemoteObjectRegistryHost*>( (QRemoteObjectRegistryHost*)(self) );
-	if (self_cast == nullptr) {
-		return false;
-	}
-
-	self_cast->handle__childEvent = slot;
-	return true;
+int QRemoteObjectRegistryHost_protectedbase_senderSignalIndex(const VirtualQRemoteObjectRegistryHost* self) {
+	return self->senderSignalIndex();
 }
 
-void QRemoteObjectRegistryHost_virtualbase_childEvent(void* self, QChildEvent* event) {
-	static_cast<VirtualQRemoteObjectRegistryHost*>(self)->QRemoteObjectRegistryHost::childEvent(event);
+int QRemoteObjectRegistryHost_protectedbase_receivers(const VirtualQRemoteObjectRegistryHost* self, const char* signal) {
+	return self->receivers(signal);
 }
 
-bool QRemoteObjectRegistryHost_override_virtual_customEvent(void* self, intptr_t slot) {
-	VirtualQRemoteObjectRegistryHost* self_cast = dynamic_cast<VirtualQRemoteObjectRegistryHost*>( (QRemoteObjectRegistryHost*)(self) );
-	if (self_cast == nullptr) {
-		return false;
-	}
-
-	self_cast->handle__customEvent = slot;
-	return true;
-}
-
-void QRemoteObjectRegistryHost_virtualbase_customEvent(void* self, QEvent* event) {
-	static_cast<VirtualQRemoteObjectRegistryHost*>(self)->QRemoteObjectRegistryHost::customEvent(event);
-}
-
-bool QRemoteObjectRegistryHost_override_virtual_connectNotify(void* self, intptr_t slot) {
-	VirtualQRemoteObjectRegistryHost* self_cast = dynamic_cast<VirtualQRemoteObjectRegistryHost*>( (QRemoteObjectRegistryHost*)(self) );
-	if (self_cast == nullptr) {
-		return false;
-	}
-
-	self_cast->handle__connectNotify = slot;
-	return true;
-}
-
-void QRemoteObjectRegistryHost_virtualbase_connectNotify(void* self, QMetaMethod* signal) {
-	static_cast<VirtualQRemoteObjectRegistryHost*>(self)->QRemoteObjectRegistryHost::connectNotify(*signal);
-}
-
-bool QRemoteObjectRegistryHost_override_virtual_disconnectNotify(void* self, intptr_t slot) {
-	VirtualQRemoteObjectRegistryHost* self_cast = dynamic_cast<VirtualQRemoteObjectRegistryHost*>( (QRemoteObjectRegistryHost*)(self) );
-	if (self_cast == nullptr) {
-		return false;
-	}
-
-	self_cast->handle__disconnectNotify = slot;
-	return true;
-}
-
-void QRemoteObjectRegistryHost_virtualbase_disconnectNotify(void* self, QMetaMethod* signal) {
-	static_cast<VirtualQRemoteObjectRegistryHost*>(self)->QRemoteObjectRegistryHost::disconnectNotify(*signal);
-}
-
-QObject* QRemoteObjectRegistryHost_protectedbase_sender(bool* _dynamic_cast_ok, const void* self) {
-	VirtualQRemoteObjectRegistryHost* self_cast = dynamic_cast<VirtualQRemoteObjectRegistryHost*>( (QRemoteObjectRegistryHost*)(self) );
-	if (self_cast == nullptr) {
-		*_dynamic_cast_ok = false;
-		return nullptr;
-	}
-
-	*_dynamic_cast_ok = true;
-	return self_cast->sender();
-}
-
-int QRemoteObjectRegistryHost_protectedbase_senderSignalIndex(bool* _dynamic_cast_ok, const void* self) {
-	VirtualQRemoteObjectRegistryHost* self_cast = dynamic_cast<VirtualQRemoteObjectRegistryHost*>( (QRemoteObjectRegistryHost*)(self) );
-	if (self_cast == nullptr) {
-		*_dynamic_cast_ok = false;
-		return 0;
-	}
-
-	*_dynamic_cast_ok = true;
-	return self_cast->senderSignalIndex();
-}
-
-int QRemoteObjectRegistryHost_protectedbase_receivers(bool* _dynamic_cast_ok, const void* self, const char* signal) {
-	VirtualQRemoteObjectRegistryHost* self_cast = dynamic_cast<VirtualQRemoteObjectRegistryHost*>( (QRemoteObjectRegistryHost*)(self) );
-	if (self_cast == nullptr) {
-		*_dynamic_cast_ok = false;
-		return 0;
-	}
-
-	*_dynamic_cast_ok = true;
-	return self_cast->receivers(signal);
-}
-
-bool QRemoteObjectRegistryHost_protectedbase_isSignalConnected(bool* _dynamic_cast_ok, const void* self, QMetaMethod* signal) {
-	VirtualQRemoteObjectRegistryHost* self_cast = dynamic_cast<VirtualQRemoteObjectRegistryHost*>( (QRemoteObjectRegistryHost*)(self) );
-	if (self_cast == nullptr) {
-		*_dynamic_cast_ok = false;
-		return false;
-	}
-
-	*_dynamic_cast_ok = true;
-	return self_cast->isSignalConnected(*signal);
+bool QRemoteObjectRegistryHost_protectedbase_isSignalConnected(const VirtualQRemoteObjectRegistryHost* self, QMetaMethod* signal) {
+	return self->isSignalConnected(*signal);
 }
 
 void QRemoteObjectRegistryHost_delete(QRemoteObjectRegistryHost* self) {

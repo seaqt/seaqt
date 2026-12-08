@@ -36,8 +36,29 @@ typedef struct QTimerEvent QTimerEvent;
 typedef struct QVariant QVariant;
 #endif
 
-QRemoteObjectSettingsStore* QRemoteObjectSettingsStore_new();
-QRemoteObjectSettingsStore* QRemoteObjectSettingsStore_new2(QObject* parent);
+typedef struct VirtualQRemoteObjectSettingsStore VirtualQRemoteObjectSettingsStore;
+typedef struct QRemoteObjectSettingsStore_VTable{
+	void (*destructor)(VirtualQRemoteObjectSettingsStore* self);
+	QMetaObject* (*metaObject)(const VirtualQRemoteObjectSettingsStore* self);
+	void* (*metacast)(VirtualQRemoteObjectSettingsStore* self, const char* param1);
+	int (*metacall)(VirtualQRemoteObjectSettingsStore* self, int param1, int param2, void** param3);
+	void (*saveProperties)(VirtualQRemoteObjectSettingsStore* self, struct seaqt_string repName, struct seaqt_string repSig, struct seaqt_array /* of QVariant* */  values);
+	struct seaqt_array /* of QVariant* */  (*restoreProperties)(VirtualQRemoteObjectSettingsStore* self, struct seaqt_string repName, struct seaqt_string repSig);
+	bool (*event)(VirtualQRemoteObjectSettingsStore* self, QEvent* event);
+	bool (*eventFilter)(VirtualQRemoteObjectSettingsStore* self, QObject* watched, QEvent* event);
+	void (*timerEvent)(VirtualQRemoteObjectSettingsStore* self, QTimerEvent* event);
+	void (*childEvent)(VirtualQRemoteObjectSettingsStore* self, QChildEvent* event);
+	void (*customEvent)(VirtualQRemoteObjectSettingsStore* self, QEvent* event);
+	void (*connectNotify)(VirtualQRemoteObjectSettingsStore* self, QMetaMethod* signal);
+	void (*disconnectNotify)(VirtualQRemoteObjectSettingsStore* self, QMetaMethod* signal);
+}QRemoteObjectSettingsStore_VTable;
+
+void* QRemoteObjectSettingsStore_vdata(VirtualQRemoteObjectSettingsStore* self);
+VirtualQRemoteObjectSettingsStore* vdata_QRemoteObjectSettingsStore(void* vdata);
+
+VirtualQRemoteObjectSettingsStore* QRemoteObjectSettingsStore_new(const QRemoteObjectSettingsStore_VTable* vtbl, size_t vdata);
+VirtualQRemoteObjectSettingsStore* QRemoteObjectSettingsStore_new2(const QRemoteObjectSettingsStore_VTable* vtbl, size_t vdata, QObject* parent);
+
 void QRemoteObjectSettingsStore_virtbase(QRemoteObjectSettingsStore* src, QRemoteObjectAbstractPersistedStore** outptr_QRemoteObjectAbstractPersistedStore);
 QMetaObject* QRemoteObjectSettingsStore_metaObject(const QRemoteObjectSettingsStore* self);
 void* QRemoteObjectSettingsStore_metacast(QRemoteObjectSettingsStore* self, const char* param1);
@@ -48,35 +69,23 @@ struct seaqt_array /* of QVariant* */  QRemoteObjectSettingsStore_restorePropert
 struct seaqt_string QRemoteObjectSettingsStore_tr2(const char* s, const char* c);
 struct seaqt_string QRemoteObjectSettingsStore_tr3(const char* s, const char* c, int n);
 
-bool QRemoteObjectSettingsStore_override_virtual_metaObject(void* self, intptr_t slot);
-QMetaObject* QRemoteObjectSettingsStore_virtualbase_metaObject(const void* self);
-bool QRemoteObjectSettingsStore_override_virtual_metacast(void* self, intptr_t slot);
-void* QRemoteObjectSettingsStore_virtualbase_metacast(void* self, const char* param1);
-bool QRemoteObjectSettingsStore_override_virtual_metacall(void* self, intptr_t slot);
-int QRemoteObjectSettingsStore_virtualbase_metacall(void* self, int param1, int param2, void** param3);
-bool QRemoteObjectSettingsStore_override_virtual_saveProperties(void* self, intptr_t slot);
-void QRemoteObjectSettingsStore_virtualbase_saveProperties(void* self, struct seaqt_string repName, struct seaqt_string repSig, struct seaqt_array /* of QVariant* */  values);
-bool QRemoteObjectSettingsStore_override_virtual_restoreProperties(void* self, intptr_t slot);
-struct seaqt_array /* of QVariant* */  QRemoteObjectSettingsStore_virtualbase_restoreProperties(void* self, struct seaqt_string repName, struct seaqt_string repSig);
-bool QRemoteObjectSettingsStore_override_virtual_event(void* self, intptr_t slot);
-bool QRemoteObjectSettingsStore_virtualbase_event(void* self, QEvent* event);
-bool QRemoteObjectSettingsStore_override_virtual_eventFilter(void* self, intptr_t slot);
-bool QRemoteObjectSettingsStore_virtualbase_eventFilter(void* self, QObject* watched, QEvent* event);
-bool QRemoteObjectSettingsStore_override_virtual_timerEvent(void* self, intptr_t slot);
-void QRemoteObjectSettingsStore_virtualbase_timerEvent(void* self, QTimerEvent* event);
-bool QRemoteObjectSettingsStore_override_virtual_childEvent(void* self, intptr_t slot);
-void QRemoteObjectSettingsStore_virtualbase_childEvent(void* self, QChildEvent* event);
-bool QRemoteObjectSettingsStore_override_virtual_customEvent(void* self, intptr_t slot);
-void QRemoteObjectSettingsStore_virtualbase_customEvent(void* self, QEvent* event);
-bool QRemoteObjectSettingsStore_override_virtual_connectNotify(void* self, intptr_t slot);
-void QRemoteObjectSettingsStore_virtualbase_connectNotify(void* self, QMetaMethod* signal);
-bool QRemoteObjectSettingsStore_override_virtual_disconnectNotify(void* self, intptr_t slot);
-void QRemoteObjectSettingsStore_virtualbase_disconnectNotify(void* self, QMetaMethod* signal);
+QMetaObject* QRemoteObjectSettingsStore_virtualbase_metaObject(const VirtualQRemoteObjectSettingsStore* self);
+void* QRemoteObjectSettingsStore_virtualbase_metacast(VirtualQRemoteObjectSettingsStore* self, const char* param1);
+int QRemoteObjectSettingsStore_virtualbase_metacall(VirtualQRemoteObjectSettingsStore* self, int param1, int param2, void** param3);
+void QRemoteObjectSettingsStore_virtualbase_saveProperties(VirtualQRemoteObjectSettingsStore* self, struct seaqt_string repName, struct seaqt_string repSig, struct seaqt_array /* of QVariant* */  values);
+struct seaqt_array /* of QVariant* */  QRemoteObjectSettingsStore_virtualbase_restoreProperties(VirtualQRemoteObjectSettingsStore* self, struct seaqt_string repName, struct seaqt_string repSig);
+bool QRemoteObjectSettingsStore_virtualbase_event(VirtualQRemoteObjectSettingsStore* self, QEvent* event);
+bool QRemoteObjectSettingsStore_virtualbase_eventFilter(VirtualQRemoteObjectSettingsStore* self, QObject* watched, QEvent* event);
+void QRemoteObjectSettingsStore_virtualbase_timerEvent(VirtualQRemoteObjectSettingsStore* self, QTimerEvent* event);
+void QRemoteObjectSettingsStore_virtualbase_childEvent(VirtualQRemoteObjectSettingsStore* self, QChildEvent* event);
+void QRemoteObjectSettingsStore_virtualbase_customEvent(VirtualQRemoteObjectSettingsStore* self, QEvent* event);
+void QRemoteObjectSettingsStore_virtualbase_connectNotify(VirtualQRemoteObjectSettingsStore* self, QMetaMethod* signal);
+void QRemoteObjectSettingsStore_virtualbase_disconnectNotify(VirtualQRemoteObjectSettingsStore* self, QMetaMethod* signal);
 
-QObject* QRemoteObjectSettingsStore_protectedbase_sender(bool* _dynamic_cast_ok, const void* self);
-int QRemoteObjectSettingsStore_protectedbase_senderSignalIndex(bool* _dynamic_cast_ok, const void* self);
-int QRemoteObjectSettingsStore_protectedbase_receivers(bool* _dynamic_cast_ok, const void* self, const char* signal);
-bool QRemoteObjectSettingsStore_protectedbase_isSignalConnected(bool* _dynamic_cast_ok, const void* self, QMetaMethod* signal);
+QObject* QRemoteObjectSettingsStore_protectedbase_sender(const VirtualQRemoteObjectSettingsStore* self);
+int QRemoteObjectSettingsStore_protectedbase_senderSignalIndex(const VirtualQRemoteObjectSettingsStore* self);
+int QRemoteObjectSettingsStore_protectedbase_receivers(const VirtualQRemoteObjectSettingsStore* self, const char* signal);
+bool QRemoteObjectSettingsStore_protectedbase_isSignalConnected(const VirtualQRemoteObjectSettingsStore* self, QMetaMethod* signal);
 
 const QMetaObject* QRemoteObjectSettingsStore_staticMetaObject();
 void QRemoteObjectSettingsStore_delete(QRemoteObjectSettingsStore* self);

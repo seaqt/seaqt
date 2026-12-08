@@ -32,8 +32,27 @@ typedef struct QQnxNativeServer QQnxNativeServer;
 typedef struct QTimerEvent QTimerEvent;
 #endif
 
-QQnxNativeServer* QQnxNativeServer_new();
-QQnxNativeServer* QQnxNativeServer_new2(QObject* parent);
+typedef struct VirtualQQnxNativeServer VirtualQQnxNativeServer;
+typedef struct QQnxNativeServer_VTable{
+	void (*destructor)(VirtualQQnxNativeServer* self);
+	QMetaObject* (*metaObject)(const VirtualQQnxNativeServer* self);
+	void* (*metacast)(VirtualQQnxNativeServer* self, const char* param1);
+	int (*metacall)(VirtualQQnxNativeServer* self, int param1, int param2, void** param3);
+	bool (*event)(VirtualQQnxNativeServer* self, QEvent* event);
+	bool (*eventFilter)(VirtualQQnxNativeServer* self, QObject* watched, QEvent* event);
+	void (*timerEvent)(VirtualQQnxNativeServer* self, QTimerEvent* event);
+	void (*childEvent)(VirtualQQnxNativeServer* self, QChildEvent* event);
+	void (*customEvent)(VirtualQQnxNativeServer* self, QEvent* event);
+	void (*connectNotify)(VirtualQQnxNativeServer* self, QMetaMethod* signal);
+	void (*disconnectNotify)(VirtualQQnxNativeServer* self, QMetaMethod* signal);
+}QQnxNativeServer_VTable;
+
+void* QQnxNativeServer_vdata(VirtualQQnxNativeServer* self);
+VirtualQQnxNativeServer* vdata_QQnxNativeServer(void* vdata);
+
+VirtualQQnxNativeServer* QQnxNativeServer_new(const QQnxNativeServer_VTable* vtbl, size_t vdata);
+VirtualQQnxNativeServer* QQnxNativeServer_new2(const QQnxNativeServer_VTable* vtbl, size_t vdata, QObject* parent);
+
 void QQnxNativeServer_virtbase(QQnxNativeServer* src, QObject** outptr_QObject);
 QMetaObject* QQnxNativeServer_metaObject(const QQnxNativeServer* self);
 void* QQnxNativeServer_metacast(QQnxNativeServer* self, const char* param1);
@@ -52,31 +71,21 @@ struct seaqt_string QQnxNativeServer_tr3(const char* s, const char* c, int n);
 bool QQnxNativeServer_waitForNewConnectionWithMsec(QQnxNativeServer* self, int msec);
 bool QQnxNativeServer_waitForNewConnection2(QQnxNativeServer* self, int msec, bool* timedOut);
 
-bool QQnxNativeServer_override_virtual_metaObject(void* self, intptr_t slot);
-QMetaObject* QQnxNativeServer_virtualbase_metaObject(const void* self);
-bool QQnxNativeServer_override_virtual_metacast(void* self, intptr_t slot);
-void* QQnxNativeServer_virtualbase_metacast(void* self, const char* param1);
-bool QQnxNativeServer_override_virtual_metacall(void* self, intptr_t slot);
-int QQnxNativeServer_virtualbase_metacall(void* self, int param1, int param2, void** param3);
-bool QQnxNativeServer_override_virtual_event(void* self, intptr_t slot);
-bool QQnxNativeServer_virtualbase_event(void* self, QEvent* event);
-bool QQnxNativeServer_override_virtual_eventFilter(void* self, intptr_t slot);
-bool QQnxNativeServer_virtualbase_eventFilter(void* self, QObject* watched, QEvent* event);
-bool QQnxNativeServer_override_virtual_timerEvent(void* self, intptr_t slot);
-void QQnxNativeServer_virtualbase_timerEvent(void* self, QTimerEvent* event);
-bool QQnxNativeServer_override_virtual_childEvent(void* self, intptr_t slot);
-void QQnxNativeServer_virtualbase_childEvent(void* self, QChildEvent* event);
-bool QQnxNativeServer_override_virtual_customEvent(void* self, intptr_t slot);
-void QQnxNativeServer_virtualbase_customEvent(void* self, QEvent* event);
-bool QQnxNativeServer_override_virtual_connectNotify(void* self, intptr_t slot);
-void QQnxNativeServer_virtualbase_connectNotify(void* self, QMetaMethod* signal);
-bool QQnxNativeServer_override_virtual_disconnectNotify(void* self, intptr_t slot);
-void QQnxNativeServer_virtualbase_disconnectNotify(void* self, QMetaMethod* signal);
+QMetaObject* QQnxNativeServer_virtualbase_metaObject(const VirtualQQnxNativeServer* self);
+void* QQnxNativeServer_virtualbase_metacast(VirtualQQnxNativeServer* self, const char* param1);
+int QQnxNativeServer_virtualbase_metacall(VirtualQQnxNativeServer* self, int param1, int param2, void** param3);
+bool QQnxNativeServer_virtualbase_event(VirtualQQnxNativeServer* self, QEvent* event);
+bool QQnxNativeServer_virtualbase_eventFilter(VirtualQQnxNativeServer* self, QObject* watched, QEvent* event);
+void QQnxNativeServer_virtualbase_timerEvent(VirtualQQnxNativeServer* self, QTimerEvent* event);
+void QQnxNativeServer_virtualbase_childEvent(VirtualQQnxNativeServer* self, QChildEvent* event);
+void QQnxNativeServer_virtualbase_customEvent(VirtualQQnxNativeServer* self, QEvent* event);
+void QQnxNativeServer_virtualbase_connectNotify(VirtualQQnxNativeServer* self, QMetaMethod* signal);
+void QQnxNativeServer_virtualbase_disconnectNotify(VirtualQQnxNativeServer* self, QMetaMethod* signal);
 
-QObject* QQnxNativeServer_protectedbase_sender(bool* _dynamic_cast_ok, const void* self);
-int QQnxNativeServer_protectedbase_senderSignalIndex(bool* _dynamic_cast_ok, const void* self);
-int QQnxNativeServer_protectedbase_receivers(bool* _dynamic_cast_ok, const void* self, const char* signal);
-bool QQnxNativeServer_protectedbase_isSignalConnected(bool* _dynamic_cast_ok, const void* self, QMetaMethod* signal);
+QObject* QQnxNativeServer_protectedbase_sender(const VirtualQQnxNativeServer* self);
+int QQnxNativeServer_protectedbase_senderSignalIndex(const VirtualQQnxNativeServer* self);
+int QQnxNativeServer_protectedbase_receivers(const VirtualQQnxNativeServer* self, const char* signal);
+bool QQnxNativeServer_protectedbase_isSignalConnected(const VirtualQQnxNativeServer* self, QMetaMethod* signal);
 
 const QMetaObject* QQnxNativeServer_staticMetaObject();
 void QQnxNativeServer_delete(QQnxNativeServer* self);

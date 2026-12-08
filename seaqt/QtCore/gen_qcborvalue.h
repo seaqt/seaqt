@@ -51,6 +51,7 @@ typedef struct QVariant QVariant;
 #endif
 
 QCborParserError* QCborParserError_new();
+
 long long QCborParserError_offset(const QCborParserError* self);
 void QCborParserError_setOffset(QCborParserError* self, long long offset);
 QCborError* QCborParserError_error(const QCborParserError* self);
@@ -81,6 +82,7 @@ QCborValue* QCborValue_new19(QUuid* uuid);
 QCborValue* QCborValue_new20(QCborValue* other);
 QCborValue* QCborValue_new21(uint64_t tag, QCborValue* taggedValue);
 QCborValue* QCborValue_new22(int t_, QCborValue* tv);
+
 void QCborValue_operatorAssign(QCborValue* self, QCborValue* other);
 void QCborValue_swap(QCborValue* self, QCborValue* other);
 int QCborValue_type(const QCborValue* self);
@@ -162,6 +164,7 @@ const QMetaObject* QCborValue_staticMetaObject();
 void QCborValue_delete(QCborValue* self);
 
 QCborValueConstRef* QCborValueConstRef_new(QCborValueConstRef* param1);
+
 QCborValue* QCborValueConstRef_ToQCborValue(const QCborValueConstRef* self);
 int QCborValueConstRef_type(const QCborValueConstRef* self);
 bool QCborValueConstRef_isInteger(const QCborValueConstRef* self);
@@ -230,6 +233,7 @@ struct seaqt_string QCborValueConstRef_toDiagnosticNotationWithOpt(const QCborVa
 void QCborValueConstRef_delete(QCborValueConstRef* self);
 
 QCborValueRef* QCborValueRef_new(QCborValueRef* param1);
+
 void QCborValueRef_virtbase(QCborValueRef* src, QCborValueConstRef** outptr_QCborValueConstRef);
 void QCborValueRef_operatorAssign(QCborValueRef* self, QCborValue* other);
 void QCborValueRef_operatorAssignWithOther(QCborValueRef* self, QCborValueRef* other);

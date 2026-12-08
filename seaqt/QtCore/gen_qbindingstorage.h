@@ -25,12 +25,14 @@ typedef struct QUntypedPropertyData QUntypedPropertyData;
 #endif
 
 QBindingStatus* QBindingStatus_new();
+
 void* QBindingStatus_threadId(const QBindingStatus* self);
 void QBindingStatus_setThreadId(QBindingStatus* self, void* threadId);
 
 void QBindingStatus_delete(QBindingStatus* self);
 
 QBindingStorage* QBindingStorage_new();
+
 bool QBindingStorage_isEmpty(QBindingStorage* self);
 bool QBindingStorage_isValid(const QBindingStorage* self);
 void QBindingStorage_registerDependency(const QBindingStorage* self, QUntypedPropertyData* data);

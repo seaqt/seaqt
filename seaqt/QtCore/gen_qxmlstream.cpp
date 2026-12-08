@@ -14,11 +14,21 @@
 #include <qxmlstream.h>
 #include "gen_qxmlstream.h"
 
+#ifndef SEAQT_ALIGNED_SIZEOF
+#define SEAQT_ALIGNED_SIZEOF 1
+#include <cstddef>
+template<typename T>
+static constexpr std::size_t seaqt_aligned_sizeof() {
+	constexpr auto alignment = sizeof(std::max_align_t);
+	return (sizeof(T) + alignment - 1) & ~(alignment - 1);
+}
+#endif
+
+
 #ifdef __cplusplus
 extern "C" {
 #endif
 
-struct seaqt_string miqt_exec_callback_QXmlStreamEntityResolver_resolveUndeclaredEntity(QXmlStreamEntityResolver*, intptr_t, struct seaqt_string);
 #ifdef __cplusplus
 } /* extern C */
 #endif
@@ -119,18 +129,18 @@ void QXmlStreamEntityDeclaration_delete(QXmlStreamEntityDeclaration* self) {
 }
 
 class VirtualQXmlStreamEntityResolver final : public QXmlStreamEntityResolver {
+	const QXmlStreamEntityResolver_VTable* vtbl;
 public:
+	friend void* QXmlStreamEntityResolver_vdata(VirtualQXmlStreamEntityResolver* self);
+	friend VirtualQXmlStreamEntityResolver* vdata_QXmlStreamEntityResolver(void* vdata);
 
-	VirtualQXmlStreamEntityResolver(): QXmlStreamEntityResolver() {}
+	VirtualQXmlStreamEntityResolver(const QXmlStreamEntityResolver_VTable* vtbl): QXmlStreamEntityResolver(), vtbl(vtbl) {}
 
-	virtual ~VirtualQXmlStreamEntityResolver() override = default;
+	virtual ~VirtualQXmlStreamEntityResolver() override { if(vtbl->destructor) vtbl->destructor(this); }
 
-	// cgo.Handle value for overwritten implementation
-	intptr_t handle__resolveUndeclaredEntity = 0;
-
-	// Subclass to allow providing a Go implementation
+	void operator delete(void* p) { ::operator delete(p); }
 	virtual QString resolveUndeclaredEntity(const QString& name) override {
-		if (handle__resolveUndeclaredEntity == 0) {
+		if (vtbl->resolveUndeclaredEntity == 0) {
 			return QXmlStreamEntityResolver::resolveUndeclaredEntity(name);
 		}
 
@@ -142,18 +152,18 @@ public:
 		name_ms.data = static_cast<char*>(malloc(name_ms.len));
 		memcpy(name_ms.data, name_b.data(), name_ms.len);
 		struct seaqt_string sigval1 = name_ms;
-		struct seaqt_string callback_return_value = miqt_exec_callback_QXmlStreamEntityResolver_resolveUndeclaredEntity(this, handle__resolveUndeclaredEntity, sigval1);
+		struct seaqt_string callback_return_value = vtbl->resolveUndeclaredEntity(this, sigval1);
 		QString callback_return_value_QString = QString::fromUtf8(callback_return_value.data, callback_return_value.len);
-		free(callback_return_value.data);
 		return callback_return_value_QString;
 	}
 
-	friend struct seaqt_string QXmlStreamEntityResolver_virtualbase_resolveUndeclaredEntity(void* self, struct seaqt_string name);
+	friend struct seaqt_string QXmlStreamEntityResolver_virtualbase_resolveUndeclaredEntity(VirtualQXmlStreamEntityResolver* self, struct seaqt_string name);
 
 };
 
-QXmlStreamEntityResolver* QXmlStreamEntityResolver_new() {
-	return new (std::nothrow) VirtualQXmlStreamEntityResolver();
+VirtualQXmlStreamEntityResolver* QXmlStreamEntityResolver_new(const QXmlStreamEntityResolver_VTable* vtbl, size_t vdata) {
+	void* _mem_ = ::operator new(seaqt_aligned_sizeof<VirtualQXmlStreamEntityResolver>() + vdata, std::nothrow);
+	return _mem_ ? new (_mem_)VirtualQXmlStreamEntityResolver(vtbl) : nullptr;
 }
 
 struct seaqt_string QXmlStreamEntityResolver_resolveUndeclaredEntity(QXmlStreamEntityResolver* self, struct seaqt_string name) {
@@ -168,19 +178,13 @@ struct seaqt_string QXmlStreamEntityResolver_resolveUndeclaredEntity(QXmlStreamE
 	return _ms;
 }
 
-bool QXmlStreamEntityResolver_override_virtual_resolveUndeclaredEntity(void* self, intptr_t slot) {
-	VirtualQXmlStreamEntityResolver* self_cast = dynamic_cast<VirtualQXmlStreamEntityResolver*>( (QXmlStreamEntityResolver*)(self) );
-	if (self_cast == nullptr) {
-		return false;
-	}
+void* QXmlStreamEntityResolver_vdata(VirtualQXmlStreamEntityResolver* self) { return reinterpret_cast<void*>(reinterpret_cast<char*>(self) + seaqt_aligned_sizeof<VirtualQXmlStreamEntityResolver>()); }
+VirtualQXmlStreamEntityResolver* vdata_QXmlStreamEntityResolver(void* vdata) { return reinterpret_cast<VirtualQXmlStreamEntityResolver*>(reinterpret_cast<char*>(vdata) - seaqt_aligned_sizeof<VirtualQXmlStreamEntityResolver>()); }
 
-	self_cast->handle__resolveUndeclaredEntity = slot;
-	return true;
-}
-
-struct seaqt_string QXmlStreamEntityResolver_virtualbase_resolveUndeclaredEntity(void* self, struct seaqt_string name) {
+struct seaqt_string QXmlStreamEntityResolver_virtualbase_resolveUndeclaredEntity(VirtualQXmlStreamEntityResolver* self, struct seaqt_string name) {
 	QString name_QString = QString::fromUtf8(name.data, name.len);
-	QString _ret = static_cast<VirtualQXmlStreamEntityResolver*>(self)->QXmlStreamEntityResolver::resolveUndeclaredEntity(name_QString);
+
+	QString _ret = self->QXmlStreamEntityResolver::resolveUndeclaredEntity(name_QString);
 	// Convert QString from UTF-16 in C++ RAII memory to UTF-8 in manually-managed C memory
 	QByteArray _b = _ret.toUtf8();
 	struct seaqt_string _ms;

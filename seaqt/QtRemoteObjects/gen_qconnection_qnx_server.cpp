@@ -11,70 +11,63 @@
 #include <qconnection_qnx_server.h>
 #include "gen_qconnection_qnx_server.h"
 
+#ifndef SEAQT_ALIGNED_SIZEOF
+#define SEAQT_ALIGNED_SIZEOF 1
+#include <cstddef>
+template<typename T>
+static constexpr std::size_t seaqt_aligned_sizeof() {
+	constexpr auto alignment = sizeof(std::max_align_t);
+	return (sizeof(T) + alignment - 1) & ~(alignment - 1);
+}
+#endif
+
+
 #ifdef __cplusplus
 extern "C" {
 #endif
 
 void miqt_exec_callback_QQnxNativeServer_newConnection(intptr_t);
-QMetaObject* miqt_exec_callback_QQnxNativeServer_metaObject(const QQnxNativeServer*, intptr_t);
-void* miqt_exec_callback_QQnxNativeServer_metacast(QQnxNativeServer*, intptr_t, const char*);
-int miqt_exec_callback_QQnxNativeServer_metacall(QQnxNativeServer*, intptr_t, int, int, void**);
-bool miqt_exec_callback_QQnxNativeServer_event(QQnxNativeServer*, intptr_t, QEvent*);
-bool miqt_exec_callback_QQnxNativeServer_eventFilter(QQnxNativeServer*, intptr_t, QObject*, QEvent*);
-void miqt_exec_callback_QQnxNativeServer_timerEvent(QQnxNativeServer*, intptr_t, QTimerEvent*);
-void miqt_exec_callback_QQnxNativeServer_childEvent(QQnxNativeServer*, intptr_t, QChildEvent*);
-void miqt_exec_callback_QQnxNativeServer_customEvent(QQnxNativeServer*, intptr_t, QEvent*);
-void miqt_exec_callback_QQnxNativeServer_connectNotify(QQnxNativeServer*, intptr_t, QMetaMethod*);
-void miqt_exec_callback_QQnxNativeServer_disconnectNotify(QQnxNativeServer*, intptr_t, QMetaMethod*);
 #ifdef __cplusplus
 } /* extern C */
 #endif
 
 class VirtualQQnxNativeServer final : public QQnxNativeServer {
+	const QQnxNativeServer_VTable* vtbl;
 public:
+	friend void* QQnxNativeServer_vdata(VirtualQQnxNativeServer* self);
+	friend VirtualQQnxNativeServer* vdata_QQnxNativeServer(void* vdata);
 
-	VirtualQQnxNativeServer(): QQnxNativeServer() {}
-	VirtualQQnxNativeServer(QObject* parent): QQnxNativeServer(parent) {}
+	VirtualQQnxNativeServer(const QQnxNativeServer_VTable* vtbl): QQnxNativeServer(), vtbl(vtbl) {}
+	VirtualQQnxNativeServer(const QQnxNativeServer_VTable* vtbl, QObject* parent): QQnxNativeServer(parent), vtbl(vtbl) {}
 
-	virtual ~VirtualQQnxNativeServer() override = default;
+	virtual ~VirtualQQnxNativeServer() override { if(vtbl->destructor) vtbl->destructor(this); }
 
-	// cgo.Handle value for overwritten implementation
-	intptr_t handle__metaObject = 0;
-
-	// Subclass to allow providing a Go implementation
+	void operator delete(void* p) { ::operator delete(p); }
 	virtual const QMetaObject* metaObject() const override {
-		if (handle__metaObject == 0) {
+		if (vtbl->metaObject == 0) {
 			return QQnxNativeServer::metaObject();
 		}
 
-		QMetaObject* callback_return_value = miqt_exec_callback_QQnxNativeServer_metaObject(this, handle__metaObject);
+		QMetaObject* callback_return_value = vtbl->metaObject(this);
 		return callback_return_value;
 	}
 
-	friend QMetaObject* QQnxNativeServer_virtualbase_metaObject(const void* self);
+	friend QMetaObject* QQnxNativeServer_virtualbase_metaObject(const VirtualQQnxNativeServer* self);
 
-	// cgo.Handle value for overwritten implementation
-	intptr_t handle__metacast = 0;
-
-	// Subclass to allow providing a Go implementation
 	virtual void* qt_metacast(const char* param1) override {
-		if (handle__metacast == 0) {
+		if (vtbl->metacast == 0) {
 			return QQnxNativeServer::qt_metacast(param1);
 		}
 
 		const char* sigval1 = (const char*) param1;
-		void* callback_return_value = miqt_exec_callback_QQnxNativeServer_metacast(this, handle__metacast, sigval1);
+		void* callback_return_value = vtbl->metacast(this, sigval1);
 		return callback_return_value;
 	}
 
-	friend void* QQnxNativeServer_virtualbase_metacast(void* self, const char* param1);
+	friend void* QQnxNativeServer_virtualbase_metacast(VirtualQQnxNativeServer* self, const char* param1);
 
-	// cgo.Handle value for overwritten implementation
-	intptr_t handle__metacall = 0;
-
-	// Subclass to allow providing a Go implementation
 	virtual int qt_metacall(QMetaObject::Call param1, int param2, void** param3) override {
-		if (handle__metacall == 0) {
+		if (vtbl->metacall == 0) {
 			return QQnxNativeServer::qt_metacall(param1, param2, param3);
 		}
 
@@ -82,102 +75,75 @@ public:
 		int sigval1 = static_cast<int>(param1_ret);
 		int sigval2 = param2;
 		void** sigval3 = param3;
-		int callback_return_value = miqt_exec_callback_QQnxNativeServer_metacall(this, handle__metacall, sigval1, sigval2, sigval3);
+		int callback_return_value = vtbl->metacall(this, sigval1, sigval2, sigval3);
 		return static_cast<int>(callback_return_value);
 	}
 
-	friend int QQnxNativeServer_virtualbase_metacall(void* self, int param1, int param2, void** param3);
+	friend int QQnxNativeServer_virtualbase_metacall(VirtualQQnxNativeServer* self, int param1, int param2, void** param3);
 
-	// cgo.Handle value for overwritten implementation
-	intptr_t handle__event = 0;
-
-	// Subclass to allow providing a Go implementation
 	virtual bool event(QEvent* event) override {
-		if (handle__event == 0) {
+		if (vtbl->event == 0) {
 			return QQnxNativeServer::event(event);
 		}
 
 		QEvent* sigval1 = event;
-		bool callback_return_value = miqt_exec_callback_QQnxNativeServer_event(this, handle__event, sigval1);
+		bool callback_return_value = vtbl->event(this, sigval1);
 		return callback_return_value;
 	}
 
-	friend bool QQnxNativeServer_virtualbase_event(void* self, QEvent* event);
+	friend bool QQnxNativeServer_virtualbase_event(VirtualQQnxNativeServer* self, QEvent* event);
 
-	// cgo.Handle value for overwritten implementation
-	intptr_t handle__eventFilter = 0;
-
-	// Subclass to allow providing a Go implementation
 	virtual bool eventFilter(QObject* watched, QEvent* event) override {
-		if (handle__eventFilter == 0) {
+		if (vtbl->eventFilter == 0) {
 			return QQnxNativeServer::eventFilter(watched, event);
 		}
 
 		QObject* sigval1 = watched;
 		QEvent* sigval2 = event;
-		bool callback_return_value = miqt_exec_callback_QQnxNativeServer_eventFilter(this, handle__eventFilter, sigval1, sigval2);
+		bool callback_return_value = vtbl->eventFilter(this, sigval1, sigval2);
 		return callback_return_value;
 	}
 
-	friend bool QQnxNativeServer_virtualbase_eventFilter(void* self, QObject* watched, QEvent* event);
+	friend bool QQnxNativeServer_virtualbase_eventFilter(VirtualQQnxNativeServer* self, QObject* watched, QEvent* event);
 
-	// cgo.Handle value for overwritten implementation
-	intptr_t handle__timerEvent = 0;
-
-	// Subclass to allow providing a Go implementation
 	virtual void timerEvent(QTimerEvent* event) override {
-		if (handle__timerEvent == 0) {
+		if (vtbl->timerEvent == 0) {
 			QQnxNativeServer::timerEvent(event);
 			return;
 		}
 
 		QTimerEvent* sigval1 = event;
-		miqt_exec_callback_QQnxNativeServer_timerEvent(this, handle__timerEvent, sigval1);
-
+		vtbl->timerEvent(this, sigval1);
 	}
 
-	friend void QQnxNativeServer_virtualbase_timerEvent(void* self, QTimerEvent* event);
+	friend void QQnxNativeServer_virtualbase_timerEvent(VirtualQQnxNativeServer* self, QTimerEvent* event);
 
-	// cgo.Handle value for overwritten implementation
-	intptr_t handle__childEvent = 0;
-
-	// Subclass to allow providing a Go implementation
 	virtual void childEvent(QChildEvent* event) override {
-		if (handle__childEvent == 0) {
+		if (vtbl->childEvent == 0) {
 			QQnxNativeServer::childEvent(event);
 			return;
 		}
 
 		QChildEvent* sigval1 = event;
-		miqt_exec_callback_QQnxNativeServer_childEvent(this, handle__childEvent, sigval1);
-
+		vtbl->childEvent(this, sigval1);
 	}
 
-	friend void QQnxNativeServer_virtualbase_childEvent(void* self, QChildEvent* event);
+	friend void QQnxNativeServer_virtualbase_childEvent(VirtualQQnxNativeServer* self, QChildEvent* event);
 
-	// cgo.Handle value for overwritten implementation
-	intptr_t handle__customEvent = 0;
-
-	// Subclass to allow providing a Go implementation
 	virtual void customEvent(QEvent* event) override {
-		if (handle__customEvent == 0) {
+		if (vtbl->customEvent == 0) {
 			QQnxNativeServer::customEvent(event);
 			return;
 		}
 
 		QEvent* sigval1 = event;
-		miqt_exec_callback_QQnxNativeServer_customEvent(this, handle__customEvent, sigval1);
-
+		vtbl->customEvent(this, sigval1);
 	}
 
-	friend void QQnxNativeServer_virtualbase_customEvent(void* self, QEvent* event);
+	friend void QQnxNativeServer_virtualbase_customEvent(VirtualQQnxNativeServer* self, QEvent* event);
 
-	// cgo.Handle value for overwritten implementation
-	intptr_t handle__connectNotify = 0;
-
-	// Subclass to allow providing a Go implementation
 	virtual void connectNotify(const QMetaMethod& signal) override {
-		if (handle__connectNotify == 0) {
+		if (vtbl->connectNotify == 0) {
 			QQnxNativeServer::connectNotify(signal);
 			return;
 		}
@@ -185,18 +151,13 @@ public:
 		const QMetaMethod& signal_ret = signal;
 		// Cast returned reference into pointer
 		QMetaMethod* sigval1 = const_cast<QMetaMethod*>(&signal_ret);
-		miqt_exec_callback_QQnxNativeServer_connectNotify(this, handle__connectNotify, sigval1);
-
+		vtbl->connectNotify(this, sigval1);
 	}
 
-	friend void QQnxNativeServer_virtualbase_connectNotify(void* self, QMetaMethod* signal);
+	friend void QQnxNativeServer_virtualbase_connectNotify(VirtualQQnxNativeServer* self, QMetaMethod* signal);
 
-	// cgo.Handle value for overwritten implementation
-	intptr_t handle__disconnectNotify = 0;
-
-	// Subclass to allow providing a Go implementation
 	virtual void disconnectNotify(const QMetaMethod& signal) override {
-		if (handle__disconnectNotify == 0) {
+		if (vtbl->disconnectNotify == 0) {
 			QQnxNativeServer::disconnectNotify(signal);
 			return;
 		}
@@ -204,25 +165,26 @@ public:
 		const QMetaMethod& signal_ret = signal;
 		// Cast returned reference into pointer
 		QMetaMethod* sigval1 = const_cast<QMetaMethod*>(&signal_ret);
-		miqt_exec_callback_QQnxNativeServer_disconnectNotify(this, handle__disconnectNotify, sigval1);
-
+		vtbl->disconnectNotify(this, sigval1);
 	}
 
-	friend void QQnxNativeServer_virtualbase_disconnectNotify(void* self, QMetaMethod* signal);
+	friend void QQnxNativeServer_virtualbase_disconnectNotify(VirtualQQnxNativeServer* self, QMetaMethod* signal);
 
 	// Wrappers to allow calling protected methods:
-	friend QObject* QQnxNativeServer_protectedbase_sender(bool* _dynamic_cast_ok, const void* self);
-	friend int QQnxNativeServer_protectedbase_senderSignalIndex(bool* _dynamic_cast_ok, const void* self);
-	friend int QQnxNativeServer_protectedbase_receivers(bool* _dynamic_cast_ok, const void* self, const char* signal);
-	friend bool QQnxNativeServer_protectedbase_isSignalConnected(bool* _dynamic_cast_ok, const void* self, QMetaMethod* signal);
+	friend QObject* QQnxNativeServer_protectedbase_sender(const VirtualQQnxNativeServer* self);
+	friend int QQnxNativeServer_protectedbase_senderSignalIndex(const VirtualQQnxNativeServer* self);
+	friend int QQnxNativeServer_protectedbase_receivers(const VirtualQQnxNativeServer* self, const char* signal);
+	friend bool QQnxNativeServer_protectedbase_isSignalConnected(const VirtualQQnxNativeServer* self, QMetaMethod* signal);
 };
 
-QQnxNativeServer* QQnxNativeServer_new() {
-	return new (std::nothrow) VirtualQQnxNativeServer();
+VirtualQQnxNativeServer* QQnxNativeServer_new(const QQnxNativeServer_VTable* vtbl, size_t vdata) {
+	void* _mem_ = ::operator new(seaqt_aligned_sizeof<VirtualQQnxNativeServer>() + vdata, std::nothrow);
+	return _mem_ ? new (_mem_)VirtualQQnxNativeServer(vtbl) : nullptr;
 }
 
-QQnxNativeServer* QQnxNativeServer_new2(QObject* parent) {
-	return new (std::nothrow) VirtualQQnxNativeServer(parent);
+VirtualQQnxNativeServer* QQnxNativeServer_new2(const QQnxNativeServer_VTable* vtbl, size_t vdata, QObject* parent) {
+	void* _mem_ = ::operator new(seaqt_aligned_sizeof<VirtualQQnxNativeServer>() + vdata, std::nothrow);
+	return _mem_ ? new (_mem_)VirtualQQnxNativeServer(vtbl, parent) : nullptr;
 }
 
 void QQnxNativeServer_virtbase(QQnxNativeServer* src, QObject** outptr_QObject) {
@@ -325,188 +287,73 @@ bool QQnxNativeServer_waitForNewConnection2(QQnxNativeServer* self, int msec, bo
 }
 
 const QMetaObject* QQnxNativeServer_staticMetaObject() { return &QQnxNativeServer::staticMetaObject; }
-bool QQnxNativeServer_override_virtual_metaObject(void* self, intptr_t slot) {
-	VirtualQQnxNativeServer* self_cast = dynamic_cast<VirtualQQnxNativeServer*>( (QQnxNativeServer*)(self) );
-	if (self_cast == nullptr) {
-		return false;
-	}
+void* QQnxNativeServer_vdata(VirtualQQnxNativeServer* self) { return reinterpret_cast<void*>(reinterpret_cast<char*>(self) + seaqt_aligned_sizeof<VirtualQQnxNativeServer>()); }
+VirtualQQnxNativeServer* vdata_QQnxNativeServer(void* vdata) { return reinterpret_cast<VirtualQQnxNativeServer*>(reinterpret_cast<char*>(vdata) - seaqt_aligned_sizeof<VirtualQQnxNativeServer>()); }
 
-	self_cast->handle__metaObject = slot;
-	return true;
+QMetaObject* QQnxNativeServer_virtualbase_metaObject(const VirtualQQnxNativeServer* self) {
+
+	return (QMetaObject*) self->QQnxNativeServer::metaObject();
 }
 
-QMetaObject* QQnxNativeServer_virtualbase_metaObject(const void* self) {
-	return (QMetaObject*) static_cast<const VirtualQQnxNativeServer*>(self)->QQnxNativeServer::metaObject();
+void* QQnxNativeServer_virtualbase_metacast(VirtualQQnxNativeServer* self, const char* param1) {
+
+	return self->QQnxNativeServer::qt_metacast(param1);
 }
 
-bool QQnxNativeServer_override_virtual_metacast(void* self, intptr_t slot) {
-	VirtualQQnxNativeServer* self_cast = dynamic_cast<VirtualQQnxNativeServer*>( (QQnxNativeServer*)(self) );
-	if (self_cast == nullptr) {
-		return false;
-	}
+int QQnxNativeServer_virtualbase_metacall(VirtualQQnxNativeServer* self, int param1, int param2, void** param3) {
 
-	self_cast->handle__metacast = slot;
-	return true;
+	return self->QQnxNativeServer::qt_metacall(static_cast<QMetaObject::Call>(param1), static_cast<int>(param2), param3);
 }
 
-void* QQnxNativeServer_virtualbase_metacast(void* self, const char* param1) {
-	return static_cast<VirtualQQnxNativeServer*>(self)->QQnxNativeServer::qt_metacast(param1);
+bool QQnxNativeServer_virtualbase_event(VirtualQQnxNativeServer* self, QEvent* event) {
+
+	return self->QQnxNativeServer::event(event);
 }
 
-bool QQnxNativeServer_override_virtual_metacall(void* self, intptr_t slot) {
-	VirtualQQnxNativeServer* self_cast = dynamic_cast<VirtualQQnxNativeServer*>( (QQnxNativeServer*)(self) );
-	if (self_cast == nullptr) {
-		return false;
-	}
+bool QQnxNativeServer_virtualbase_eventFilter(VirtualQQnxNativeServer* self, QObject* watched, QEvent* event) {
 
-	self_cast->handle__metacall = slot;
-	return true;
+	return self->QQnxNativeServer::eventFilter(watched, event);
 }
 
-int QQnxNativeServer_virtualbase_metacall(void* self, int param1, int param2, void** param3) {
-	return static_cast<VirtualQQnxNativeServer*>(self)->QQnxNativeServer::qt_metacall(static_cast<QMetaObject::Call>(param1), static_cast<int>(param2), param3);
+void QQnxNativeServer_virtualbase_timerEvent(VirtualQQnxNativeServer* self, QTimerEvent* event) {
+
+	self->QQnxNativeServer::timerEvent(event);
 }
 
-bool QQnxNativeServer_override_virtual_event(void* self, intptr_t slot) {
-	VirtualQQnxNativeServer* self_cast = dynamic_cast<VirtualQQnxNativeServer*>( (QQnxNativeServer*)(self) );
-	if (self_cast == nullptr) {
-		return false;
-	}
+void QQnxNativeServer_virtualbase_childEvent(VirtualQQnxNativeServer* self, QChildEvent* event) {
 
-	self_cast->handle__event = slot;
-	return true;
+	self->QQnxNativeServer::childEvent(event);
 }
 
-bool QQnxNativeServer_virtualbase_event(void* self, QEvent* event) {
-	return static_cast<VirtualQQnxNativeServer*>(self)->QQnxNativeServer::event(event);
+void QQnxNativeServer_virtualbase_customEvent(VirtualQQnxNativeServer* self, QEvent* event) {
+
+	self->QQnxNativeServer::customEvent(event);
 }
 
-bool QQnxNativeServer_override_virtual_eventFilter(void* self, intptr_t slot) {
-	VirtualQQnxNativeServer* self_cast = dynamic_cast<VirtualQQnxNativeServer*>( (QQnxNativeServer*)(self) );
-	if (self_cast == nullptr) {
-		return false;
-	}
+void QQnxNativeServer_virtualbase_connectNotify(VirtualQQnxNativeServer* self, QMetaMethod* signal) {
 
-	self_cast->handle__eventFilter = slot;
-	return true;
+	self->QQnxNativeServer::connectNotify(*signal);
 }
 
-bool QQnxNativeServer_virtualbase_eventFilter(void* self, QObject* watched, QEvent* event) {
-	return static_cast<VirtualQQnxNativeServer*>(self)->QQnxNativeServer::eventFilter(watched, event);
+void QQnxNativeServer_virtualbase_disconnectNotify(VirtualQQnxNativeServer* self, QMetaMethod* signal) {
+
+	self->QQnxNativeServer::disconnectNotify(*signal);
 }
 
-bool QQnxNativeServer_override_virtual_timerEvent(void* self, intptr_t slot) {
-	VirtualQQnxNativeServer* self_cast = dynamic_cast<VirtualQQnxNativeServer*>( (QQnxNativeServer*)(self) );
-	if (self_cast == nullptr) {
-		return false;
-	}
-
-	self_cast->handle__timerEvent = slot;
-	return true;
+QObject* QQnxNativeServer_protectedbase_sender(const VirtualQQnxNativeServer* self) {
+	return self->sender();
 }
 
-void QQnxNativeServer_virtualbase_timerEvent(void* self, QTimerEvent* event) {
-	static_cast<VirtualQQnxNativeServer*>(self)->QQnxNativeServer::timerEvent(event);
+int QQnxNativeServer_protectedbase_senderSignalIndex(const VirtualQQnxNativeServer* self) {
+	return self->senderSignalIndex();
 }
 
-bool QQnxNativeServer_override_virtual_childEvent(void* self, intptr_t slot) {
-	VirtualQQnxNativeServer* self_cast = dynamic_cast<VirtualQQnxNativeServer*>( (QQnxNativeServer*)(self) );
-	if (self_cast == nullptr) {
-		return false;
-	}
-
-	self_cast->handle__childEvent = slot;
-	return true;
+int QQnxNativeServer_protectedbase_receivers(const VirtualQQnxNativeServer* self, const char* signal) {
+	return self->receivers(signal);
 }
 
-void QQnxNativeServer_virtualbase_childEvent(void* self, QChildEvent* event) {
-	static_cast<VirtualQQnxNativeServer*>(self)->QQnxNativeServer::childEvent(event);
-}
-
-bool QQnxNativeServer_override_virtual_customEvent(void* self, intptr_t slot) {
-	VirtualQQnxNativeServer* self_cast = dynamic_cast<VirtualQQnxNativeServer*>( (QQnxNativeServer*)(self) );
-	if (self_cast == nullptr) {
-		return false;
-	}
-
-	self_cast->handle__customEvent = slot;
-	return true;
-}
-
-void QQnxNativeServer_virtualbase_customEvent(void* self, QEvent* event) {
-	static_cast<VirtualQQnxNativeServer*>(self)->QQnxNativeServer::customEvent(event);
-}
-
-bool QQnxNativeServer_override_virtual_connectNotify(void* self, intptr_t slot) {
-	VirtualQQnxNativeServer* self_cast = dynamic_cast<VirtualQQnxNativeServer*>( (QQnxNativeServer*)(self) );
-	if (self_cast == nullptr) {
-		return false;
-	}
-
-	self_cast->handle__connectNotify = slot;
-	return true;
-}
-
-void QQnxNativeServer_virtualbase_connectNotify(void* self, QMetaMethod* signal) {
-	static_cast<VirtualQQnxNativeServer*>(self)->QQnxNativeServer::connectNotify(*signal);
-}
-
-bool QQnxNativeServer_override_virtual_disconnectNotify(void* self, intptr_t slot) {
-	VirtualQQnxNativeServer* self_cast = dynamic_cast<VirtualQQnxNativeServer*>( (QQnxNativeServer*)(self) );
-	if (self_cast == nullptr) {
-		return false;
-	}
-
-	self_cast->handle__disconnectNotify = slot;
-	return true;
-}
-
-void QQnxNativeServer_virtualbase_disconnectNotify(void* self, QMetaMethod* signal) {
-	static_cast<VirtualQQnxNativeServer*>(self)->QQnxNativeServer::disconnectNotify(*signal);
-}
-
-QObject* QQnxNativeServer_protectedbase_sender(bool* _dynamic_cast_ok, const void* self) {
-	VirtualQQnxNativeServer* self_cast = dynamic_cast<VirtualQQnxNativeServer*>( (QQnxNativeServer*)(self) );
-	if (self_cast == nullptr) {
-		*_dynamic_cast_ok = false;
-		return nullptr;
-	}
-
-	*_dynamic_cast_ok = true;
-	return self_cast->sender();
-}
-
-int QQnxNativeServer_protectedbase_senderSignalIndex(bool* _dynamic_cast_ok, const void* self) {
-	VirtualQQnxNativeServer* self_cast = dynamic_cast<VirtualQQnxNativeServer*>( (QQnxNativeServer*)(self) );
-	if (self_cast == nullptr) {
-		*_dynamic_cast_ok = false;
-		return 0;
-	}
-
-	*_dynamic_cast_ok = true;
-	return self_cast->senderSignalIndex();
-}
-
-int QQnxNativeServer_protectedbase_receivers(bool* _dynamic_cast_ok, const void* self, const char* signal) {
-	VirtualQQnxNativeServer* self_cast = dynamic_cast<VirtualQQnxNativeServer*>( (QQnxNativeServer*)(self) );
-	if (self_cast == nullptr) {
-		*_dynamic_cast_ok = false;
-		return 0;
-	}
-
-	*_dynamic_cast_ok = true;
-	return self_cast->receivers(signal);
-}
-
-bool QQnxNativeServer_protectedbase_isSignalConnected(bool* _dynamic_cast_ok, const void* self, QMetaMethod* signal) {
-	VirtualQQnxNativeServer* self_cast = dynamic_cast<VirtualQQnxNativeServer*>( (QQnxNativeServer*)(self) );
-	if (self_cast == nullptr) {
-		*_dynamic_cast_ok = false;
-		return false;
-	}
-
-	*_dynamic_cast_ok = true;
-	return self_cast->isSignalConnected(*signal);
+bool QQnxNativeServer_protectedbase_isSignalConnected(const VirtualQQnxNativeServer* self, QMetaMethod* signal) {
+	return self->isSignalConnected(*signal);
 }
 
 void QQnxNativeServer_delete(QQnxNativeServer* self) {

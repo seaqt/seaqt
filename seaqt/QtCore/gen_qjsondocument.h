@@ -31,6 +31,7 @@ typedef struct QVariant QVariant;
 #endif
 
 QJsonParseError* QJsonParseError_new();
+
 struct seaqt_string QJsonParseError_errorString(const QJsonParseError* self);
 int QJsonParseError_offset(const QJsonParseError* self);
 void QJsonParseError_setOffset(QJsonParseError* self, int offset);
@@ -43,6 +44,7 @@ QJsonDocument* QJsonDocument_new();
 QJsonDocument* QJsonDocument_new2(QJsonObject* object);
 QJsonDocument* QJsonDocument_new3(QJsonArray* array);
 QJsonDocument* QJsonDocument_new4(QJsonDocument* other);
+
 void QJsonDocument_operatorAssign(QJsonDocument* self, QJsonDocument* other);
 void QJsonDocument_swap(QJsonDocument* self, QJsonDocument* other);
 QJsonDocument* QJsonDocument_fromVariant(QVariant* variant);

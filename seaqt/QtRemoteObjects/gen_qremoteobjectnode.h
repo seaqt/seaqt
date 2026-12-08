@@ -58,8 +58,29 @@ typedef struct QUrl QUrl;
 typedef struct QVariant QVariant;
 #endif
 
-QRemoteObjectAbstractPersistedStore* QRemoteObjectAbstractPersistedStore_new();
-QRemoteObjectAbstractPersistedStore* QRemoteObjectAbstractPersistedStore_new2(QObject* parent);
+typedef struct VirtualQRemoteObjectAbstractPersistedStore VirtualQRemoteObjectAbstractPersistedStore;
+typedef struct QRemoteObjectAbstractPersistedStore_VTable{
+	void (*destructor)(VirtualQRemoteObjectAbstractPersistedStore* self);
+	QMetaObject* (*metaObject)(const VirtualQRemoteObjectAbstractPersistedStore* self);
+	void* (*metacast)(VirtualQRemoteObjectAbstractPersistedStore* self, const char* param1);
+	int (*metacall)(VirtualQRemoteObjectAbstractPersistedStore* self, int param1, int param2, void** param3);
+	void (*saveProperties)(VirtualQRemoteObjectAbstractPersistedStore* self, struct seaqt_string repName, struct seaqt_string repSig, struct seaqt_array /* of QVariant* */  values);
+	struct seaqt_array /* of QVariant* */  (*restoreProperties)(VirtualQRemoteObjectAbstractPersistedStore* self, struct seaqt_string repName, struct seaqt_string repSig);
+	bool (*event)(VirtualQRemoteObjectAbstractPersistedStore* self, QEvent* event);
+	bool (*eventFilter)(VirtualQRemoteObjectAbstractPersistedStore* self, QObject* watched, QEvent* event);
+	void (*timerEvent)(VirtualQRemoteObjectAbstractPersistedStore* self, QTimerEvent* event);
+	void (*childEvent)(VirtualQRemoteObjectAbstractPersistedStore* self, QChildEvent* event);
+	void (*customEvent)(VirtualQRemoteObjectAbstractPersistedStore* self, QEvent* event);
+	void (*connectNotify)(VirtualQRemoteObjectAbstractPersistedStore* self, QMetaMethod* signal);
+	void (*disconnectNotify)(VirtualQRemoteObjectAbstractPersistedStore* self, QMetaMethod* signal);
+}QRemoteObjectAbstractPersistedStore_VTable;
+
+void* QRemoteObjectAbstractPersistedStore_vdata(VirtualQRemoteObjectAbstractPersistedStore* self);
+VirtualQRemoteObjectAbstractPersistedStore* vdata_QRemoteObjectAbstractPersistedStore(void* vdata);
+
+VirtualQRemoteObjectAbstractPersistedStore* QRemoteObjectAbstractPersistedStore_new(const QRemoteObjectAbstractPersistedStore_VTable* vtbl, size_t vdata);
+VirtualQRemoteObjectAbstractPersistedStore* QRemoteObjectAbstractPersistedStore_new2(const QRemoteObjectAbstractPersistedStore_VTable* vtbl, size_t vdata, QObject* parent);
+
 void QRemoteObjectAbstractPersistedStore_virtbase(QRemoteObjectAbstractPersistedStore* src, QObject** outptr_QObject);
 QMetaObject* QRemoteObjectAbstractPersistedStore_metaObject(const QRemoteObjectAbstractPersistedStore* self);
 void* QRemoteObjectAbstractPersistedStore_metacast(QRemoteObjectAbstractPersistedStore* self, const char* param1);
@@ -70,43 +91,52 @@ struct seaqt_array /* of QVariant* */  QRemoteObjectAbstractPersistedStore_resto
 struct seaqt_string QRemoteObjectAbstractPersistedStore_tr2(const char* s, const char* c);
 struct seaqt_string QRemoteObjectAbstractPersistedStore_tr3(const char* s, const char* c, int n);
 
-bool QRemoteObjectAbstractPersistedStore_override_virtual_metaObject(void* self, intptr_t slot);
-QMetaObject* QRemoteObjectAbstractPersistedStore_virtualbase_metaObject(const void* self);
-bool QRemoteObjectAbstractPersistedStore_override_virtual_metacast(void* self, intptr_t slot);
-void* QRemoteObjectAbstractPersistedStore_virtualbase_metacast(void* self, const char* param1);
-bool QRemoteObjectAbstractPersistedStore_override_virtual_metacall(void* self, intptr_t slot);
-int QRemoteObjectAbstractPersistedStore_virtualbase_metacall(void* self, int param1, int param2, void** param3);
-bool QRemoteObjectAbstractPersistedStore_override_virtual_saveProperties(void* self, intptr_t slot);
-void QRemoteObjectAbstractPersistedStore_virtualbase_saveProperties(void* self, struct seaqt_string repName, struct seaqt_string repSig, struct seaqt_array /* of QVariant* */  values);
-bool QRemoteObjectAbstractPersistedStore_override_virtual_restoreProperties(void* self, intptr_t slot);
-struct seaqt_array /* of QVariant* */  QRemoteObjectAbstractPersistedStore_virtualbase_restoreProperties(void* self, struct seaqt_string repName, struct seaqt_string repSig);
-bool QRemoteObjectAbstractPersistedStore_override_virtual_event(void* self, intptr_t slot);
-bool QRemoteObjectAbstractPersistedStore_virtualbase_event(void* self, QEvent* event);
-bool QRemoteObjectAbstractPersistedStore_override_virtual_eventFilter(void* self, intptr_t slot);
-bool QRemoteObjectAbstractPersistedStore_virtualbase_eventFilter(void* self, QObject* watched, QEvent* event);
-bool QRemoteObjectAbstractPersistedStore_override_virtual_timerEvent(void* self, intptr_t slot);
-void QRemoteObjectAbstractPersistedStore_virtualbase_timerEvent(void* self, QTimerEvent* event);
-bool QRemoteObjectAbstractPersistedStore_override_virtual_childEvent(void* self, intptr_t slot);
-void QRemoteObjectAbstractPersistedStore_virtualbase_childEvent(void* self, QChildEvent* event);
-bool QRemoteObjectAbstractPersistedStore_override_virtual_customEvent(void* self, intptr_t slot);
-void QRemoteObjectAbstractPersistedStore_virtualbase_customEvent(void* self, QEvent* event);
-bool QRemoteObjectAbstractPersistedStore_override_virtual_connectNotify(void* self, intptr_t slot);
-void QRemoteObjectAbstractPersistedStore_virtualbase_connectNotify(void* self, QMetaMethod* signal);
-bool QRemoteObjectAbstractPersistedStore_override_virtual_disconnectNotify(void* self, intptr_t slot);
-void QRemoteObjectAbstractPersistedStore_virtualbase_disconnectNotify(void* self, QMetaMethod* signal);
+QMetaObject* QRemoteObjectAbstractPersistedStore_virtualbase_metaObject(const VirtualQRemoteObjectAbstractPersistedStore* self);
+void* QRemoteObjectAbstractPersistedStore_virtualbase_metacast(VirtualQRemoteObjectAbstractPersistedStore* self, const char* param1);
+int QRemoteObjectAbstractPersistedStore_virtualbase_metacall(VirtualQRemoteObjectAbstractPersistedStore* self, int param1, int param2, void** param3);
+void QRemoteObjectAbstractPersistedStore_virtualbase_saveProperties(VirtualQRemoteObjectAbstractPersistedStore* self, struct seaqt_string repName, struct seaqt_string repSig, struct seaqt_array /* of QVariant* */  values);
+struct seaqt_array /* of QVariant* */  QRemoteObjectAbstractPersistedStore_virtualbase_restoreProperties(VirtualQRemoteObjectAbstractPersistedStore* self, struct seaqt_string repName, struct seaqt_string repSig);
+bool QRemoteObjectAbstractPersistedStore_virtualbase_event(VirtualQRemoteObjectAbstractPersistedStore* self, QEvent* event);
+bool QRemoteObjectAbstractPersistedStore_virtualbase_eventFilter(VirtualQRemoteObjectAbstractPersistedStore* self, QObject* watched, QEvent* event);
+void QRemoteObjectAbstractPersistedStore_virtualbase_timerEvent(VirtualQRemoteObjectAbstractPersistedStore* self, QTimerEvent* event);
+void QRemoteObjectAbstractPersistedStore_virtualbase_childEvent(VirtualQRemoteObjectAbstractPersistedStore* self, QChildEvent* event);
+void QRemoteObjectAbstractPersistedStore_virtualbase_customEvent(VirtualQRemoteObjectAbstractPersistedStore* self, QEvent* event);
+void QRemoteObjectAbstractPersistedStore_virtualbase_connectNotify(VirtualQRemoteObjectAbstractPersistedStore* self, QMetaMethod* signal);
+void QRemoteObjectAbstractPersistedStore_virtualbase_disconnectNotify(VirtualQRemoteObjectAbstractPersistedStore* self, QMetaMethod* signal);
 
-QObject* QRemoteObjectAbstractPersistedStore_protectedbase_sender(bool* _dynamic_cast_ok, const void* self);
-int QRemoteObjectAbstractPersistedStore_protectedbase_senderSignalIndex(bool* _dynamic_cast_ok, const void* self);
-int QRemoteObjectAbstractPersistedStore_protectedbase_receivers(bool* _dynamic_cast_ok, const void* self, const char* signal);
-bool QRemoteObjectAbstractPersistedStore_protectedbase_isSignalConnected(bool* _dynamic_cast_ok, const void* self, QMetaMethod* signal);
+QObject* QRemoteObjectAbstractPersistedStore_protectedbase_sender(const VirtualQRemoteObjectAbstractPersistedStore* self);
+int QRemoteObjectAbstractPersistedStore_protectedbase_senderSignalIndex(const VirtualQRemoteObjectAbstractPersistedStore* self);
+int QRemoteObjectAbstractPersistedStore_protectedbase_receivers(const VirtualQRemoteObjectAbstractPersistedStore* self, const char* signal);
+bool QRemoteObjectAbstractPersistedStore_protectedbase_isSignalConnected(const VirtualQRemoteObjectAbstractPersistedStore* self, QMetaMethod* signal);
 
 const QMetaObject* QRemoteObjectAbstractPersistedStore_staticMetaObject();
 void QRemoteObjectAbstractPersistedStore_delete(QRemoteObjectAbstractPersistedStore* self);
 
-QRemoteObjectNode* QRemoteObjectNode_new();
-QRemoteObjectNode* QRemoteObjectNode_new2(QUrl* registryAddress);
-QRemoteObjectNode* QRemoteObjectNode_new3(QObject* parent);
-QRemoteObjectNode* QRemoteObjectNode_new4(QUrl* registryAddress, QObject* parent);
+typedef struct VirtualQRemoteObjectNode VirtualQRemoteObjectNode;
+typedef struct QRemoteObjectNode_VTable{
+	void (*destructor)(VirtualQRemoteObjectNode* self);
+	QMetaObject* (*metaObject)(const VirtualQRemoteObjectNode* self);
+	void* (*metacast)(VirtualQRemoteObjectNode* self, const char* param1);
+	int (*metacall)(VirtualQRemoteObjectNode* self, int param1, int param2, void** param3);
+	void (*setName)(VirtualQRemoteObjectNode* self, struct seaqt_string name);
+	bool (*setRegistryUrl)(VirtualQRemoteObjectNode* self, QUrl* registryAddress);
+	void (*timerEvent)(VirtualQRemoteObjectNode* self, QTimerEvent* param1);
+	bool (*event)(VirtualQRemoteObjectNode* self, QEvent* event);
+	bool (*eventFilter)(VirtualQRemoteObjectNode* self, QObject* watched, QEvent* event);
+	void (*childEvent)(VirtualQRemoteObjectNode* self, QChildEvent* event);
+	void (*customEvent)(VirtualQRemoteObjectNode* self, QEvent* event);
+	void (*connectNotify)(VirtualQRemoteObjectNode* self, QMetaMethod* signal);
+	void (*disconnectNotify)(VirtualQRemoteObjectNode* self, QMetaMethod* signal);
+}QRemoteObjectNode_VTable;
+
+void* QRemoteObjectNode_vdata(VirtualQRemoteObjectNode* self);
+VirtualQRemoteObjectNode* vdata_QRemoteObjectNode(void* vdata);
+
+VirtualQRemoteObjectNode* QRemoteObjectNode_new(const QRemoteObjectNode_VTable* vtbl, size_t vdata);
+VirtualQRemoteObjectNode* QRemoteObjectNode_new2(const QRemoteObjectNode_VTable* vtbl, size_t vdata, QUrl* registryAddress);
+VirtualQRemoteObjectNode* QRemoteObjectNode_new3(const QRemoteObjectNode_VTable* vtbl, size_t vdata, QObject* parent);
+VirtualQRemoteObjectNode* QRemoteObjectNode_new4(const QRemoteObjectNode_VTable* vtbl, size_t vdata, QUrl* registryAddress, QObject* parent);
+
 void QRemoteObjectNode_virtbase(QRemoteObjectNode* src, QObject** outptr_QObject);
 QMetaObject* QRemoteObjectNode_metaObject(const QRemoteObjectNode* self);
 void* QRemoteObjectNode_metacast(QRemoteObjectNode* self, const char* param1);
@@ -141,35 +171,23 @@ QAbstractItemModelReplica* QRemoteObjectNode_acquireModel2(QRemoteObjectNode* se
 QAbstractItemModelReplica* QRemoteObjectNode_acquireModel3(QRemoteObjectNode* self, struct seaqt_string name, int action, struct seaqt_array /* of int */  rolesHint);
 bool QRemoteObjectNode_waitForRegistryWithTimeout(QRemoteObjectNode* self, int timeout);
 
-bool QRemoteObjectNode_override_virtual_metaObject(void* self, intptr_t slot);
-QMetaObject* QRemoteObjectNode_virtualbase_metaObject(const void* self);
-bool QRemoteObjectNode_override_virtual_metacast(void* self, intptr_t slot);
-void* QRemoteObjectNode_virtualbase_metacast(void* self, const char* param1);
-bool QRemoteObjectNode_override_virtual_metacall(void* self, intptr_t slot);
-int QRemoteObjectNode_virtualbase_metacall(void* self, int param1, int param2, void** param3);
-bool QRemoteObjectNode_override_virtual_setName(void* self, intptr_t slot);
-void QRemoteObjectNode_virtualbase_setName(void* self, struct seaqt_string name);
-bool QRemoteObjectNode_override_virtual_setRegistryUrl(void* self, intptr_t slot);
-bool QRemoteObjectNode_virtualbase_setRegistryUrl(void* self, QUrl* registryAddress);
-bool QRemoteObjectNode_override_virtual_timerEvent(void* self, intptr_t slot);
-void QRemoteObjectNode_virtualbase_timerEvent(void* self, QTimerEvent* param1);
-bool QRemoteObjectNode_override_virtual_event(void* self, intptr_t slot);
-bool QRemoteObjectNode_virtualbase_event(void* self, QEvent* event);
-bool QRemoteObjectNode_override_virtual_eventFilter(void* self, intptr_t slot);
-bool QRemoteObjectNode_virtualbase_eventFilter(void* self, QObject* watched, QEvent* event);
-bool QRemoteObjectNode_override_virtual_childEvent(void* self, intptr_t slot);
-void QRemoteObjectNode_virtualbase_childEvent(void* self, QChildEvent* event);
-bool QRemoteObjectNode_override_virtual_customEvent(void* self, intptr_t slot);
-void QRemoteObjectNode_virtualbase_customEvent(void* self, QEvent* event);
-bool QRemoteObjectNode_override_virtual_connectNotify(void* self, intptr_t slot);
-void QRemoteObjectNode_virtualbase_connectNotify(void* self, QMetaMethod* signal);
-bool QRemoteObjectNode_override_virtual_disconnectNotify(void* self, intptr_t slot);
-void QRemoteObjectNode_virtualbase_disconnectNotify(void* self, QMetaMethod* signal);
+QMetaObject* QRemoteObjectNode_virtualbase_metaObject(const VirtualQRemoteObjectNode* self);
+void* QRemoteObjectNode_virtualbase_metacast(VirtualQRemoteObjectNode* self, const char* param1);
+int QRemoteObjectNode_virtualbase_metacall(VirtualQRemoteObjectNode* self, int param1, int param2, void** param3);
+void QRemoteObjectNode_virtualbase_setName(VirtualQRemoteObjectNode* self, struct seaqt_string name);
+bool QRemoteObjectNode_virtualbase_setRegistryUrl(VirtualQRemoteObjectNode* self, QUrl* registryAddress);
+void QRemoteObjectNode_virtualbase_timerEvent(VirtualQRemoteObjectNode* self, QTimerEvent* param1);
+bool QRemoteObjectNode_virtualbase_event(VirtualQRemoteObjectNode* self, QEvent* event);
+bool QRemoteObjectNode_virtualbase_eventFilter(VirtualQRemoteObjectNode* self, QObject* watched, QEvent* event);
+void QRemoteObjectNode_virtualbase_childEvent(VirtualQRemoteObjectNode* self, QChildEvent* event);
+void QRemoteObjectNode_virtualbase_customEvent(VirtualQRemoteObjectNode* self, QEvent* event);
+void QRemoteObjectNode_virtualbase_connectNotify(VirtualQRemoteObjectNode* self, QMetaMethod* signal);
+void QRemoteObjectNode_virtualbase_disconnectNotify(VirtualQRemoteObjectNode* self, QMetaMethod* signal);
 
-QObject* QRemoteObjectNode_protectedbase_sender(bool* _dynamic_cast_ok, const void* self);
-int QRemoteObjectNode_protectedbase_senderSignalIndex(bool* _dynamic_cast_ok, const void* self);
-int QRemoteObjectNode_protectedbase_receivers(bool* _dynamic_cast_ok, const void* self, const char* signal);
-bool QRemoteObjectNode_protectedbase_isSignalConnected(bool* _dynamic_cast_ok, const void* self, QMetaMethod* signal);
+QObject* QRemoteObjectNode_protectedbase_sender(const VirtualQRemoteObjectNode* self);
+int QRemoteObjectNode_protectedbase_senderSignalIndex(const VirtualQRemoteObjectNode* self);
+int QRemoteObjectNode_protectedbase_receivers(const VirtualQRemoteObjectNode* self, const char* signal);
+bool QRemoteObjectNode_protectedbase_isSignalConnected(const VirtualQRemoteObjectNode* self, QMetaMethod* signal);
 
 const QMetaObject* QRemoteObjectNode_staticMetaObject();
 void QRemoteObjectNode_delete(QRemoteObjectNode* self);
@@ -197,13 +215,36 @@ bool QRemoteObjectHostBase_proxy2(QRemoteObjectHostBase* self, QUrl* registryUrl
 const QMetaObject* QRemoteObjectHostBase_staticMetaObject();
 void QRemoteObjectHostBase_delete(QRemoteObjectHostBase* self);
 
-QRemoteObjectHost* QRemoteObjectHost_new();
-QRemoteObjectHost* QRemoteObjectHost_new2(QUrl* address);
-QRemoteObjectHost* QRemoteObjectHost_new3(QUrl* address, QObject* parent);
-QRemoteObjectHost* QRemoteObjectHost_new4(QObject* parent);
-QRemoteObjectHost* QRemoteObjectHost_new5(QUrl* address, QUrl* registryAddress);
-QRemoteObjectHost* QRemoteObjectHost_new6(QUrl* address, QUrl* registryAddress, int allowedSchemas);
-QRemoteObjectHost* QRemoteObjectHost_new7(QUrl* address, QUrl* registryAddress, int allowedSchemas, QObject* parent);
+typedef struct VirtualQRemoteObjectHost VirtualQRemoteObjectHost;
+typedef struct QRemoteObjectHost_VTable{
+	void (*destructor)(VirtualQRemoteObjectHost* self);
+	QMetaObject* (*metaObject)(const VirtualQRemoteObjectHost* self);
+	void* (*metacast)(VirtualQRemoteObjectHost* self, const char* param1);
+	int (*metacall)(VirtualQRemoteObjectHost* self, int param1, int param2, void** param3);
+	QUrl* (*hostUrl)(const VirtualQRemoteObjectHost* self);
+	bool (*setHostUrl)(VirtualQRemoteObjectHost* self, QUrl* hostAddress, int allowedSchemas);
+	void (*setName)(VirtualQRemoteObjectHost* self, struct seaqt_string name);
+	bool (*setRegistryUrl)(VirtualQRemoteObjectHost* self, QUrl* registryAddress);
+	void (*timerEvent)(VirtualQRemoteObjectHost* self, QTimerEvent* param1);
+	bool (*event)(VirtualQRemoteObjectHost* self, QEvent* event);
+	bool (*eventFilter)(VirtualQRemoteObjectHost* self, QObject* watched, QEvent* event);
+	void (*childEvent)(VirtualQRemoteObjectHost* self, QChildEvent* event);
+	void (*customEvent)(VirtualQRemoteObjectHost* self, QEvent* event);
+	void (*connectNotify)(VirtualQRemoteObjectHost* self, QMetaMethod* signal);
+	void (*disconnectNotify)(VirtualQRemoteObjectHost* self, QMetaMethod* signal);
+}QRemoteObjectHost_VTable;
+
+void* QRemoteObjectHost_vdata(VirtualQRemoteObjectHost* self);
+VirtualQRemoteObjectHost* vdata_QRemoteObjectHost(void* vdata);
+
+VirtualQRemoteObjectHost* QRemoteObjectHost_new(const QRemoteObjectHost_VTable* vtbl, size_t vdata);
+VirtualQRemoteObjectHost* QRemoteObjectHost_new2(const QRemoteObjectHost_VTable* vtbl, size_t vdata, QUrl* address);
+VirtualQRemoteObjectHost* QRemoteObjectHost_new3(const QRemoteObjectHost_VTable* vtbl, size_t vdata, QUrl* address, QObject* parent);
+VirtualQRemoteObjectHost* QRemoteObjectHost_new4(const QRemoteObjectHost_VTable* vtbl, size_t vdata, QObject* parent);
+VirtualQRemoteObjectHost* QRemoteObjectHost_new5(const QRemoteObjectHost_VTable* vtbl, size_t vdata, QUrl* address, QUrl* registryAddress);
+VirtualQRemoteObjectHost* QRemoteObjectHost_new6(const QRemoteObjectHost_VTable* vtbl, size_t vdata, QUrl* address, QUrl* registryAddress, int allowedSchemas);
+VirtualQRemoteObjectHost* QRemoteObjectHost_new7(const QRemoteObjectHost_VTable* vtbl, size_t vdata, QUrl* address, QUrl* registryAddress, int allowedSchemas, QObject* parent);
+
 void QRemoteObjectHost_virtbase(QRemoteObjectHost* src, QRemoteObjectHostBase** outptr_QRemoteObjectHostBase);
 QMetaObject* QRemoteObjectHost_metaObject(const QRemoteObjectHost* self);
 void* QRemoteObjectHost_metacast(QRemoteObjectHost* self, const char* param1);
@@ -216,46 +257,55 @@ void QRemoteObjectHost_connect_hostUrlChanged(QRemoteObjectHost* self, intptr_t 
 struct seaqt_string QRemoteObjectHost_tr2(const char* s, const char* c);
 struct seaqt_string QRemoteObjectHost_tr3(const char* s, const char* c, int n);
 
-bool QRemoteObjectHost_override_virtual_metaObject(void* self, intptr_t slot);
-QMetaObject* QRemoteObjectHost_virtualbase_metaObject(const void* self);
-bool QRemoteObjectHost_override_virtual_metacast(void* self, intptr_t slot);
-void* QRemoteObjectHost_virtualbase_metacast(void* self, const char* param1);
-bool QRemoteObjectHost_override_virtual_metacall(void* self, intptr_t slot);
-int QRemoteObjectHost_virtualbase_metacall(void* self, int param1, int param2, void** param3);
-bool QRemoteObjectHost_override_virtual_hostUrl(void* self, intptr_t slot);
-QUrl* QRemoteObjectHost_virtualbase_hostUrl(const void* self);
-bool QRemoteObjectHost_override_virtual_setHostUrl(void* self, intptr_t slot);
-bool QRemoteObjectHost_virtualbase_setHostUrl(void* self, QUrl* hostAddress, int allowedSchemas);
-bool QRemoteObjectHost_override_virtual_setName(void* self, intptr_t slot);
-void QRemoteObjectHost_virtualbase_setName(void* self, struct seaqt_string name);
-bool QRemoteObjectHost_override_virtual_setRegistryUrl(void* self, intptr_t slot);
-bool QRemoteObjectHost_virtualbase_setRegistryUrl(void* self, QUrl* registryAddress);
-bool QRemoteObjectHost_override_virtual_timerEvent(void* self, intptr_t slot);
-void QRemoteObjectHost_virtualbase_timerEvent(void* self, QTimerEvent* param1);
-bool QRemoteObjectHost_override_virtual_event(void* self, intptr_t slot);
-bool QRemoteObjectHost_virtualbase_event(void* self, QEvent* event);
-bool QRemoteObjectHost_override_virtual_eventFilter(void* self, intptr_t slot);
-bool QRemoteObjectHost_virtualbase_eventFilter(void* self, QObject* watched, QEvent* event);
-bool QRemoteObjectHost_override_virtual_childEvent(void* self, intptr_t slot);
-void QRemoteObjectHost_virtualbase_childEvent(void* self, QChildEvent* event);
-bool QRemoteObjectHost_override_virtual_customEvent(void* self, intptr_t slot);
-void QRemoteObjectHost_virtualbase_customEvent(void* self, QEvent* event);
-bool QRemoteObjectHost_override_virtual_connectNotify(void* self, intptr_t slot);
-void QRemoteObjectHost_virtualbase_connectNotify(void* self, QMetaMethod* signal);
-bool QRemoteObjectHost_override_virtual_disconnectNotify(void* self, intptr_t slot);
-void QRemoteObjectHost_virtualbase_disconnectNotify(void* self, QMetaMethod* signal);
+QMetaObject* QRemoteObjectHost_virtualbase_metaObject(const VirtualQRemoteObjectHost* self);
+void* QRemoteObjectHost_virtualbase_metacast(VirtualQRemoteObjectHost* self, const char* param1);
+int QRemoteObjectHost_virtualbase_metacall(VirtualQRemoteObjectHost* self, int param1, int param2, void** param3);
+QUrl* QRemoteObjectHost_virtualbase_hostUrl(const VirtualQRemoteObjectHost* self);
+bool QRemoteObjectHost_virtualbase_setHostUrl(VirtualQRemoteObjectHost* self, QUrl* hostAddress, int allowedSchemas);
+void QRemoteObjectHost_virtualbase_setName(VirtualQRemoteObjectHost* self, struct seaqt_string name);
+bool QRemoteObjectHost_virtualbase_setRegistryUrl(VirtualQRemoteObjectHost* self, QUrl* registryAddress);
+void QRemoteObjectHost_virtualbase_timerEvent(VirtualQRemoteObjectHost* self, QTimerEvent* param1);
+bool QRemoteObjectHost_virtualbase_event(VirtualQRemoteObjectHost* self, QEvent* event);
+bool QRemoteObjectHost_virtualbase_eventFilter(VirtualQRemoteObjectHost* self, QObject* watched, QEvent* event);
+void QRemoteObjectHost_virtualbase_childEvent(VirtualQRemoteObjectHost* self, QChildEvent* event);
+void QRemoteObjectHost_virtualbase_customEvent(VirtualQRemoteObjectHost* self, QEvent* event);
+void QRemoteObjectHost_virtualbase_connectNotify(VirtualQRemoteObjectHost* self, QMetaMethod* signal);
+void QRemoteObjectHost_virtualbase_disconnectNotify(VirtualQRemoteObjectHost* self, QMetaMethod* signal);
 
-QObject* QRemoteObjectHost_protectedbase_sender(bool* _dynamic_cast_ok, const void* self);
-int QRemoteObjectHost_protectedbase_senderSignalIndex(bool* _dynamic_cast_ok, const void* self);
-int QRemoteObjectHost_protectedbase_receivers(bool* _dynamic_cast_ok, const void* self, const char* signal);
-bool QRemoteObjectHost_protectedbase_isSignalConnected(bool* _dynamic_cast_ok, const void* self, QMetaMethod* signal);
+QObject* QRemoteObjectHost_protectedbase_sender(const VirtualQRemoteObjectHost* self);
+int QRemoteObjectHost_protectedbase_senderSignalIndex(const VirtualQRemoteObjectHost* self);
+int QRemoteObjectHost_protectedbase_receivers(const VirtualQRemoteObjectHost* self, const char* signal);
+bool QRemoteObjectHost_protectedbase_isSignalConnected(const VirtualQRemoteObjectHost* self, QMetaMethod* signal);
 
 const QMetaObject* QRemoteObjectHost_staticMetaObject();
 void QRemoteObjectHost_delete(QRemoteObjectHost* self);
 
-QRemoteObjectRegistryHost* QRemoteObjectRegistryHost_new();
-QRemoteObjectRegistryHost* QRemoteObjectRegistryHost_new2(QUrl* registryAddress);
-QRemoteObjectRegistryHost* QRemoteObjectRegistryHost_new3(QUrl* registryAddress, QObject* parent);
+typedef struct VirtualQRemoteObjectRegistryHost VirtualQRemoteObjectRegistryHost;
+typedef struct QRemoteObjectRegistryHost_VTable{
+	void (*destructor)(VirtualQRemoteObjectRegistryHost* self);
+	QMetaObject* (*metaObject)(const VirtualQRemoteObjectRegistryHost* self);
+	void* (*metacast)(VirtualQRemoteObjectRegistryHost* self, const char* param1);
+	int (*metacall)(VirtualQRemoteObjectRegistryHost* self, int param1, int param2, void** param3);
+	bool (*setRegistryUrl)(VirtualQRemoteObjectRegistryHost* self, QUrl* registryUrl);
+	void (*setName)(VirtualQRemoteObjectRegistryHost* self, struct seaqt_string name);
+	QUrl* (*hostUrl)(const VirtualQRemoteObjectRegistryHost* self);
+	bool (*setHostUrl)(VirtualQRemoteObjectRegistryHost* self, QUrl* hostAddress, int allowedSchemas);
+	void (*timerEvent)(VirtualQRemoteObjectRegistryHost* self, QTimerEvent* param1);
+	bool (*event)(VirtualQRemoteObjectRegistryHost* self, QEvent* event);
+	bool (*eventFilter)(VirtualQRemoteObjectRegistryHost* self, QObject* watched, QEvent* event);
+	void (*childEvent)(VirtualQRemoteObjectRegistryHost* self, QChildEvent* event);
+	void (*customEvent)(VirtualQRemoteObjectRegistryHost* self, QEvent* event);
+	void (*connectNotify)(VirtualQRemoteObjectRegistryHost* self, QMetaMethod* signal);
+	void (*disconnectNotify)(VirtualQRemoteObjectRegistryHost* self, QMetaMethod* signal);
+}QRemoteObjectRegistryHost_VTable;
+
+void* QRemoteObjectRegistryHost_vdata(VirtualQRemoteObjectRegistryHost* self);
+VirtualQRemoteObjectRegistryHost* vdata_QRemoteObjectRegistryHost(void* vdata);
+
+VirtualQRemoteObjectRegistryHost* QRemoteObjectRegistryHost_new(const QRemoteObjectRegistryHost_VTable* vtbl, size_t vdata);
+VirtualQRemoteObjectRegistryHost* QRemoteObjectRegistryHost_new2(const QRemoteObjectRegistryHost_VTable* vtbl, size_t vdata, QUrl* registryAddress);
+VirtualQRemoteObjectRegistryHost* QRemoteObjectRegistryHost_new3(const QRemoteObjectRegistryHost_VTable* vtbl, size_t vdata, QUrl* registryAddress, QObject* parent);
+
 void QRemoteObjectRegistryHost_virtbase(QRemoteObjectRegistryHost* src, QRemoteObjectHostBase** outptr_QRemoteObjectHostBase);
 QMetaObject* QRemoteObjectRegistryHost_metaObject(const QRemoteObjectRegistryHost* self);
 void* QRemoteObjectRegistryHost_metacast(QRemoteObjectRegistryHost* self, const char* param1);
@@ -265,39 +315,25 @@ bool QRemoteObjectRegistryHost_setRegistryUrl(QRemoteObjectRegistryHost* self, Q
 struct seaqt_string QRemoteObjectRegistryHost_tr2(const char* s, const char* c);
 struct seaqt_string QRemoteObjectRegistryHost_tr3(const char* s, const char* c, int n);
 
-bool QRemoteObjectRegistryHost_override_virtual_metaObject(void* self, intptr_t slot);
-QMetaObject* QRemoteObjectRegistryHost_virtualbase_metaObject(const void* self);
-bool QRemoteObjectRegistryHost_override_virtual_metacast(void* self, intptr_t slot);
-void* QRemoteObjectRegistryHost_virtualbase_metacast(void* self, const char* param1);
-bool QRemoteObjectRegistryHost_override_virtual_metacall(void* self, intptr_t slot);
-int QRemoteObjectRegistryHost_virtualbase_metacall(void* self, int param1, int param2, void** param3);
-bool QRemoteObjectRegistryHost_override_virtual_setRegistryUrl(void* self, intptr_t slot);
-bool QRemoteObjectRegistryHost_virtualbase_setRegistryUrl(void* self, QUrl* registryUrl);
-bool QRemoteObjectRegistryHost_override_virtual_setName(void* self, intptr_t slot);
-void QRemoteObjectRegistryHost_virtualbase_setName(void* self, struct seaqt_string name);
-bool QRemoteObjectRegistryHost_override_virtual_hostUrl(void* self, intptr_t slot);
-QUrl* QRemoteObjectRegistryHost_virtualbase_hostUrl(const void* self);
-bool QRemoteObjectRegistryHost_override_virtual_setHostUrl(void* self, intptr_t slot);
-bool QRemoteObjectRegistryHost_virtualbase_setHostUrl(void* self, QUrl* hostAddress, int allowedSchemas);
-bool QRemoteObjectRegistryHost_override_virtual_timerEvent(void* self, intptr_t slot);
-void QRemoteObjectRegistryHost_virtualbase_timerEvent(void* self, QTimerEvent* param1);
-bool QRemoteObjectRegistryHost_override_virtual_event(void* self, intptr_t slot);
-bool QRemoteObjectRegistryHost_virtualbase_event(void* self, QEvent* event);
-bool QRemoteObjectRegistryHost_override_virtual_eventFilter(void* self, intptr_t slot);
-bool QRemoteObjectRegistryHost_virtualbase_eventFilter(void* self, QObject* watched, QEvent* event);
-bool QRemoteObjectRegistryHost_override_virtual_childEvent(void* self, intptr_t slot);
-void QRemoteObjectRegistryHost_virtualbase_childEvent(void* self, QChildEvent* event);
-bool QRemoteObjectRegistryHost_override_virtual_customEvent(void* self, intptr_t slot);
-void QRemoteObjectRegistryHost_virtualbase_customEvent(void* self, QEvent* event);
-bool QRemoteObjectRegistryHost_override_virtual_connectNotify(void* self, intptr_t slot);
-void QRemoteObjectRegistryHost_virtualbase_connectNotify(void* self, QMetaMethod* signal);
-bool QRemoteObjectRegistryHost_override_virtual_disconnectNotify(void* self, intptr_t slot);
-void QRemoteObjectRegistryHost_virtualbase_disconnectNotify(void* self, QMetaMethod* signal);
+QMetaObject* QRemoteObjectRegistryHost_virtualbase_metaObject(const VirtualQRemoteObjectRegistryHost* self);
+void* QRemoteObjectRegistryHost_virtualbase_metacast(VirtualQRemoteObjectRegistryHost* self, const char* param1);
+int QRemoteObjectRegistryHost_virtualbase_metacall(VirtualQRemoteObjectRegistryHost* self, int param1, int param2, void** param3);
+bool QRemoteObjectRegistryHost_virtualbase_setRegistryUrl(VirtualQRemoteObjectRegistryHost* self, QUrl* registryUrl);
+void QRemoteObjectRegistryHost_virtualbase_setName(VirtualQRemoteObjectRegistryHost* self, struct seaqt_string name);
+QUrl* QRemoteObjectRegistryHost_virtualbase_hostUrl(const VirtualQRemoteObjectRegistryHost* self);
+bool QRemoteObjectRegistryHost_virtualbase_setHostUrl(VirtualQRemoteObjectRegistryHost* self, QUrl* hostAddress, int allowedSchemas);
+void QRemoteObjectRegistryHost_virtualbase_timerEvent(VirtualQRemoteObjectRegistryHost* self, QTimerEvent* param1);
+bool QRemoteObjectRegistryHost_virtualbase_event(VirtualQRemoteObjectRegistryHost* self, QEvent* event);
+bool QRemoteObjectRegistryHost_virtualbase_eventFilter(VirtualQRemoteObjectRegistryHost* self, QObject* watched, QEvent* event);
+void QRemoteObjectRegistryHost_virtualbase_childEvent(VirtualQRemoteObjectRegistryHost* self, QChildEvent* event);
+void QRemoteObjectRegistryHost_virtualbase_customEvent(VirtualQRemoteObjectRegistryHost* self, QEvent* event);
+void QRemoteObjectRegistryHost_virtualbase_connectNotify(VirtualQRemoteObjectRegistryHost* self, QMetaMethod* signal);
+void QRemoteObjectRegistryHost_virtualbase_disconnectNotify(VirtualQRemoteObjectRegistryHost* self, QMetaMethod* signal);
 
-QObject* QRemoteObjectRegistryHost_protectedbase_sender(bool* _dynamic_cast_ok, const void* self);
-int QRemoteObjectRegistryHost_protectedbase_senderSignalIndex(bool* _dynamic_cast_ok, const void* self);
-int QRemoteObjectRegistryHost_protectedbase_receivers(bool* _dynamic_cast_ok, const void* self, const char* signal);
-bool QRemoteObjectRegistryHost_protectedbase_isSignalConnected(bool* _dynamic_cast_ok, const void* self, QMetaMethod* signal);
+QObject* QRemoteObjectRegistryHost_protectedbase_sender(const VirtualQRemoteObjectRegistryHost* self);
+int QRemoteObjectRegistryHost_protectedbase_senderSignalIndex(const VirtualQRemoteObjectRegistryHost* self);
+int QRemoteObjectRegistryHost_protectedbase_receivers(const VirtualQRemoteObjectRegistryHost* self, const char* signal);
+bool QRemoteObjectRegistryHost_protectedbase_isSignalConnected(const VirtualQRemoteObjectRegistryHost* self, QMetaMethod* signal);
 
 const QMetaObject* QRemoteObjectRegistryHost_staticMetaObject();
 void QRemoteObjectRegistryHost_delete(QRemoteObjectRegistryHost* self);
