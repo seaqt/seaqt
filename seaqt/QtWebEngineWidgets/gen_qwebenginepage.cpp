@@ -40,6 +40,7 @@
 #ifndef SEAQT_ALIGNED_SIZEOF
 #define SEAQT_ALIGNED_SIZEOF 1
 #include <cstddef>
+#include <new>
 template<typename T>
 static constexpr std::size_t seaqt_aligned_sizeof() {
 	constexpr auto alignment = sizeof(std::max_align_t);
@@ -496,10 +497,6 @@ void QWebEnginePage_findText_subString(QWebEnginePage* self, struct seaqt_string
 
 QMenu* QWebEnginePage_createStandardContextMenu(QWebEnginePage* self) {
 	return self->createStandardContextMenu();
-}
-
-void QWebEnginePage_setFeaturePermission(QWebEnginePage* self, QUrl* securityOrigin, int feature, int policy) {
-	self->setFeaturePermission(*securityOrigin, static_cast<QWebEnginePage::Feature>(feature), static_cast<QWebEnginePage::PermissionPolicy>(policy));
 }
 
 void QWebEnginePage_load_url(QWebEnginePage* self, QUrl* url) {

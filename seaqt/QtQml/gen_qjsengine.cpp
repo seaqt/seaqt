@@ -15,6 +15,7 @@
 #ifndef SEAQT_ALIGNED_SIZEOF
 #define SEAQT_ALIGNED_SIZEOF 1
 #include <cstddef>
+#include <new>
 template<typename T>
 static constexpr std::size_t seaqt_aligned_sizeof() {
 	constexpr auto alignment = sizeof(std::max_align_t);
@@ -254,14 +255,6 @@ void QJSEngine_collectGarbage(QJSEngine* self) {
 	self->collectGarbage();
 }
 
-void QJSEngine_installTranslatorFunctions(QJSEngine* self) {
-	self->installTranslatorFunctions();
-}
-
-void QJSEngine_installExtensions_extensions(QJSEngine* self, int extensions) {
-	self->installExtensions(static_cast<QJSEngine::Extensions>(extensions));
-}
-
 void QJSEngine_setInterrupted(QJSEngine* self, bool interrupted) {
 	self->setInterrupted(interrupted);
 }
@@ -368,14 +361,6 @@ QJSValue* QJSEngine_newArray_length(QJSEngine* self, unsigned int length) {
 QJSValue* QJSEngine_newErrorObject_errorType_message(QJSEngine* self, int errorType, struct seaqt_string message) {
 	QString message_QString = QString::fromUtf8(message.data, message.len);
 	return new QJSValue(self->newErrorObject(static_cast<QJSValue::ErrorType>(errorType), message_QString));
-}
-
-void QJSEngine_installTranslatorFunctions_object(QJSEngine* self, QJSValue* object) {
-	self->installTranslatorFunctions(*object);
-}
-
-void QJSEngine_installExtensions_extensions_object(QJSEngine* self, int extensions, QJSValue* object) {
-	self->installExtensions(static_cast<QJSEngine::Extensions>(extensions), *object);
 }
 
 void QJSEngine_throwError_errorType_message(QJSEngine* self, int errorType, struct seaqt_string message) {

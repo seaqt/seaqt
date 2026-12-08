@@ -9,16 +9,13 @@
 #ifndef SEAQT_ALIGNED_SIZEOF
 #define SEAQT_ALIGNED_SIZEOF 1
 #include <cstddef>
+#include <new>
 template<typename T>
 static constexpr std::size_t seaqt_aligned_sizeof() {
 	constexpr auto alignment = sizeof(std::max_align_t);
 	return (sizeof(T) + alignment - 1) & ~(alignment - 1);
 }
 #endif
-
-QJSValueIterator* QJSValueIterator_new(QJSValue* value) {
-	return new (std::nothrow) QJSValueIterator(*value);
-}
 
 bool QJSValueIterator_hasNext(const QJSValueIterator* self) {
 	return self->hasNext();
@@ -41,10 +38,6 @@ struct seaqt_string QJSValueIterator_name(const QJSValueIterator* self) {
 
 QJSValue* QJSValueIterator_value(const QJSValueIterator* self) {
 	return new QJSValue(self->value());
-}
-
-void QJSValueIterator_operatorAssign(QJSValueIterator* self, QJSValue* value) {
-	self->operator=(*value);
 }
 
 void QJSValueIterator_delete(QJSValueIterator* self) {
