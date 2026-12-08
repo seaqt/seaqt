@@ -714,17 +714,17 @@ VirtualQSplitter* QSplitter_new(const QSplitter_VTable* vtbl, size_t vdata) {
 	return _mem_ ? new (_mem_)VirtualQSplitter(vtbl) : nullptr;
 }
 
-VirtualQSplitter* QSplitter_new2(const QSplitter_VTable* vtbl, size_t vdata, int param1) {
+VirtualQSplitter* QSplitter_new_Qt_Orientation(const QSplitter_VTable* vtbl, size_t vdata, int param1) {
 	void* _mem_ = ::operator new(seaqt_aligned_sizeof<VirtualQSplitter>() + vdata, std::nothrow);
 	return _mem_ ? new (_mem_)VirtualQSplitter(vtbl, static_cast<Qt::Orientation>(param1)) : nullptr;
 }
 
-VirtualQSplitter* QSplitter_new3(const QSplitter_VTable* vtbl, size_t vdata, QWidget* parent) {
+VirtualQSplitter* QSplitter_new_QWidget(const QSplitter_VTable* vtbl, size_t vdata, QWidget* parent) {
 	void* _mem_ = ::operator new(seaqt_aligned_sizeof<VirtualQSplitter>() + vdata, std::nothrow);
 	return _mem_ ? new (_mem_)VirtualQSplitter(vtbl, parent) : nullptr;
 }
 
-VirtualQSplitter* QSplitter_new4(const QSplitter_VTable* vtbl, size_t vdata, int param1, QWidget* parent) {
+VirtualQSplitter* QSplitter_new_Qt_Orientation_QWidget(const QSplitter_VTable* vtbl, size_t vdata, int param1, QWidget* parent) {
 	void* _mem_ = ::operator new(seaqt_aligned_sizeof<VirtualQSplitter>() + vdata, std::nothrow);
 	return _mem_ ? new (_mem_)VirtualQSplitter(vtbl, static_cast<Qt::Orientation>(param1), parent) : nullptr;
 }
@@ -745,7 +745,7 @@ int QSplitter_metacall(QSplitter* self, int param1, int param2, void** param3) {
 	return self->qt_metacall(static_cast<QMetaObject::Call>(param1), static_cast<int>(param2), param3);
 }
 
-struct seaqt_string QSplitter_tr(const char* s) {
+struct seaqt_string QSplitter_tr_s(const char* s) {
 	QString _ret = QSplitter::tr(s);
 	// Convert QString from UTF-16 in C++ RAII memory to UTF-8 in manually-managed C memory
 	QByteArray _b = _ret.toUtf8();
@@ -756,7 +756,7 @@ struct seaqt_string QSplitter_tr(const char* s) {
 	return _ms;
 }
 
-struct seaqt_string QSplitter_trUtf8(const char* s) {
+struct seaqt_string QSplitter_trUtf8_s(const char* s) {
 	QString _ret = QSplitter::trUtf8(s);
 	// Convert QString from UTF-16 in C++ RAII memory to UTF-8 in manually-managed C memory
 	QByteArray _b = _ret.toUtf8();
@@ -905,7 +905,7 @@ void QSplitter_connect_splitterMoved(QSplitter* self, intptr_t slot, void (*call
 	});
 }
 
-struct seaqt_string QSplitter_tr2(const char* s, const char* c) {
+struct seaqt_string QSplitter_tr_s_c(const char* s, const char* c) {
 	QString _ret = QSplitter::tr(s, c);
 	// Convert QString from UTF-16 in C++ RAII memory to UTF-8 in manually-managed C memory
 	QByteArray _b = _ret.toUtf8();
@@ -916,7 +916,7 @@ struct seaqt_string QSplitter_tr2(const char* s, const char* c) {
 	return _ms;
 }
 
-struct seaqt_string QSplitter_tr3(const char* s, const char* c, int n) {
+struct seaqt_string QSplitter_tr_s_c_n(const char* s, const char* c, int n) {
 	QString _ret = QSplitter::tr(s, c, static_cast<int>(n));
 	// Convert QString from UTF-16 in C++ RAII memory to UTF-8 in manually-managed C memory
 	QByteArray _b = _ret.toUtf8();
@@ -927,7 +927,7 @@ struct seaqt_string QSplitter_tr3(const char* s, const char* c, int n) {
 	return _ms;
 }
 
-struct seaqt_string QSplitter_trUtf82(const char* s, const char* c) {
+struct seaqt_string QSplitter_trUtf8_s_c(const char* s, const char* c) {
 	QString _ret = QSplitter::trUtf8(s, c);
 	// Convert QString from UTF-16 in C++ RAII memory to UTF-8 in manually-managed C memory
 	QByteArray _b = _ret.toUtf8();
@@ -938,7 +938,7 @@ struct seaqt_string QSplitter_trUtf82(const char* s, const char* c) {
 	return _ms;
 }
 
-struct seaqt_string QSplitter_trUtf83(const char* s, const char* c, int n) {
+struct seaqt_string QSplitter_trUtf8_s_c_n(const char* s, const char* c, int n) {
 	QString _ret = QSplitter::trUtf8(s, c, static_cast<int>(n));
 	// Convert QString from UTF-16 in C++ RAII memory to UTF-8 in manually-managed C memory
 	QByteArray _b = _ret.toUtf8();
@@ -949,7 +949,7 @@ struct seaqt_string QSplitter_trUtf83(const char* s, const char* c, int n) {
 	return _ms;
 }
 
-void QSplitter_setOpaqueResizeWithOpaque(QSplitter* self, bool opaque) {
+void QSplitter_setOpaqueResize_opaque(QSplitter* self, bool opaque) {
 	self->setOpaqueResize(opaque);
 }
 
@@ -1935,7 +1935,7 @@ int QSplitterHandle_metacall(QSplitterHandle* self, int param1, int param2, void
 	return self->qt_metacall(static_cast<QMetaObject::Call>(param1), static_cast<int>(param2), param3);
 }
 
-struct seaqt_string QSplitterHandle_tr(const char* s) {
+struct seaqt_string QSplitterHandle_tr_s(const char* s) {
 	QString _ret = QSplitterHandle::tr(s);
 	// Convert QString from UTF-16 in C++ RAII memory to UTF-8 in manually-managed C memory
 	QByteArray _b = _ret.toUtf8();
@@ -1946,7 +1946,7 @@ struct seaqt_string QSplitterHandle_tr(const char* s) {
 	return _ms;
 }
 
-struct seaqt_string QSplitterHandle_trUtf8(const char* s) {
+struct seaqt_string QSplitterHandle_trUtf8_s(const char* s) {
 	QString _ret = QSplitterHandle::trUtf8(s);
 	// Convert QString from UTF-16 in C++ RAII memory to UTF-8 in manually-managed C memory
 	QByteArray _b = _ret.toUtf8();
@@ -1978,7 +1978,7 @@ QSize* QSplitterHandle_sizeHint(const QSplitterHandle* self) {
 	return new QSize(self->sizeHint());
 }
 
-struct seaqt_string QSplitterHandle_tr2(const char* s, const char* c) {
+struct seaqt_string QSplitterHandle_tr_s_c(const char* s, const char* c) {
 	QString _ret = QSplitterHandle::tr(s, c);
 	// Convert QString from UTF-16 in C++ RAII memory to UTF-8 in manually-managed C memory
 	QByteArray _b = _ret.toUtf8();
@@ -1989,7 +1989,7 @@ struct seaqt_string QSplitterHandle_tr2(const char* s, const char* c) {
 	return _ms;
 }
 
-struct seaqt_string QSplitterHandle_tr3(const char* s, const char* c, int n) {
+struct seaqt_string QSplitterHandle_tr_s_c_n(const char* s, const char* c, int n) {
 	QString _ret = QSplitterHandle::tr(s, c, static_cast<int>(n));
 	// Convert QString from UTF-16 in C++ RAII memory to UTF-8 in manually-managed C memory
 	QByteArray _b = _ret.toUtf8();
@@ -2000,7 +2000,7 @@ struct seaqt_string QSplitterHandle_tr3(const char* s, const char* c, int n) {
 	return _ms;
 }
 
-struct seaqt_string QSplitterHandle_trUtf82(const char* s, const char* c) {
+struct seaqt_string QSplitterHandle_trUtf8_s_c(const char* s, const char* c) {
 	QString _ret = QSplitterHandle::trUtf8(s, c);
 	// Convert QString from UTF-16 in C++ RAII memory to UTF-8 in manually-managed C memory
 	QByteArray _b = _ret.toUtf8();
@@ -2011,7 +2011,7 @@ struct seaqt_string QSplitterHandle_trUtf82(const char* s, const char* c) {
 	return _ms;
 }
 
-struct seaqt_string QSplitterHandle_trUtf83(const char* s, const char* c, int n) {
+struct seaqt_string QSplitterHandle_trUtf8_s_c_n(const char* s, const char* c, int n) {
 	QString _ret = QSplitterHandle::trUtf8(s, c, static_cast<int>(n));
 	// Convert QString from UTF-16 in C++ RAII memory to UTF-8 in manually-managed C memory
 	QByteArray _b = _ret.toUtf8();

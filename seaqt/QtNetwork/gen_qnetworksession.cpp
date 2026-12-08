@@ -170,12 +170,12 @@ public:
 	friend bool QNetworkSession_protectedbase_isSignalConnected(const VirtualQNetworkSession* self, QMetaMethod* signal);
 };
 
-VirtualQNetworkSession* QNetworkSession_new(const QNetworkSession_VTable* vtbl, size_t vdata, QNetworkConfiguration* connConfig) {
+VirtualQNetworkSession* QNetworkSession_new_connConfig(const QNetworkSession_VTable* vtbl, size_t vdata, QNetworkConfiguration* connConfig) {
 	void* _mem_ = ::operator new(seaqt_aligned_sizeof<VirtualQNetworkSession>() + vdata, std::nothrow);
 	return _mem_ ? new (_mem_)VirtualQNetworkSession(vtbl, *connConfig) : nullptr;
 }
 
-VirtualQNetworkSession* QNetworkSession_new2(const QNetworkSession_VTable* vtbl, size_t vdata, QNetworkConfiguration* connConfig, QObject* parent) {
+VirtualQNetworkSession* QNetworkSession_new_connConfig_parent(const QNetworkSession_VTable* vtbl, size_t vdata, QNetworkConfiguration* connConfig, QObject* parent) {
 	void* _mem_ = ::operator new(seaqt_aligned_sizeof<VirtualQNetworkSession>() + vdata, std::nothrow);
 	return _mem_ ? new (_mem_)VirtualQNetworkSession(vtbl, *connConfig, parent) : nullptr;
 }
@@ -196,7 +196,7 @@ int QNetworkSession_metacall(QNetworkSession* self, int param1, int param2, void
 	return self->qt_metacall(static_cast<QMetaObject::Call>(param1), static_cast<int>(param2), param3);
 }
 
-struct seaqt_string QNetworkSession_tr(const char* s) {
+struct seaqt_string QNetworkSession_tr_s(const char* s) {
 	QString _ret = QNetworkSession::tr(s);
 	// Convert QString from UTF-16 in C++ RAII memory to UTF-8 in manually-managed C memory
 	QByteArray _b = _ret.toUtf8();
@@ -207,7 +207,7 @@ struct seaqt_string QNetworkSession_tr(const char* s) {
 	return _ms;
 }
 
-struct seaqt_string QNetworkSession_trUtf8(const char* s) {
+struct seaqt_string QNetworkSession_trUtf8_s(const char* s) {
 	QString _ret = QNetworkSession::trUtf8(s);
 	// Convert QString from UTF-16 in C++ RAII memory to UTF-8 in manually-managed C memory
 	QByteArray _b = _ret.toUtf8();
@@ -345,11 +345,11 @@ void QNetworkSession_connect_closed(QNetworkSession* self, intptr_t slot, void (
 	});
 }
 
-void QNetworkSession_errorWithQNetworkSessionSessionError(QNetworkSession* self, int param1) {
+void QNetworkSession_error_QNetworkSession_SessionError(QNetworkSession* self, int param1) {
 	self->error(static_cast<QNetworkSession::SessionError>(param1));
 }
 
-void QNetworkSession_connect_errorWithQNetworkSessionSessionError(QNetworkSession* self, intptr_t slot, void (*callback)(intptr_t, int), void (*release)(intptr_t)) {
+void QNetworkSession_connect_error_QNetworkSession_SessionError(QNetworkSession* self, intptr_t slot, void (*callback)(intptr_t, int), void (*release)(intptr_t)) {
 	QNetworkSession::connect(self, static_cast<void (QNetworkSession::*)(QNetworkSession::SessionError)>(&QNetworkSession::error), self, [callback, release = seaqt::release_callback{slot,release}](QNetworkSession::SessionError param1) {
 			QNetworkSession::SessionError param1_ret = param1;
 			int sigval1 = static_cast<int>(param1_ret);
@@ -393,7 +393,7 @@ void QNetworkSession_connect_usagePoliciesChanged(QNetworkSession* self, intptr_
 	});
 }
 
-struct seaqt_string QNetworkSession_tr2(const char* s, const char* c) {
+struct seaqt_string QNetworkSession_tr_s_c(const char* s, const char* c) {
 	QString _ret = QNetworkSession::tr(s, c);
 	// Convert QString from UTF-16 in C++ RAII memory to UTF-8 in manually-managed C memory
 	QByteArray _b = _ret.toUtf8();
@@ -404,7 +404,7 @@ struct seaqt_string QNetworkSession_tr2(const char* s, const char* c) {
 	return _ms;
 }
 
-struct seaqt_string QNetworkSession_tr3(const char* s, const char* c, int n) {
+struct seaqt_string QNetworkSession_tr_s_c_n(const char* s, const char* c, int n) {
 	QString _ret = QNetworkSession::tr(s, c, static_cast<int>(n));
 	// Convert QString from UTF-16 in C++ RAII memory to UTF-8 in manually-managed C memory
 	QByteArray _b = _ret.toUtf8();
@@ -415,7 +415,7 @@ struct seaqt_string QNetworkSession_tr3(const char* s, const char* c, int n) {
 	return _ms;
 }
 
-struct seaqt_string QNetworkSession_trUtf82(const char* s, const char* c) {
+struct seaqt_string QNetworkSession_trUtf8_s_c(const char* s, const char* c) {
 	QString _ret = QNetworkSession::trUtf8(s, c);
 	// Convert QString from UTF-16 in C++ RAII memory to UTF-8 in manually-managed C memory
 	QByteArray _b = _ret.toUtf8();
@@ -426,7 +426,7 @@ struct seaqt_string QNetworkSession_trUtf82(const char* s, const char* c) {
 	return _ms;
 }
 
-struct seaqt_string QNetworkSession_trUtf83(const char* s, const char* c, int n) {
+struct seaqt_string QNetworkSession_trUtf8_s_c_n(const char* s, const char* c, int n) {
 	QString _ret = QNetworkSession::trUtf8(s, c, static_cast<int>(n));
 	// Convert QString from UTF-16 in C++ RAII memory to UTF-8 in manually-managed C memory
 	QByteArray _b = _ret.toUtf8();
@@ -437,7 +437,7 @@ struct seaqt_string QNetworkSession_trUtf83(const char* s, const char* c, int n)
 	return _ms;
 }
 
-bool QNetworkSession_waitForOpenedWithMsecs(QNetworkSession* self, int msecs) {
+bool QNetworkSession_waitForOpened_msecs(QNetworkSession* self, int msecs) {
 	return self->waitForOpened(static_cast<int>(msecs));
 }
 
