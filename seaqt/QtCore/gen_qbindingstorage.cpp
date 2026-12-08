@@ -18,6 +18,22 @@ QBindingStatus* QBindingStatus_new() {
 	return new (std::nothrow) QBindingStatus();
 }
 
+void* QBindingStatus_currentlyEvaluatingBinding(const QBindingStatus* self) {
+	return self->currentlyEvaluatingBinding;
+}
+
+void QBindingStatus_setCurrentlyEvaluatingBinding(QBindingStatus* self, void* currentlyEvaluatingBinding) {
+	self->currentlyEvaluatingBinding = static_cast<QtPrivate::BindingEvaluationState*>(currentlyEvaluatingBinding);
+}
+
+void* QBindingStatus_currentCompatProperty(const QBindingStatus* self) {
+	return self->currentCompatProperty;
+}
+
+void QBindingStatus_setCurrentCompatProperty(QBindingStatus* self, void* currentCompatProperty) {
+	self->currentCompatProperty = static_cast<QtPrivate::CompatPropertySafePoint*>(currentCompatProperty);
+}
+
 void* QBindingStatus_threadId(const QBindingStatus* self) {
 	Qt::HANDLE threadId_ret = self->threadId;
 	return static_cast<void*>(threadId_ret);
@@ -45,6 +61,14 @@ bool QBindingStorage_isValid(const QBindingStorage* self) {
 
 void QBindingStorage_registerDependency(const QBindingStorage* self, QUntypedPropertyData* data) {
 	self->registerDependency(data);
+}
+
+void* QBindingStorage_bindingData(const QBindingStorage* self, QUntypedPropertyData* data) {
+	return self->bindingData(data);
+}
+
+void* QBindingStorage_bindingData2(QBindingStorage* self, QUntypedPropertyData* data, bool create) {
+	return self->bindingData(data, create);
 }
 
 void QBindingStorage_delete(QBindingStorage* self) {
