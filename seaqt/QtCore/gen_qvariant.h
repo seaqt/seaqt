@@ -30,6 +30,7 @@ class QLineF;
 class QLocale;
 class QMetaType;
 class QModelIndex;
+class QObject;
 class QPartialOrdering;
 class QPersistentModelIndex;
 class QPoint;
@@ -59,6 +60,7 @@ typedef struct QLineF QLineF;
 typedef struct QLocale QLocale;
 typedef struct QMetaType QMetaType;
 typedef struct QModelIndex QModelIndex;
+typedef struct QObject QObject;
 typedef struct QPartialOrdering QPartialOrdering;
 typedef struct QPersistentModelIndex QPersistentModelIndex;
 typedef struct QPoint QPoint;
@@ -191,6 +193,7 @@ double QVariant_toDouble_ok(const QVariant* self, bool* ok);
 float QVariant_toFloat_ok(const QVariant* self, bool* ok);
 double QVariant_toReal_ok(const QVariant* self, bool* ok);
 QVariant* QVariant_fromMetaType_type_copy(QMetaType* type, const void* copy);
+QVariant* QVariant_fromValue(QObject* value);
 
 void QVariant_delete(QVariant* self);
 
