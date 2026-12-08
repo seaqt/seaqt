@@ -8,7 +8,6 @@
 #include <QFocusEvent>
 #include <QHoverEvent>
 #include <QInputMethodEvent>
-#include <QJSValue>
 #include <QKeyEvent>
 #include <QList>
 #include <QMatrix4x4>
@@ -27,7 +26,6 @@
 #include <QSGNode>
 #include <QSGTextureProvider>
 #include <QSGTransformNode>
-#include <QSize>
 #include <QSizeF>
 #include <QString>
 #include <QByteArray>
@@ -43,6 +41,7 @@
 #ifndef SEAQT_ALIGNED_SIZEOF
 #define SEAQT_ALIGNED_SIZEOF 1
 #include <cstddef>
+#include <new>
 template<typename T>
 static constexpr std::size_t seaqt_aligned_sizeof() {
 	constexpr auto alignment = sizeof(std::max_align_t);
@@ -1348,10 +1347,6 @@ void QQuickItem_setKeepTouchGrab(QQuickItem* self, bool keepTouchGrab) {
 	self->setKeepTouchGrab(keepTouchGrab);
 }
 
-bool QQuickItem_grabToImage_callback(QQuickItem* self, QJSValue* callback) {
-	return self->grabToImage(*callback);
-}
-
 bool QQuickItem_contains(const QQuickItem* self, QPointF* point) {
 	return self->contains(*point);
 }
@@ -1790,10 +1785,6 @@ struct seaqt_string QQuickItem_tr_s_c_n(const char* s, const char* c, int n) {
 
 void QQuickItem_setFlag_flag_enabled(QQuickItem* self, int flag, bool enabled) {
 	self->setFlag(static_cast<QQuickItem::Flag>(flag), enabled);
-}
-
-bool QQuickItem_grabToImage_callback_targetSize(QQuickItem* self, QJSValue* callback, QSize* targetSize) {
-	return self->grabToImage(*callback, *targetSize);
 }
 
 QQuickItem* QQuickItem_nextItemInFocusChain_forward(QQuickItem* self, bool forward) {

@@ -16,6 +16,7 @@
 #ifndef SEAQT_ALIGNED_SIZEOF
 #define SEAQT_ALIGNED_SIZEOF 1
 #include <cstddef>
+#include <new>
 template<typename T>
 static constexpr std::size_t seaqt_aligned_sizeof() {
 	constexpr auto alignment = sizeof(std::max_align_t);
@@ -220,11 +221,6 @@ QJSValue* QJSEngine_importModule(QJSEngine* self, struct seaqt_string fileName) 
 	return new QJSValue(self->importModule(fileName_QString));
 }
 
-bool QJSEngine_registerModule(QJSEngine* self, struct seaqt_string moduleName, QJSValue* value) {
-	QString moduleName_QString = QString::fromUtf8(moduleName.data, moduleName.len);
-	return self->registerModule(moduleName_QString, *value);
-}
-
 QJSValue* QJSEngine_newObject(QJSEngine* self) {
 	return new QJSValue(self->newObject());
 }
@@ -263,10 +259,6 @@ int QJSEngine_objectOwnership(QObject* param1) {
 	return static_cast<int>(_ret);
 }
 
-void QJSEngine_installExtensions_extensions(QJSEngine* self, int extensions) {
-	self->installExtensions(static_cast<QJSEngine::Extensions>(extensions));
-}
-
 void QJSEngine_setInterrupted(QJSEngine* self, bool interrupted) {
 	self->setInterrupted(interrupted);
 }
@@ -282,10 +274,6 @@ void QJSEngine_throwError_message(QJSEngine* self, struct seaqt_string message) 
 
 void QJSEngine_throwError_errorType(QJSEngine* self, int errorType) {
 	self->throwError(static_cast<QJSValue::ErrorType>(errorType));
-}
-
-void QJSEngine_throwError_error(QJSEngine* self, QJSValue* error) {
-	self->throwError(*error);
 }
 
 bool QJSEngine_hasError(const QJSEngine* self) {
@@ -376,10 +364,6 @@ QJSValue* QJSEngine_newArray_length(QJSEngine* self, unsigned int length) {
 QJSValue* QJSEngine_newErrorObject_errorType_message(QJSEngine* self, int errorType, struct seaqt_string message) {
 	QString message_QString = QString::fromUtf8(message.data, message.len);
 	return new QJSValue(self->newErrorObject(static_cast<QJSValue::ErrorType>(errorType), message_QString));
-}
-
-void QJSEngine_installExtensions_extensions_object(QJSEngine* self, int extensions, QJSValue* object) {
-	self->installExtensions(static_cast<QJSEngine::Extensions>(extensions), *object);
 }
 
 void QJSEngine_throwError_errorType_message(QJSEngine* self, int errorType, struct seaqt_string message) {
