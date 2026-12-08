@@ -1,0 +1,40 @@
+#include <QByteArray>
+#include <QList>
+#include <QMetaMethod>
+#include <QMetaObject>
+#include <QObject>
+#include <QRemoteObjectDynamicReplica>
+#include <QRemoteObjectNode>
+#include <QRemoteObjectPendingCall>
+#include <QRemoteObjectReplica>
+#include <QString>
+#include <QByteArray>
+#include <cstring>
+#include <QVariant>
+#include <qremoteobjectdynamicreplica.h>
+#include "gen_qremoteobjectdynamicreplica.h"
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+
+#ifdef __cplusplus
+} /* extern C */
+#endif
+
+void QRemoteObjectDynamicReplica_virtbase(QRemoteObjectDynamicReplica* src, QRemoteObjectReplica** outptr_QRemoteObjectReplica) {
+	*outptr_QRemoteObjectReplica = static_cast<QRemoteObjectReplica*>(src);
+}
+
+QMetaObject* QRemoteObjectDynamicReplica_metaObject(const QRemoteObjectDynamicReplica* self) {
+	return (QMetaObject*) self->metaObject();
+}
+
+void* QRemoteObjectDynamicReplica_metacast(QRemoteObjectDynamicReplica* self, const char* name) {
+	return self->qt_metacast(name);
+}
+
+void QRemoteObjectDynamicReplica_delete(QRemoteObjectDynamicReplica* self) {
+	delete self;
+}
+
