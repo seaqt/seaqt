@@ -63,12 +63,19 @@ QRemoteObjectAbstractPersistedStore* QRemoteObjectAbstractPersistedStore_new2(QO
 void QRemoteObjectAbstractPersistedStore_virtbase(QRemoteObjectAbstractPersistedStore* src, QObject** outptr_QObject);
 QMetaObject* QRemoteObjectAbstractPersistedStore_metaObject(const QRemoteObjectAbstractPersistedStore* self);
 void* QRemoteObjectAbstractPersistedStore_metacast(QRemoteObjectAbstractPersistedStore* self, const char* param1);
+int QRemoteObjectAbstractPersistedStore_metacall(QRemoteObjectAbstractPersistedStore* self, int param1, int param2, void** param3);
 struct seaqt_string QRemoteObjectAbstractPersistedStore_tr(const char* s);
 void QRemoteObjectAbstractPersistedStore_saveProperties(QRemoteObjectAbstractPersistedStore* self, struct seaqt_string repName, struct seaqt_string repSig, struct seaqt_array /* of QVariant* */  values);
 struct seaqt_array /* of QVariant* */  QRemoteObjectAbstractPersistedStore_restoreProperties(QRemoteObjectAbstractPersistedStore* self, struct seaqt_string repName, struct seaqt_string repSig);
 struct seaqt_string QRemoteObjectAbstractPersistedStore_tr2(const char* s, const char* c);
 struct seaqt_string QRemoteObjectAbstractPersistedStore_tr3(const char* s, const char* c, int n);
 
+bool QRemoteObjectAbstractPersistedStore_override_virtual_metaObject(void* self, intptr_t slot);
+QMetaObject* QRemoteObjectAbstractPersistedStore_virtualbase_metaObject(const void* self);
+bool QRemoteObjectAbstractPersistedStore_override_virtual_metacast(void* self, intptr_t slot);
+void* QRemoteObjectAbstractPersistedStore_virtualbase_metacast(void* self, const char* param1);
+bool QRemoteObjectAbstractPersistedStore_override_virtual_metacall(void* self, intptr_t slot);
+int QRemoteObjectAbstractPersistedStore_virtualbase_metacall(void* self, int param1, int param2, void** param3);
 bool QRemoteObjectAbstractPersistedStore_override_virtual_saveProperties(void* self, intptr_t slot);
 void QRemoteObjectAbstractPersistedStore_virtualbase_saveProperties(void* self, struct seaqt_string repName, struct seaqt_string repSig, struct seaqt_array /* of QVariant* */  values);
 bool QRemoteObjectAbstractPersistedStore_override_virtual_restoreProperties(void* self, intptr_t slot);
@@ -93,6 +100,7 @@ int QRemoteObjectAbstractPersistedStore_protectedbase_senderSignalIndex(bool* _d
 int QRemoteObjectAbstractPersistedStore_protectedbase_receivers(bool* _dynamic_cast_ok, const void* self, const char* signal);
 bool QRemoteObjectAbstractPersistedStore_protectedbase_isSignalConnected(bool* _dynamic_cast_ok, const void* self, QMetaMethod* signal);
 
+const QMetaObject* QRemoteObjectAbstractPersistedStore_staticMetaObject();
 void QRemoteObjectAbstractPersistedStore_delete(QRemoteObjectAbstractPersistedStore* self);
 
 QRemoteObjectNode* QRemoteObjectNode_new();
@@ -102,6 +110,7 @@ QRemoteObjectNode* QRemoteObjectNode_new4(QUrl* registryAddress, QObject* parent
 void QRemoteObjectNode_virtbase(QRemoteObjectNode* src, QObject** outptr_QObject);
 QMetaObject* QRemoteObjectNode_metaObject(const QRemoteObjectNode* self);
 void* QRemoteObjectNode_metacast(QRemoteObjectNode* self, const char* param1);
+int QRemoteObjectNode_metacall(QRemoteObjectNode* self, int param1, int param2, void** param3);
 struct seaqt_string QRemoteObjectNode_tr(const char* s);
 bool QRemoteObjectNode_connectToNode(QRemoteObjectNode* self, QUrl* address);
 void QRemoteObjectNode_addClientSideConnection(QRemoteObjectNode* self, QIODevice* ioDevice);
@@ -132,6 +141,12 @@ QAbstractItemModelReplica* QRemoteObjectNode_acquireModel2(QRemoteObjectNode* se
 QAbstractItemModelReplica* QRemoteObjectNode_acquireModel3(QRemoteObjectNode* self, struct seaqt_string name, int action, struct seaqt_array /* of int */  rolesHint);
 bool QRemoteObjectNode_waitForRegistryWithTimeout(QRemoteObjectNode* self, int timeout);
 
+bool QRemoteObjectNode_override_virtual_metaObject(void* self, intptr_t slot);
+QMetaObject* QRemoteObjectNode_virtualbase_metaObject(const void* self);
+bool QRemoteObjectNode_override_virtual_metacast(void* self, intptr_t slot);
+void* QRemoteObjectNode_virtualbase_metacast(void* self, const char* param1);
+bool QRemoteObjectNode_override_virtual_metacall(void* self, intptr_t slot);
+int QRemoteObjectNode_virtualbase_metacall(void* self, int param1, int param2, void** param3);
 bool QRemoteObjectNode_override_virtual_setName(void* self, intptr_t slot);
 void QRemoteObjectNode_virtualbase_setName(void* self, struct seaqt_string name);
 bool QRemoteObjectNode_override_virtual_setRegistryUrl(void* self, intptr_t slot);
@@ -156,11 +171,13 @@ int QRemoteObjectNode_protectedbase_senderSignalIndex(bool* _dynamic_cast_ok, co
 int QRemoteObjectNode_protectedbase_receivers(bool* _dynamic_cast_ok, const void* self, const char* signal);
 bool QRemoteObjectNode_protectedbase_isSignalConnected(bool* _dynamic_cast_ok, const void* self, QMetaMethod* signal);
 
+const QMetaObject* QRemoteObjectNode_staticMetaObject();
 void QRemoteObjectNode_delete(QRemoteObjectNode* self);
 
 void QRemoteObjectHostBase_virtbase(QRemoteObjectHostBase* src, QRemoteObjectNode** outptr_QRemoteObjectNode);
 QMetaObject* QRemoteObjectHostBase_metaObject(const QRemoteObjectHostBase* self);
 void* QRemoteObjectHostBase_metacast(QRemoteObjectHostBase* self, const char* param1);
+int QRemoteObjectHostBase_metacall(QRemoteObjectHostBase* self, int param1, int param2, void** param3);
 struct seaqt_string QRemoteObjectHostBase_tr(const char* s);
 void QRemoteObjectHostBase_setName(QRemoteObjectHostBase* self, struct seaqt_string name);
 bool QRemoteObjectHostBase_enableRemoting(QRemoteObjectHostBase* self, QObject* object);
@@ -177,6 +194,7 @@ bool QRemoteObjectHostBase_enableRemoting3(QRemoteObjectHostBase* self, QObject*
 bool QRemoteObjectHostBase_enableRemoting4(QRemoteObjectHostBase* self, QAbstractItemModel* model, struct seaqt_string name, struct seaqt_array /* of int */  roles, QItemSelectionModel* selectionModel);
 bool QRemoteObjectHostBase_proxy2(QRemoteObjectHostBase* self, QUrl* registryUrl, QUrl* hostUrl);
 
+const QMetaObject* QRemoteObjectHostBase_staticMetaObject();
 void QRemoteObjectHostBase_delete(QRemoteObjectHostBase* self);
 
 QRemoteObjectHost* QRemoteObjectHost_new();
@@ -189,6 +207,7 @@ QRemoteObjectHost* QRemoteObjectHost_new7(QUrl* address, QUrl* registryAddress, 
 void QRemoteObjectHost_virtbase(QRemoteObjectHost* src, QRemoteObjectHostBase** outptr_QRemoteObjectHostBase);
 QMetaObject* QRemoteObjectHost_metaObject(const QRemoteObjectHost* self);
 void* QRemoteObjectHost_metacast(QRemoteObjectHost* self, const char* param1);
+int QRemoteObjectHost_metacall(QRemoteObjectHost* self, int param1, int param2, void** param3);
 struct seaqt_string QRemoteObjectHost_tr(const char* s);
 QUrl* QRemoteObjectHost_hostUrl(const QRemoteObjectHost* self);
 bool QRemoteObjectHost_setHostUrl(QRemoteObjectHost* self, QUrl* hostAddress, int allowedSchemas);
@@ -197,6 +216,12 @@ void QRemoteObjectHost_connect_hostUrlChanged(QRemoteObjectHost* self, intptr_t 
 struct seaqt_string QRemoteObjectHost_tr2(const char* s, const char* c);
 struct seaqt_string QRemoteObjectHost_tr3(const char* s, const char* c, int n);
 
+bool QRemoteObjectHost_override_virtual_metaObject(void* self, intptr_t slot);
+QMetaObject* QRemoteObjectHost_virtualbase_metaObject(const void* self);
+bool QRemoteObjectHost_override_virtual_metacast(void* self, intptr_t slot);
+void* QRemoteObjectHost_virtualbase_metacast(void* self, const char* param1);
+bool QRemoteObjectHost_override_virtual_metacall(void* self, intptr_t slot);
+int QRemoteObjectHost_virtualbase_metacall(void* self, int param1, int param2, void** param3);
 bool QRemoteObjectHost_override_virtual_hostUrl(void* self, intptr_t slot);
 QUrl* QRemoteObjectHost_virtualbase_hostUrl(const void* self);
 bool QRemoteObjectHost_override_virtual_setHostUrl(void* self, intptr_t slot);
@@ -225,6 +250,7 @@ int QRemoteObjectHost_protectedbase_senderSignalIndex(bool* _dynamic_cast_ok, co
 int QRemoteObjectHost_protectedbase_receivers(bool* _dynamic_cast_ok, const void* self, const char* signal);
 bool QRemoteObjectHost_protectedbase_isSignalConnected(bool* _dynamic_cast_ok, const void* self, QMetaMethod* signal);
 
+const QMetaObject* QRemoteObjectHost_staticMetaObject();
 void QRemoteObjectHost_delete(QRemoteObjectHost* self);
 
 QRemoteObjectRegistryHost* QRemoteObjectRegistryHost_new();
@@ -233,11 +259,18 @@ QRemoteObjectRegistryHost* QRemoteObjectRegistryHost_new3(QUrl* registryAddress,
 void QRemoteObjectRegistryHost_virtbase(QRemoteObjectRegistryHost* src, QRemoteObjectHostBase** outptr_QRemoteObjectHostBase);
 QMetaObject* QRemoteObjectRegistryHost_metaObject(const QRemoteObjectRegistryHost* self);
 void* QRemoteObjectRegistryHost_metacast(QRemoteObjectRegistryHost* self, const char* param1);
+int QRemoteObjectRegistryHost_metacall(QRemoteObjectRegistryHost* self, int param1, int param2, void** param3);
 struct seaqt_string QRemoteObjectRegistryHost_tr(const char* s);
 bool QRemoteObjectRegistryHost_setRegistryUrl(QRemoteObjectRegistryHost* self, QUrl* registryUrl);
 struct seaqt_string QRemoteObjectRegistryHost_tr2(const char* s, const char* c);
 struct seaqt_string QRemoteObjectRegistryHost_tr3(const char* s, const char* c, int n);
 
+bool QRemoteObjectRegistryHost_override_virtual_metaObject(void* self, intptr_t slot);
+QMetaObject* QRemoteObjectRegistryHost_virtualbase_metaObject(const void* self);
+bool QRemoteObjectRegistryHost_override_virtual_metacast(void* self, intptr_t slot);
+void* QRemoteObjectRegistryHost_virtualbase_metacast(void* self, const char* param1);
+bool QRemoteObjectRegistryHost_override_virtual_metacall(void* self, intptr_t slot);
+int QRemoteObjectRegistryHost_virtualbase_metacall(void* self, int param1, int param2, void** param3);
 bool QRemoteObjectRegistryHost_override_virtual_setRegistryUrl(void* self, intptr_t slot);
 bool QRemoteObjectRegistryHost_virtualbase_setRegistryUrl(void* self, QUrl* registryUrl);
 bool QRemoteObjectRegistryHost_override_virtual_setName(void* self, intptr_t slot);
@@ -266,6 +299,7 @@ int QRemoteObjectRegistryHost_protectedbase_senderSignalIndex(bool* _dynamic_cas
 int QRemoteObjectRegistryHost_protectedbase_receivers(bool* _dynamic_cast_ok, const void* self, const char* signal);
 bool QRemoteObjectRegistryHost_protectedbase_isSignalConnected(bool* _dynamic_cast_ok, const void* self, QMetaMethod* signal);
 
+const QMetaObject* QRemoteObjectRegistryHost_staticMetaObject();
 void QRemoteObjectRegistryHost_delete(QRemoteObjectRegistryHost* self);
 
 #ifdef __cplusplus

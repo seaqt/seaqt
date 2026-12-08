@@ -36,6 +36,10 @@ void* QRemoteObjectReplica_metacast(QRemoteObjectReplica* self, const char* para
 	return self->qt_metacast(param1);
 }
 
+int QRemoteObjectReplica_metacall(QRemoteObjectReplica* self, int param1, int param2, void** param3) {
+	return self->qt_metacall(static_cast<QMetaObject::Call>(param1), static_cast<int>(param2), param3);
+}
+
 struct seaqt_string QRemoteObjectReplica_tr(const char* s) {
 	QString _ret = QRemoteObjectReplica::tr(s);
 	// Convert QString from UTF-16 in C++ RAII memory to UTF-8 in manually-managed C memory
@@ -132,6 +136,7 @@ bool QRemoteObjectReplica_waitForSourceWithTimeout(QRemoteObjectReplica* self, i
 	return self->waitForSource(static_cast<int>(timeout));
 }
 
+const QMetaObject* QRemoteObjectReplica_staticMetaObject() { return &QRemoteObjectReplica::staticMetaObject; }
 void QRemoteObjectReplica_delete(QRemoteObjectReplica* self) {
 	delete self;
 }

@@ -26,6 +26,9 @@ extern "C" {
 
 void miqt_exec_callback_QtROIoDeviceBase_readyRead(intptr_t);
 void miqt_exec_callback_QtROIoDeviceBase_disconnected(intptr_t);
+QMetaObject* miqt_exec_callback_QtROIoDeviceBase_metaObject(const QtROIoDeviceBase*, intptr_t);
+void* miqt_exec_callback_QtROIoDeviceBase_metacast(QtROIoDeviceBase*, intptr_t, const char*);
+int miqt_exec_callback_QtROIoDeviceBase_metacall(QtROIoDeviceBase*, intptr_t, int, int, void**);
 void miqt_exec_callback_QtROIoDeviceBase_write(QtROIoDeviceBase*, intptr_t, struct seaqt_string);
 void miqt_exec_callback_QtROIoDeviceBase_write2(QtROIoDeviceBase*, intptr_t, struct seaqt_string, long long);
 bool miqt_exec_callback_QtROIoDeviceBase_isOpen(const QtROIoDeviceBase*, intptr_t);
@@ -41,6 +44,9 @@ void miqt_exec_callback_QtROIoDeviceBase_childEvent(QtROIoDeviceBase*, intptr_t,
 void miqt_exec_callback_QtROIoDeviceBase_customEvent(QtROIoDeviceBase*, intptr_t, QEvent*);
 void miqt_exec_callback_QtROIoDeviceBase_connectNotify(QtROIoDeviceBase*, intptr_t, QMetaMethod*);
 void miqt_exec_callback_QtROIoDeviceBase_disconnectNotify(QtROIoDeviceBase*, intptr_t, QMetaMethod*);
+QMetaObject* miqt_exec_callback_QtROServerIoDevice_metaObject(const QtROServerIoDevice*, intptr_t);
+void* miqt_exec_callback_QtROServerIoDevice_metacast(QtROServerIoDevice*, intptr_t, const char*);
+int miqt_exec_callback_QtROServerIoDevice_metacall(QtROServerIoDevice*, intptr_t, int, int, void**);
 struct seaqt_string miqt_exec_callback_QtROServerIoDevice_deviceType(const QtROServerIoDevice*, intptr_t);
 void miqt_exec_callback_QtROServerIoDevice_write(QtROServerIoDevice*, intptr_t, struct seaqt_string);
 bool miqt_exec_callback_QtROServerIoDevice_isOpen(const QtROServerIoDevice*, intptr_t);
@@ -56,6 +62,9 @@ void miqt_exec_callback_QtROServerIoDevice_customEvent(QtROServerIoDevice*, intp
 void miqt_exec_callback_QtROServerIoDevice_connectNotify(QtROServerIoDevice*, intptr_t, QMetaMethod*);
 void miqt_exec_callback_QtROServerIoDevice_disconnectNotify(QtROServerIoDevice*, intptr_t, QMetaMethod*);
 void miqt_exec_callback_QConnectionAbstractServer_newConnection(intptr_t);
+QMetaObject* miqt_exec_callback_QConnectionAbstractServer_metaObject(const QConnectionAbstractServer*, intptr_t);
+void* miqt_exec_callback_QConnectionAbstractServer_metacast(QConnectionAbstractServer*, intptr_t, const char*);
+int miqt_exec_callback_QConnectionAbstractServer_metacall(QConnectionAbstractServer*, intptr_t, int, int, void**);
 bool miqt_exec_callback_QConnectionAbstractServer_hasPendingConnections(const QConnectionAbstractServer*, intptr_t);
 QUrl* miqt_exec_callback_QConnectionAbstractServer_address(const QConnectionAbstractServer*, intptr_t);
 bool miqt_exec_callback_QConnectionAbstractServer_listen(QConnectionAbstractServer*, intptr_t, QUrl*);
@@ -70,6 +79,9 @@ void miqt_exec_callback_QConnectionAbstractServer_customEvent(QConnectionAbstrac
 void miqt_exec_callback_QConnectionAbstractServer_connectNotify(QConnectionAbstractServer*, intptr_t, QMetaMethod*);
 void miqt_exec_callback_QConnectionAbstractServer_disconnectNotify(QConnectionAbstractServer*, intptr_t, QMetaMethod*);
 void miqt_exec_callback_QtROClientIoDevice_shouldReconnect(intptr_t, QtROClientIoDevice*);
+QMetaObject* miqt_exec_callback_QtROClientIoDevice_metaObject(const QtROClientIoDevice*, intptr_t);
+void* miqt_exec_callback_QtROClientIoDevice_metacast(QtROClientIoDevice*, intptr_t, const char*);
+int miqt_exec_callback_QtROClientIoDevice_metacall(QtROClientIoDevice*, intptr_t, int, int, void**);
 void miqt_exec_callback_QtROClientIoDevice_connectToServer(QtROClientIoDevice*, intptr_t);
 void miqt_exec_callback_QtROClientIoDevice_doDisconnectFromServer(QtROClientIoDevice*, intptr_t);
 struct seaqt_string miqt_exec_callback_QtROClientIoDevice_deviceType(const QtROClientIoDevice*, intptr_t);
@@ -97,6 +109,56 @@ public:
 	VirtualQtROIoDeviceBase(QObject* parent): QtROIoDeviceBase(parent) {}
 
 	virtual ~VirtualQtROIoDeviceBase() override = default;
+
+	// cgo.Handle value for overwritten implementation
+	intptr_t handle__metaObject = 0;
+
+	// Subclass to allow providing a Go implementation
+	virtual const QMetaObject* metaObject() const override {
+		if (handle__metaObject == 0) {
+			return QtROIoDeviceBase::metaObject();
+		}
+
+		QMetaObject* callback_return_value = miqt_exec_callback_QtROIoDeviceBase_metaObject(this, handle__metaObject);
+		return callback_return_value;
+	}
+
+	friend QMetaObject* QtROIoDeviceBase_virtualbase_metaObject(const void* self);
+
+	// cgo.Handle value for overwritten implementation
+	intptr_t handle__metacast = 0;
+
+	// Subclass to allow providing a Go implementation
+	virtual void* qt_metacast(const char* param1) override {
+		if (handle__metacast == 0) {
+			return QtROIoDeviceBase::qt_metacast(param1);
+		}
+
+		const char* sigval1 = (const char*) param1;
+		void* callback_return_value = miqt_exec_callback_QtROIoDeviceBase_metacast(this, handle__metacast, sigval1);
+		return callback_return_value;
+	}
+
+	friend void* QtROIoDeviceBase_virtualbase_metacast(void* self, const char* param1);
+
+	// cgo.Handle value for overwritten implementation
+	intptr_t handle__metacall = 0;
+
+	// Subclass to allow providing a Go implementation
+	virtual int qt_metacall(QMetaObject::Call param1, int param2, void** param3) override {
+		if (handle__metacall == 0) {
+			return QtROIoDeviceBase::qt_metacall(param1, param2, param3);
+		}
+
+		QMetaObject::Call param1_ret = param1;
+		int sigval1 = static_cast<int>(param1_ret);
+		int sigval2 = param2;
+		void** sigval3 = param3;
+		int callback_return_value = miqt_exec_callback_QtROIoDeviceBase_metacall(this, handle__metacall, sigval1, sigval2, sigval3);
+		return static_cast<int>(callback_return_value);
+	}
+
+	friend int QtROIoDeviceBase_virtualbase_metacall(void* self, int param1, int param2, void** param3);
 
 	// cgo.Handle value for overwritten implementation
 	intptr_t handle__write = 0;
@@ -380,6 +442,10 @@ void* QtROIoDeviceBase_metacast(QtROIoDeviceBase* self, const char* param1) {
 	return self->qt_metacast(param1);
 }
 
+int QtROIoDeviceBase_metacall(QtROIoDeviceBase* self, int param1, int param2, void** param3) {
+	return self->qt_metacall(static_cast<QMetaObject::Call>(param1), static_cast<int>(param2), param3);
+}
+
 struct seaqt_string QtROIoDeviceBase_tr(const char* s) {
 	QString _ret = QtROIoDeviceBase::tr(s);
 	// Convert QString from UTF-16 in C++ RAII memory to UTF-8 in manually-managed C memory
@@ -503,6 +569,49 @@ struct seaqt_string QtROIoDeviceBase_tr3(const char* s, const char* c, int n) {
 	_ms.data = static_cast<char*>(malloc(_ms.len));
 	memcpy(_ms.data, _b.data(), _ms.len);
 	return _ms;
+}
+
+const QMetaObject* QtROIoDeviceBase_staticMetaObject() { return &QtROIoDeviceBase::staticMetaObject; }
+bool QtROIoDeviceBase_override_virtual_metaObject(void* self, intptr_t slot) {
+	VirtualQtROIoDeviceBase* self_cast = dynamic_cast<VirtualQtROIoDeviceBase*>( (QtROIoDeviceBase*)(self) );
+	if (self_cast == nullptr) {
+		return false;
+	}
+
+	self_cast->handle__metaObject = slot;
+	return true;
+}
+
+QMetaObject* QtROIoDeviceBase_virtualbase_metaObject(const void* self) {
+	return (QMetaObject*) static_cast<const VirtualQtROIoDeviceBase*>(self)->QtROIoDeviceBase::metaObject();
+}
+
+bool QtROIoDeviceBase_override_virtual_metacast(void* self, intptr_t slot) {
+	VirtualQtROIoDeviceBase* self_cast = dynamic_cast<VirtualQtROIoDeviceBase*>( (QtROIoDeviceBase*)(self) );
+	if (self_cast == nullptr) {
+		return false;
+	}
+
+	self_cast->handle__metacast = slot;
+	return true;
+}
+
+void* QtROIoDeviceBase_virtualbase_metacast(void* self, const char* param1) {
+	return static_cast<VirtualQtROIoDeviceBase*>(self)->QtROIoDeviceBase::qt_metacast(param1);
+}
+
+bool QtROIoDeviceBase_override_virtual_metacall(void* self, intptr_t slot) {
+	VirtualQtROIoDeviceBase* self_cast = dynamic_cast<VirtualQtROIoDeviceBase*>( (QtROIoDeviceBase*)(self) );
+	if (self_cast == nullptr) {
+		return false;
+	}
+
+	self_cast->handle__metacall = slot;
+	return true;
+}
+
+int QtROIoDeviceBase_virtualbase_metacall(void* self, int param1, int param2, void** param3) {
+	return static_cast<VirtualQtROIoDeviceBase*>(self)->QtROIoDeviceBase::qt_metacall(static_cast<QMetaObject::Call>(param1), static_cast<int>(param2), param3);
 }
 
 bool QtROIoDeviceBase_override_virtual_write(void* self, intptr_t slot) {
@@ -761,6 +870,56 @@ public:
 	VirtualQtROServerIoDevice(QObject* parent): QtROServerIoDevice(parent) {}
 
 	virtual ~VirtualQtROServerIoDevice() override = default;
+
+	// cgo.Handle value for overwritten implementation
+	intptr_t handle__metaObject = 0;
+
+	// Subclass to allow providing a Go implementation
+	virtual const QMetaObject* metaObject() const override {
+		if (handle__metaObject == 0) {
+			return QtROServerIoDevice::metaObject();
+		}
+
+		QMetaObject* callback_return_value = miqt_exec_callback_QtROServerIoDevice_metaObject(this, handle__metaObject);
+		return callback_return_value;
+	}
+
+	friend QMetaObject* QtROServerIoDevice_virtualbase_metaObject(const void* self);
+
+	// cgo.Handle value for overwritten implementation
+	intptr_t handle__metacast = 0;
+
+	// Subclass to allow providing a Go implementation
+	virtual void* qt_metacast(const char* param1) override {
+		if (handle__metacast == 0) {
+			return QtROServerIoDevice::qt_metacast(param1);
+		}
+
+		const char* sigval1 = (const char*) param1;
+		void* callback_return_value = miqt_exec_callback_QtROServerIoDevice_metacast(this, handle__metacast, sigval1);
+		return callback_return_value;
+	}
+
+	friend void* QtROServerIoDevice_virtualbase_metacast(void* self, const char* param1);
+
+	// cgo.Handle value for overwritten implementation
+	intptr_t handle__metacall = 0;
+
+	// Subclass to allow providing a Go implementation
+	virtual int qt_metacall(QMetaObject::Call param1, int param2, void** param3) override {
+		if (handle__metacall == 0) {
+			return QtROServerIoDevice::qt_metacall(param1, param2, param3);
+		}
+
+		QMetaObject::Call param1_ret = param1;
+		int sigval1 = static_cast<int>(param1_ret);
+		int sigval2 = param2;
+		void** sigval3 = param3;
+		int callback_return_value = miqt_exec_callback_QtROServerIoDevice_metacall(this, handle__metacall, sigval1, sigval2, sigval3);
+		return static_cast<int>(callback_return_value);
+	}
+
+	friend int QtROServerIoDevice_virtualbase_metacall(void* self, int param1, int param2, void** param3);
 
 	// cgo.Handle value for overwritten implementation
 	intptr_t handle__deviceType = 0;
@@ -1022,6 +1181,10 @@ void* QtROServerIoDevice_metacast(QtROServerIoDevice* self, const char* param1) 
 	return self->qt_metacast(param1);
 }
 
+int QtROServerIoDevice_metacall(QtROServerIoDevice* self, int param1, int param2, void** param3) {
+	return self->qt_metacall(static_cast<QMetaObject::Call>(param1), static_cast<int>(param2), param3);
+}
+
 struct seaqt_string QtROServerIoDevice_tr(const char* s) {
 	QString _ret = QtROServerIoDevice::tr(s);
 	// Convert QString from UTF-16 in C++ RAII memory to UTF-8 in manually-managed C memory
@@ -1053,6 +1216,49 @@ struct seaqt_string QtROServerIoDevice_tr3(const char* s, const char* c, int n) 
 	_ms.data = static_cast<char*>(malloc(_ms.len));
 	memcpy(_ms.data, _b.data(), _ms.len);
 	return _ms;
+}
+
+const QMetaObject* QtROServerIoDevice_staticMetaObject() { return &QtROServerIoDevice::staticMetaObject; }
+bool QtROServerIoDevice_override_virtual_metaObject(void* self, intptr_t slot) {
+	VirtualQtROServerIoDevice* self_cast = dynamic_cast<VirtualQtROServerIoDevice*>( (QtROServerIoDevice*)(self) );
+	if (self_cast == nullptr) {
+		return false;
+	}
+
+	self_cast->handle__metaObject = slot;
+	return true;
+}
+
+QMetaObject* QtROServerIoDevice_virtualbase_metaObject(const void* self) {
+	return (QMetaObject*) static_cast<const VirtualQtROServerIoDevice*>(self)->QtROServerIoDevice::metaObject();
+}
+
+bool QtROServerIoDevice_override_virtual_metacast(void* self, intptr_t slot) {
+	VirtualQtROServerIoDevice* self_cast = dynamic_cast<VirtualQtROServerIoDevice*>( (QtROServerIoDevice*)(self) );
+	if (self_cast == nullptr) {
+		return false;
+	}
+
+	self_cast->handle__metacast = slot;
+	return true;
+}
+
+void* QtROServerIoDevice_virtualbase_metacast(void* self, const char* param1) {
+	return static_cast<VirtualQtROServerIoDevice*>(self)->QtROServerIoDevice::qt_metacast(param1);
+}
+
+bool QtROServerIoDevice_override_virtual_metacall(void* self, intptr_t slot) {
+	VirtualQtROServerIoDevice* self_cast = dynamic_cast<VirtualQtROServerIoDevice*>( (QtROServerIoDevice*)(self) );
+	if (self_cast == nullptr) {
+		return false;
+	}
+
+	self_cast->handle__metacall = slot;
+	return true;
+}
+
+int QtROServerIoDevice_virtualbase_metacall(void* self, int param1, int param2, void** param3) {
+	return static_cast<VirtualQtROServerIoDevice*>(self)->QtROServerIoDevice::qt_metacall(static_cast<QMetaObject::Call>(param1), static_cast<int>(param2), param3);
 }
 
 bool QtROServerIoDevice_override_virtual_deviceType(void* self, intptr_t slot) {
@@ -1309,6 +1515,56 @@ public:
 	virtual ~VirtualQConnectionAbstractServer() override = default;
 
 	// cgo.Handle value for overwritten implementation
+	intptr_t handle__metaObject = 0;
+
+	// Subclass to allow providing a Go implementation
+	virtual const QMetaObject* metaObject() const override {
+		if (handle__metaObject == 0) {
+			return QConnectionAbstractServer::metaObject();
+		}
+
+		QMetaObject* callback_return_value = miqt_exec_callback_QConnectionAbstractServer_metaObject(this, handle__metaObject);
+		return callback_return_value;
+	}
+
+	friend QMetaObject* QConnectionAbstractServer_virtualbase_metaObject(const void* self);
+
+	// cgo.Handle value for overwritten implementation
+	intptr_t handle__metacast = 0;
+
+	// Subclass to allow providing a Go implementation
+	virtual void* qt_metacast(const char* param1) override {
+		if (handle__metacast == 0) {
+			return QConnectionAbstractServer::qt_metacast(param1);
+		}
+
+		const char* sigval1 = (const char*) param1;
+		void* callback_return_value = miqt_exec_callback_QConnectionAbstractServer_metacast(this, handle__metacast, sigval1);
+		return callback_return_value;
+	}
+
+	friend void* QConnectionAbstractServer_virtualbase_metacast(void* self, const char* param1);
+
+	// cgo.Handle value for overwritten implementation
+	intptr_t handle__metacall = 0;
+
+	// Subclass to allow providing a Go implementation
+	virtual int qt_metacall(QMetaObject::Call param1, int param2, void** param3) override {
+		if (handle__metacall == 0) {
+			return QConnectionAbstractServer::qt_metacall(param1, param2, param3);
+		}
+
+		QMetaObject::Call param1_ret = param1;
+		int sigval1 = static_cast<int>(param1_ret);
+		int sigval2 = param2;
+		void** sigval3 = param3;
+		int callback_return_value = miqt_exec_callback_QConnectionAbstractServer_metacall(this, handle__metacall, sigval1, sigval2, sigval3);
+		return static_cast<int>(callback_return_value);
+	}
+
+	friend int QConnectionAbstractServer_virtualbase_metacall(void* self, int param1, int param2, void** param3);
+
+	// cgo.Handle value for overwritten implementation
 	intptr_t handle__hasPendingConnections = 0;
 
 	// Subclass to allow providing a Go implementation
@@ -1538,6 +1794,10 @@ void* QConnectionAbstractServer_metacast(QConnectionAbstractServer* self, const 
 	return self->qt_metacast(param1);
 }
 
+int QConnectionAbstractServer_metacall(QConnectionAbstractServer* self, int param1, int param2, void** param3) {
+	return self->qt_metacall(static_cast<QMetaObject::Call>(param1), static_cast<int>(param2), param3);
+}
+
 struct seaqt_string QConnectionAbstractServer_tr(const char* s) {
 	QString _ret = QConnectionAbstractServer::tr(s);
 	// Convert QString from UTF-16 in C++ RAII memory to UTF-8 in manually-managed C memory
@@ -1604,6 +1864,49 @@ struct seaqt_string QConnectionAbstractServer_tr3(const char* s, const char* c, 
 	_ms.data = static_cast<char*>(malloc(_ms.len));
 	memcpy(_ms.data, _b.data(), _ms.len);
 	return _ms;
+}
+
+const QMetaObject* QConnectionAbstractServer_staticMetaObject() { return &QConnectionAbstractServer::staticMetaObject; }
+bool QConnectionAbstractServer_override_virtual_metaObject(void* self, intptr_t slot) {
+	VirtualQConnectionAbstractServer* self_cast = dynamic_cast<VirtualQConnectionAbstractServer*>( (QConnectionAbstractServer*)(self) );
+	if (self_cast == nullptr) {
+		return false;
+	}
+
+	self_cast->handle__metaObject = slot;
+	return true;
+}
+
+QMetaObject* QConnectionAbstractServer_virtualbase_metaObject(const void* self) {
+	return (QMetaObject*) static_cast<const VirtualQConnectionAbstractServer*>(self)->QConnectionAbstractServer::metaObject();
+}
+
+bool QConnectionAbstractServer_override_virtual_metacast(void* self, intptr_t slot) {
+	VirtualQConnectionAbstractServer* self_cast = dynamic_cast<VirtualQConnectionAbstractServer*>( (QConnectionAbstractServer*)(self) );
+	if (self_cast == nullptr) {
+		return false;
+	}
+
+	self_cast->handle__metacast = slot;
+	return true;
+}
+
+void* QConnectionAbstractServer_virtualbase_metacast(void* self, const char* param1) {
+	return static_cast<VirtualQConnectionAbstractServer*>(self)->QConnectionAbstractServer::qt_metacast(param1);
+}
+
+bool QConnectionAbstractServer_override_virtual_metacall(void* self, intptr_t slot) {
+	VirtualQConnectionAbstractServer* self_cast = dynamic_cast<VirtualQConnectionAbstractServer*>( (QConnectionAbstractServer*)(self) );
+	if (self_cast == nullptr) {
+		return false;
+	}
+
+	self_cast->handle__metacall = slot;
+	return true;
+}
+
+int QConnectionAbstractServer_virtualbase_metacall(void* self, int param1, int param2, void** param3) {
+	return static_cast<VirtualQConnectionAbstractServer*>(self)->QConnectionAbstractServer::qt_metacall(static_cast<QMetaObject::Call>(param1), static_cast<int>(param2), param3);
 }
 
 bool QConnectionAbstractServer_override_virtual_hasPendingConnections(void* self, intptr_t slot) {
@@ -1819,6 +2122,56 @@ public:
 	VirtualQtROClientIoDevice(QObject* parent): QtROClientIoDevice(parent) {}
 
 	virtual ~VirtualQtROClientIoDevice() override = default;
+
+	// cgo.Handle value for overwritten implementation
+	intptr_t handle__metaObject = 0;
+
+	// Subclass to allow providing a Go implementation
+	virtual const QMetaObject* metaObject() const override {
+		if (handle__metaObject == 0) {
+			return QtROClientIoDevice::metaObject();
+		}
+
+		QMetaObject* callback_return_value = miqt_exec_callback_QtROClientIoDevice_metaObject(this, handle__metaObject);
+		return callback_return_value;
+	}
+
+	friend QMetaObject* QtROClientIoDevice_virtualbase_metaObject(const void* self);
+
+	// cgo.Handle value for overwritten implementation
+	intptr_t handle__metacast = 0;
+
+	// Subclass to allow providing a Go implementation
+	virtual void* qt_metacast(const char* param1) override {
+		if (handle__metacast == 0) {
+			return QtROClientIoDevice::qt_metacast(param1);
+		}
+
+		const char* sigval1 = (const char*) param1;
+		void* callback_return_value = miqt_exec_callback_QtROClientIoDevice_metacast(this, handle__metacast, sigval1);
+		return callback_return_value;
+	}
+
+	friend void* QtROClientIoDevice_virtualbase_metacast(void* self, const char* param1);
+
+	// cgo.Handle value for overwritten implementation
+	intptr_t handle__metacall = 0;
+
+	// Subclass to allow providing a Go implementation
+	virtual int qt_metacall(QMetaObject::Call param1, int param2, void** param3) override {
+		if (handle__metacall == 0) {
+			return QtROClientIoDevice::qt_metacall(param1, param2, param3);
+		}
+
+		QMetaObject::Call param1_ret = param1;
+		int sigval1 = static_cast<int>(param1_ret);
+		int sigval2 = param2;
+		void** sigval3 = param3;
+		int callback_return_value = miqt_exec_callback_QtROClientIoDevice_metacall(this, handle__metacall, sigval1, sigval2, sigval3);
+		return static_cast<int>(callback_return_value);
+	}
+
+	friend int QtROClientIoDevice_virtualbase_metacall(void* self, int param1, int param2, void** param3);
 
 	// cgo.Handle value for overwritten implementation
 	intptr_t handle__connectToServer = 0;
@@ -2107,6 +2460,10 @@ void* QtROClientIoDevice_metacast(QtROClientIoDevice* self, const char* param1) 
 	return self->qt_metacast(param1);
 }
 
+int QtROClientIoDevice_metacall(QtROClientIoDevice* self, int param1, int param2, void** param3) {
+	return self->qt_metacall(static_cast<QMetaObject::Call>(param1), static_cast<int>(param2), param3);
+}
+
 struct seaqt_string QtROClientIoDevice_tr(const char* s) {
 	QString _ret = QtROClientIoDevice::tr(s);
 	// Convert QString from UTF-16 in C++ RAII memory to UTF-8 in manually-managed C memory
@@ -2161,6 +2518,49 @@ struct seaqt_string QtROClientIoDevice_tr3(const char* s, const char* c, int n) 
 	_ms.data = static_cast<char*>(malloc(_ms.len));
 	memcpy(_ms.data, _b.data(), _ms.len);
 	return _ms;
+}
+
+const QMetaObject* QtROClientIoDevice_staticMetaObject() { return &QtROClientIoDevice::staticMetaObject; }
+bool QtROClientIoDevice_override_virtual_metaObject(void* self, intptr_t slot) {
+	VirtualQtROClientIoDevice* self_cast = dynamic_cast<VirtualQtROClientIoDevice*>( (QtROClientIoDevice*)(self) );
+	if (self_cast == nullptr) {
+		return false;
+	}
+
+	self_cast->handle__metaObject = slot;
+	return true;
+}
+
+QMetaObject* QtROClientIoDevice_virtualbase_metaObject(const void* self) {
+	return (QMetaObject*) static_cast<const VirtualQtROClientIoDevice*>(self)->QtROClientIoDevice::metaObject();
+}
+
+bool QtROClientIoDevice_override_virtual_metacast(void* self, intptr_t slot) {
+	VirtualQtROClientIoDevice* self_cast = dynamic_cast<VirtualQtROClientIoDevice*>( (QtROClientIoDevice*)(self) );
+	if (self_cast == nullptr) {
+		return false;
+	}
+
+	self_cast->handle__metacast = slot;
+	return true;
+}
+
+void* QtROClientIoDevice_virtualbase_metacast(void* self, const char* param1) {
+	return static_cast<VirtualQtROClientIoDevice*>(self)->QtROClientIoDevice::qt_metacast(param1);
+}
+
+bool QtROClientIoDevice_override_virtual_metacall(void* self, intptr_t slot) {
+	VirtualQtROClientIoDevice* self_cast = dynamic_cast<VirtualQtROClientIoDevice*>( (QtROClientIoDevice*)(self) );
+	if (self_cast == nullptr) {
+		return false;
+	}
+
+	self_cast->handle__metacall = slot;
+	return true;
+}
+
+int QtROClientIoDevice_virtualbase_metacall(void* self, int param1, int param2, void** param3) {
+	return static_cast<VirtualQtROClientIoDevice*>(self)->QtROClientIoDevice::qt_metacall(static_cast<QMetaObject::Call>(param1), static_cast<int>(param2), param3);
 }
 
 bool QtROClientIoDevice_override_virtual_connectToServer(void* self, intptr_t slot) {

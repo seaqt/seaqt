@@ -51,6 +51,7 @@ QtROIoDeviceBase* QtROIoDeviceBase_new2(QObject* parent);
 void QtROIoDeviceBase_virtbase(QtROIoDeviceBase* src, QObject** outptr_QObject);
 QMetaObject* QtROIoDeviceBase_metaObject(const QtROIoDeviceBase* self);
 void* QtROIoDeviceBase_metacast(QtROIoDeviceBase* self, const char* param1);
+int QtROIoDeviceBase_metacall(QtROIoDeviceBase* self, int param1, int param2, void** param3);
 struct seaqt_string QtROIoDeviceBase_tr(const char* s);
 bool QtROIoDeviceBase_read(QtROIoDeviceBase* self, int* param1, struct seaqt_string param2);
 void QtROIoDeviceBase_write(QtROIoDeviceBase* self, struct seaqt_string data);
@@ -73,6 +74,12 @@ void QtROIoDeviceBase_doClose(QtROIoDeviceBase* self);
 struct seaqt_string QtROIoDeviceBase_tr2(const char* s, const char* c);
 struct seaqt_string QtROIoDeviceBase_tr3(const char* s, const char* c, int n);
 
+bool QtROIoDeviceBase_override_virtual_metaObject(void* self, intptr_t slot);
+QMetaObject* QtROIoDeviceBase_virtualbase_metaObject(const void* self);
+bool QtROIoDeviceBase_override_virtual_metacast(void* self, intptr_t slot);
+void* QtROIoDeviceBase_virtualbase_metacast(void* self, const char* param1);
+bool QtROIoDeviceBase_override_virtual_metacall(void* self, intptr_t slot);
+int QtROIoDeviceBase_virtualbase_metacall(void* self, int param1, int param2, void** param3);
 bool QtROIoDeviceBase_override_virtual_write(void* self, intptr_t slot);
 void QtROIoDeviceBase_virtualbase_write(void* self, struct seaqt_string data);
 bool QtROIoDeviceBase_override_virtual_write2(void* self, intptr_t slot);
@@ -109,6 +116,7 @@ int QtROIoDeviceBase_protectedbase_senderSignalIndex(bool* _dynamic_cast_ok, con
 int QtROIoDeviceBase_protectedbase_receivers(bool* _dynamic_cast_ok, const void* self, const char* signal);
 bool QtROIoDeviceBase_protectedbase_isSignalConnected(bool* _dynamic_cast_ok, const void* self, QMetaMethod* signal);
 
+const QMetaObject* QtROIoDeviceBase_staticMetaObject();
 void QtROIoDeviceBase_delete(QtROIoDeviceBase* self);
 
 QtROServerIoDevice* QtROServerIoDevice_new();
@@ -116,11 +124,18 @@ QtROServerIoDevice* QtROServerIoDevice_new2(QObject* parent);
 void QtROServerIoDevice_virtbase(QtROServerIoDevice* src, QtROIoDeviceBase** outptr_QtROIoDeviceBase);
 QMetaObject* QtROServerIoDevice_metaObject(const QtROServerIoDevice* self);
 void* QtROServerIoDevice_metacast(QtROServerIoDevice* self, const char* param1);
+int QtROServerIoDevice_metacall(QtROServerIoDevice* self, int param1, int param2, void** param3);
 struct seaqt_string QtROServerIoDevice_tr(const char* s);
 struct seaqt_string QtROServerIoDevice_deviceType(const QtROServerIoDevice* self);
 struct seaqt_string QtROServerIoDevice_tr2(const char* s, const char* c);
 struct seaqt_string QtROServerIoDevice_tr3(const char* s, const char* c, int n);
 
+bool QtROServerIoDevice_override_virtual_metaObject(void* self, intptr_t slot);
+QMetaObject* QtROServerIoDevice_virtualbase_metaObject(const void* self);
+bool QtROServerIoDevice_override_virtual_metacast(void* self, intptr_t slot);
+void* QtROServerIoDevice_virtualbase_metacast(void* self, const char* param1);
+bool QtROServerIoDevice_override_virtual_metacall(void* self, intptr_t slot);
+int QtROServerIoDevice_virtualbase_metacall(void* self, int param1, int param2, void** param3);
 bool QtROServerIoDevice_override_virtual_deviceType(void* self, intptr_t slot);
 struct seaqt_string QtROServerIoDevice_virtualbase_deviceType(const void* self);
 bool QtROServerIoDevice_override_virtual_write(void* self, intptr_t slot);
@@ -155,6 +170,7 @@ int QtROServerIoDevice_protectedbase_senderSignalIndex(bool* _dynamic_cast_ok, c
 int QtROServerIoDevice_protectedbase_receivers(bool* _dynamic_cast_ok, const void* self, const char* signal);
 bool QtROServerIoDevice_protectedbase_isSignalConnected(bool* _dynamic_cast_ok, const void* self, QMetaMethod* signal);
 
+const QMetaObject* QtROServerIoDevice_staticMetaObject();
 void QtROServerIoDevice_delete(QtROServerIoDevice* self);
 
 QConnectionAbstractServer* QConnectionAbstractServer_new();
@@ -162,6 +178,7 @@ QConnectionAbstractServer* QConnectionAbstractServer_new2(QObject* parent);
 void QConnectionAbstractServer_virtbase(QConnectionAbstractServer* src, QObject** outptr_QObject);
 QMetaObject* QConnectionAbstractServer_metaObject(const QConnectionAbstractServer* self);
 void* QConnectionAbstractServer_metacast(QConnectionAbstractServer* self, const char* param1);
+int QConnectionAbstractServer_metacall(QConnectionAbstractServer* self, int param1, int param2, void** param3);
 struct seaqt_string QConnectionAbstractServer_tr(const char* s);
 bool QConnectionAbstractServer_hasPendingConnections(const QConnectionAbstractServer* self);
 QtROServerIoDevice* QConnectionAbstractServer_nextPendingConnection(QConnectionAbstractServer* self);
@@ -175,6 +192,12 @@ void QConnectionAbstractServer_connect_newConnection(QConnectionAbstractServer* 
 struct seaqt_string QConnectionAbstractServer_tr2(const char* s, const char* c);
 struct seaqt_string QConnectionAbstractServer_tr3(const char* s, const char* c, int n);
 
+bool QConnectionAbstractServer_override_virtual_metaObject(void* self, intptr_t slot);
+QMetaObject* QConnectionAbstractServer_virtualbase_metaObject(const void* self);
+bool QConnectionAbstractServer_override_virtual_metacast(void* self, intptr_t slot);
+void* QConnectionAbstractServer_virtualbase_metacast(void* self, const char* param1);
+bool QConnectionAbstractServer_override_virtual_metacall(void* self, intptr_t slot);
+int QConnectionAbstractServer_virtualbase_metacall(void* self, int param1, int param2, void** param3);
 bool QConnectionAbstractServer_override_virtual_hasPendingConnections(void* self, intptr_t slot);
 bool QConnectionAbstractServer_virtualbase_hasPendingConnections(const void* self);
 bool QConnectionAbstractServer_override_virtual_address(void* self, intptr_t slot);
@@ -207,6 +230,7 @@ int QConnectionAbstractServer_protectedbase_senderSignalIndex(bool* _dynamic_cas
 int QConnectionAbstractServer_protectedbase_receivers(bool* _dynamic_cast_ok, const void* self, const char* signal);
 bool QConnectionAbstractServer_protectedbase_isSignalConnected(bool* _dynamic_cast_ok, const void* self, QMetaMethod* signal);
 
+const QMetaObject* QConnectionAbstractServer_staticMetaObject();
 void QConnectionAbstractServer_delete(QConnectionAbstractServer* self);
 
 QtROClientIoDevice* QtROClientIoDevice_new();
@@ -214,6 +238,7 @@ QtROClientIoDevice* QtROClientIoDevice_new2(QObject* parent);
 void QtROClientIoDevice_virtbase(QtROClientIoDevice* src, QtROIoDeviceBase** outptr_QtROIoDeviceBase);
 QMetaObject* QtROClientIoDevice_metaObject(const QtROClientIoDevice* self);
 void* QtROClientIoDevice_metacast(QtROClientIoDevice* self, const char* param1);
+int QtROClientIoDevice_metacall(QtROClientIoDevice* self, int param1, int param2, void** param3);
 struct seaqt_string QtROClientIoDevice_tr(const char* s);
 void QtROClientIoDevice_disconnectFromServer(QtROClientIoDevice* self);
 void QtROClientIoDevice_connectToServer(QtROClientIoDevice* self);
@@ -225,6 +250,12 @@ struct seaqt_string QtROClientIoDevice_deviceType(const QtROClientIoDevice* self
 struct seaqt_string QtROClientIoDevice_tr2(const char* s, const char* c);
 struct seaqt_string QtROClientIoDevice_tr3(const char* s, const char* c, int n);
 
+bool QtROClientIoDevice_override_virtual_metaObject(void* self, intptr_t slot);
+QMetaObject* QtROClientIoDevice_virtualbase_metaObject(const void* self);
+bool QtROClientIoDevice_override_virtual_metacast(void* self, intptr_t slot);
+void* QtROClientIoDevice_virtualbase_metacast(void* self, const char* param1);
+bool QtROClientIoDevice_override_virtual_metacall(void* self, intptr_t slot);
+int QtROClientIoDevice_virtualbase_metacall(void* self, int param1, int param2, void** param3);
 bool QtROClientIoDevice_override_virtual_connectToServer(void* self, intptr_t slot);
 void QtROClientIoDevice_virtualbase_connectToServer(void* self);
 bool QtROClientIoDevice_override_virtual_doDisconnectFromServer(void* self, intptr_t slot);
@@ -264,6 +295,7 @@ int QtROClientIoDevice_protectedbase_senderSignalIndex(bool* _dynamic_cast_ok, c
 int QtROClientIoDevice_protectedbase_receivers(bool* _dynamic_cast_ok, const void* self, const char* signal);
 bool QtROClientIoDevice_protectedbase_isSignalConnected(bool* _dynamic_cast_ok, const void* self, QMetaMethod* signal);
 
+const QMetaObject* QtROClientIoDevice_staticMetaObject();
 void QtROClientIoDevice_delete(QtROClientIoDevice* self);
 
 QtROServerFactory* QtROServerFactory_new(QtROServerFactory* param1);

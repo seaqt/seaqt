@@ -41,6 +41,7 @@ typedef struct QVariant QVariant;
 void QAbstractItemModelReplica_virtbase(QAbstractItemModelReplica* src, QAbstractItemModel** outptr_QAbstractItemModel);
 QMetaObject* QAbstractItemModelReplica_metaObject(const QAbstractItemModelReplica* self);
 void* QAbstractItemModelReplica_metacast(QAbstractItemModelReplica* self, const char* param1);
+int QAbstractItemModelReplica_metacall(QAbstractItemModelReplica* self, int param1, int param2, void** param3);
 struct seaqt_string QAbstractItemModelReplica_tr(const char* s);
 QItemSelectionModel* QAbstractItemModelReplica_selectionModel(const QAbstractItemModelReplica* self);
 QVariant* QAbstractItemModelReplica_data(const QAbstractItemModelReplica* self, QModelIndex* index);
@@ -65,6 +66,7 @@ struct seaqt_string QAbstractItemModelReplica_tr2(const char* s, const char* c);
 struct seaqt_string QAbstractItemModelReplica_tr3(const char* s, const char* c, int n);
 QVariant* QAbstractItemModelReplica_data2(const QAbstractItemModelReplica* self, QModelIndex* index, int role);
 
+const QMetaObject* QAbstractItemModelReplica_staticMetaObject();
 void QAbstractItemModelReplica_delete(QAbstractItemModelReplica* self);
 
 #ifdef __cplusplus

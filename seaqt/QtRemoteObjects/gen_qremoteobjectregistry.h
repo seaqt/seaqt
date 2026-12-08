@@ -39,6 +39,7 @@ typedef struct QVariant QVariant;
 void QRemoteObjectRegistry_virtbase(QRemoteObjectRegistry* src, QRemoteObjectReplica** outptr_QRemoteObjectReplica);
 QMetaObject* QRemoteObjectRegistry_metaObject(const QRemoteObjectRegistry* self);
 void* QRemoteObjectRegistry_metacast(QRemoteObjectRegistry* self, const char* param1);
+int QRemoteObjectRegistry_metacall(QRemoteObjectRegistry* self, int param1, int param2, void** param3);
 struct seaqt_string QRemoteObjectRegistry_tr(const char* s);
 void QRemoteObjectRegistry_registerMetatypes();
 struct seaqt_map /* of struct seaqt_string to QRemoteObjectSourceLocationInfo* */  QRemoteObjectRegistry_sourceLocations(const QRemoteObjectRegistry* self);
@@ -49,6 +50,7 @@ void QRemoteObjectRegistry_connect_remoteObjectRemoved(QRemoteObjectRegistry* se
 struct seaqt_string QRemoteObjectRegistry_tr2(const char* s, const char* c);
 struct seaqt_string QRemoteObjectRegistry_tr3(const char* s, const char* c, int n);
 
+const QMetaObject* QRemoteObjectRegistry_staticMetaObject();
 void QRemoteObjectRegistry_delete(QRemoteObjectRegistry* self);
 
 #ifdef __cplusplus

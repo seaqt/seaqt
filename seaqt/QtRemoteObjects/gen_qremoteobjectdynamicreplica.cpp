@@ -34,6 +34,10 @@ void* QRemoteObjectDynamicReplica_metacast(QRemoteObjectDynamicReplica* self, co
 	return self->qt_metacast(name);
 }
 
+int QRemoteObjectDynamicReplica_metacall(QRemoteObjectDynamicReplica* self, int call, int id, void** argv) {
+	return self->qt_metacall(static_cast<QMetaObject::Call>(call), static_cast<int>(id), argv);
+}
+
 void QRemoteObjectDynamicReplica_delete(QRemoteObjectDynamicReplica* self) {
 	delete self;
 }

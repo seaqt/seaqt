@@ -35,6 +35,7 @@ typedef struct QVariant QVariant;
 void QRemoteObjectReplica_virtbase(QRemoteObjectReplica* src, QObject** outptr_QObject);
 QMetaObject* QRemoteObjectReplica_metaObject(const QRemoteObjectReplica* self);
 void* QRemoteObjectReplica_metacast(QRemoteObjectReplica* self, const char* param1);
+int QRemoteObjectReplica_metacall(QRemoteObjectReplica* self, int param1, int param2, void** param3);
 struct seaqt_string QRemoteObjectReplica_tr(const char* s);
 bool QRemoteObjectReplica_isReplicaValid(const QRemoteObjectReplica* self);
 bool QRemoteObjectReplica_waitForSource(QRemoteObjectReplica* self);
@@ -53,6 +54,7 @@ struct seaqt_string QRemoteObjectReplica_tr2(const char* s, const char* c);
 struct seaqt_string QRemoteObjectReplica_tr3(const char* s, const char* c, int n);
 bool QRemoteObjectReplica_waitForSourceWithTimeout(QRemoteObjectReplica* self, int timeout);
 
+const QMetaObject* QRemoteObjectReplica_staticMetaObject();
 void QRemoteObjectReplica_delete(QRemoteObjectReplica* self);
 
 #ifdef __cplusplus

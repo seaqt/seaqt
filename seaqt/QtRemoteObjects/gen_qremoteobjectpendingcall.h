@@ -53,6 +53,7 @@ QRemoteObjectPendingCallWatcher* QRemoteObjectPendingCallWatcher_new2(QRemoteObj
 void QRemoteObjectPendingCallWatcher_virtbase(QRemoteObjectPendingCallWatcher* src, QObject** outptr_QObject, QRemoteObjectPendingCall** outptr_QRemoteObjectPendingCall);
 QMetaObject* QRemoteObjectPendingCallWatcher_metaObject(const QRemoteObjectPendingCallWatcher* self);
 void* QRemoteObjectPendingCallWatcher_metacast(QRemoteObjectPendingCallWatcher* self, const char* param1);
+int QRemoteObjectPendingCallWatcher_metacall(QRemoteObjectPendingCallWatcher* self, int param1, int param2, void** param3);
 struct seaqt_string QRemoteObjectPendingCallWatcher_tr(const char* s);
 bool QRemoteObjectPendingCallWatcher_isFinished(const QRemoteObjectPendingCallWatcher* self);
 void QRemoteObjectPendingCallWatcher_waitForFinished(QRemoteObjectPendingCallWatcher* self);
@@ -61,6 +62,12 @@ void QRemoteObjectPendingCallWatcher_connect_finished(QRemoteObjectPendingCallWa
 struct seaqt_string QRemoteObjectPendingCallWatcher_tr2(const char* s, const char* c);
 struct seaqt_string QRemoteObjectPendingCallWatcher_tr3(const char* s, const char* c, int n);
 
+bool QRemoteObjectPendingCallWatcher_override_virtual_metaObject(void* self, intptr_t slot);
+QMetaObject* QRemoteObjectPendingCallWatcher_virtualbase_metaObject(const void* self);
+bool QRemoteObjectPendingCallWatcher_override_virtual_metacast(void* self, intptr_t slot);
+void* QRemoteObjectPendingCallWatcher_virtualbase_metacast(void* self, const char* param1);
+bool QRemoteObjectPendingCallWatcher_override_virtual_metacall(void* self, intptr_t slot);
+int QRemoteObjectPendingCallWatcher_virtualbase_metacall(void* self, int param1, int param2, void** param3);
 bool QRemoteObjectPendingCallWatcher_override_virtual_event(void* self, intptr_t slot);
 bool QRemoteObjectPendingCallWatcher_virtualbase_event(void* self, QEvent* event);
 bool QRemoteObjectPendingCallWatcher_override_virtual_eventFilter(void* self, intptr_t slot);
@@ -81,6 +88,7 @@ int QRemoteObjectPendingCallWatcher_protectedbase_senderSignalIndex(bool* _dynam
 int QRemoteObjectPendingCallWatcher_protectedbase_receivers(bool* _dynamic_cast_ok, const void* self, const char* signal);
 bool QRemoteObjectPendingCallWatcher_protectedbase_isSignalConnected(bool* _dynamic_cast_ok, const void* self, QMetaMethod* signal);
 
+const QMetaObject* QRemoteObjectPendingCallWatcher_staticMetaObject();
 void QRemoteObjectPendingCallWatcher_delete(QRemoteObjectPendingCallWatcher* self);
 
 #ifdef __cplusplus

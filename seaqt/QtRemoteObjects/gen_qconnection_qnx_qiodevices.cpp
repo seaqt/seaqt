@@ -22,6 +22,9 @@ void miqt_exec_callback_QQnxNativeIo_connected(intptr_t);
 void miqt_exec_callback_QQnxNativeIo_disconnected(intptr_t);
 void miqt_exec_callback_QQnxNativeIo_errorWithSocketError(intptr_t, int);
 void miqt_exec_callback_QQnxNativeIo_stateChanged(intptr_t, int);
+QMetaObject* miqt_exec_callback_QQnxNativeIo_metaObject(const QQnxNativeIo*, intptr_t);
+void* miqt_exec_callback_QQnxNativeIo_metacast(QQnxNativeIo*, intptr_t, const char*);
+int miqt_exec_callback_QQnxNativeIo_metacall(QQnxNativeIo*, intptr_t, int, int, void**);
 bool miqt_exec_callback_QQnxNativeIo_isSequential(const QQnxNativeIo*, intptr_t);
 long long miqt_exec_callback_QQnxNativeIo_bytesAvailable(const QQnxNativeIo*, intptr_t);
 long long miqt_exec_callback_QQnxNativeIo_bytesToWrite(const QQnxNativeIo*, intptr_t);
@@ -49,6 +52,9 @@ void miqt_exec_callback_QQnxNativeIo_disconnectNotify(QQnxNativeIo*, intptr_t, Q
 void miqt_exec_callback_QIOQnxSource_disconnected(intptr_t);
 void miqt_exec_callback_QIOQnxSource_errorWithSocketError(intptr_t, int);
 void miqt_exec_callback_QIOQnxSource_stateChanged(intptr_t, int);
+QMetaObject* miqt_exec_callback_QIOQnxSource_metaObject(const QIOQnxSource*, intptr_t);
+void* miqt_exec_callback_QIOQnxSource_metacast(QIOQnxSource*, intptr_t, const char*);
+int miqt_exec_callback_QIOQnxSource_metacall(QIOQnxSource*, intptr_t, int, int, void**);
 bool miqt_exec_callback_QIOQnxSource_isSequential(const QIOQnxSource*, intptr_t);
 long long miqt_exec_callback_QIOQnxSource_bytesAvailable(const QIOQnxSource*, intptr_t);
 long long miqt_exec_callback_QIOQnxSource_bytesToWrite(const QIOQnxSource*, intptr_t);
@@ -84,6 +90,56 @@ public:
 	VirtualQQnxNativeIo(QObject* parent): QQnxNativeIo(parent) {}
 
 	virtual ~VirtualQQnxNativeIo() override = default;
+
+	// cgo.Handle value for overwritten implementation
+	intptr_t handle__metaObject = 0;
+
+	// Subclass to allow providing a Go implementation
+	virtual const QMetaObject* metaObject() const override {
+		if (handle__metaObject == 0) {
+			return QQnxNativeIo::metaObject();
+		}
+
+		QMetaObject* callback_return_value = miqt_exec_callback_QQnxNativeIo_metaObject(this, handle__metaObject);
+		return callback_return_value;
+	}
+
+	friend QMetaObject* QQnxNativeIo_virtualbase_metaObject(const void* self);
+
+	// cgo.Handle value for overwritten implementation
+	intptr_t handle__metacast = 0;
+
+	// Subclass to allow providing a Go implementation
+	virtual void* qt_metacast(const char* param1) override {
+		if (handle__metacast == 0) {
+			return QQnxNativeIo::qt_metacast(param1);
+		}
+
+		const char* sigval1 = (const char*) param1;
+		void* callback_return_value = miqt_exec_callback_QQnxNativeIo_metacast(this, handle__metacast, sigval1);
+		return callback_return_value;
+	}
+
+	friend void* QQnxNativeIo_virtualbase_metacast(void* self, const char* param1);
+
+	// cgo.Handle value for overwritten implementation
+	intptr_t handle__metacall = 0;
+
+	// Subclass to allow providing a Go implementation
+	virtual int qt_metacall(QMetaObject::Call param1, int param2, void** param3) override {
+		if (handle__metacall == 0) {
+			return QQnxNativeIo::qt_metacall(param1, param2, param3);
+		}
+
+		QMetaObject::Call param1_ret = param1;
+		int sigval1 = static_cast<int>(param1_ret);
+		int sigval2 = param2;
+		void** sigval3 = param3;
+		int callback_return_value = miqt_exec_callback_QQnxNativeIo_metacall(this, handle__metacall, sigval1, sigval2, sigval3);
+		return static_cast<int>(callback_return_value);
+	}
+
+	friend int QQnxNativeIo_virtualbase_metacall(void* self, int param1, int param2, void** param3);
 
 	// cgo.Handle value for overwritten implementation
 	intptr_t handle__isSequential = 0;
@@ -509,6 +565,10 @@ void* QQnxNativeIo_metacast(QQnxNativeIo* self, const char* param1) {
 	return self->qt_metacast(param1);
 }
 
+int QQnxNativeIo_metacall(QQnxNativeIo* self, int param1, int param2, void** param3) {
+	return self->qt_metacall(static_cast<QMetaObject::Call>(param1), static_cast<int>(param2), param3);
+}
+
 struct seaqt_string QQnxNativeIo_tr(const char* s) {
 	QString _ret = QQnxNativeIo::tr(s);
 	// Convert QString from UTF-16 in C++ RAII memory to UTF-8 in manually-managed C memory
@@ -690,6 +750,49 @@ bool QQnxNativeIo_waitForConnectedWithMsecs(QQnxNativeIo* self, int msecs) {
 
 bool QQnxNativeIo_waitForDisconnectedWithMsecs(QQnxNativeIo* self, int msecs) {
 	return self->waitForDisconnected(static_cast<int>(msecs));
+}
+
+const QMetaObject* QQnxNativeIo_staticMetaObject() { return &QQnxNativeIo::staticMetaObject; }
+bool QQnxNativeIo_override_virtual_metaObject(void* self, intptr_t slot) {
+	VirtualQQnxNativeIo* self_cast = dynamic_cast<VirtualQQnxNativeIo*>( (QQnxNativeIo*)(self) );
+	if (self_cast == nullptr) {
+		return false;
+	}
+
+	self_cast->handle__metaObject = slot;
+	return true;
+}
+
+QMetaObject* QQnxNativeIo_virtualbase_metaObject(const void* self) {
+	return (QMetaObject*) static_cast<const VirtualQQnxNativeIo*>(self)->QQnxNativeIo::metaObject();
+}
+
+bool QQnxNativeIo_override_virtual_metacast(void* self, intptr_t slot) {
+	VirtualQQnxNativeIo* self_cast = dynamic_cast<VirtualQQnxNativeIo*>( (QQnxNativeIo*)(self) );
+	if (self_cast == nullptr) {
+		return false;
+	}
+
+	self_cast->handle__metacast = slot;
+	return true;
+}
+
+void* QQnxNativeIo_virtualbase_metacast(void* self, const char* param1) {
+	return static_cast<VirtualQQnxNativeIo*>(self)->QQnxNativeIo::qt_metacast(param1);
+}
+
+bool QQnxNativeIo_override_virtual_metacall(void* self, intptr_t slot) {
+	VirtualQQnxNativeIo* self_cast = dynamic_cast<VirtualQQnxNativeIo*>( (QQnxNativeIo*)(self) );
+	if (self_cast == nullptr) {
+		return false;
+	}
+
+	self_cast->handle__metacall = slot;
+	return true;
+}
+
+int QQnxNativeIo_virtualbase_metacall(void* self, int param1, int param2, void** param3) {
+	return static_cast<VirtualQQnxNativeIo*>(self)->QQnxNativeIo::qt_metacall(static_cast<QMetaObject::Call>(param1), static_cast<int>(param2), param3);
 }
 
 bool QQnxNativeIo_override_virtual_isSequential(void* self, intptr_t slot) {
@@ -1116,6 +1219,56 @@ public:
 	virtual ~VirtualQIOQnxSource() override = default;
 
 	// cgo.Handle value for overwritten implementation
+	intptr_t handle__metaObject = 0;
+
+	// Subclass to allow providing a Go implementation
+	virtual const QMetaObject* metaObject() const override {
+		if (handle__metaObject == 0) {
+			return QIOQnxSource::metaObject();
+		}
+
+		QMetaObject* callback_return_value = miqt_exec_callback_QIOQnxSource_metaObject(this, handle__metaObject);
+		return callback_return_value;
+	}
+
+	friend QMetaObject* QIOQnxSource_virtualbase_metaObject(const void* self);
+
+	// cgo.Handle value for overwritten implementation
+	intptr_t handle__metacast = 0;
+
+	// Subclass to allow providing a Go implementation
+	virtual void* qt_metacast(const char* param1) override {
+		if (handle__metacast == 0) {
+			return QIOQnxSource::qt_metacast(param1);
+		}
+
+		const char* sigval1 = (const char*) param1;
+		void* callback_return_value = miqt_exec_callback_QIOQnxSource_metacast(this, handle__metacast, sigval1);
+		return callback_return_value;
+	}
+
+	friend void* QIOQnxSource_virtualbase_metacast(void* self, const char* param1);
+
+	// cgo.Handle value for overwritten implementation
+	intptr_t handle__metacall = 0;
+
+	// Subclass to allow providing a Go implementation
+	virtual int qt_metacall(QMetaObject::Call param1, int param2, void** param3) override {
+		if (handle__metacall == 0) {
+			return QIOQnxSource::qt_metacall(param1, param2, param3);
+		}
+
+		QMetaObject::Call param1_ret = param1;
+		int sigval1 = static_cast<int>(param1_ret);
+		int sigval2 = param2;
+		void** sigval3 = param3;
+		int callback_return_value = miqt_exec_callback_QIOQnxSource_metacall(this, handle__metacall, sigval1, sigval2, sigval3);
+		return static_cast<int>(callback_return_value);
+	}
+
+	friend int QIOQnxSource_virtualbase_metacall(void* self, int param1, int param2, void** param3);
+
+	// cgo.Handle value for overwritten implementation
 	intptr_t handle__isSequential = 0;
 
 	// Subclass to allow providing a Go implementation
@@ -1539,6 +1692,10 @@ void* QIOQnxSource_metacast(QIOQnxSource* self, const char* param1) {
 	return self->qt_metacast(param1);
 }
 
+int QIOQnxSource_metacall(QIOQnxSource* self, int param1, int param2, void** param3) {
+	return self->qt_metacall(static_cast<QMetaObject::Call>(param1), static_cast<int>(param2), param3);
+}
+
 struct seaqt_string QIOQnxSource_tr(const char* s) {
 	QString _ret = QIOQnxSource::tr(s);
 	// Convert QString from UTF-16 in C++ RAII memory to UTF-8 in manually-managed C memory
@@ -1660,6 +1817,49 @@ bool QIOQnxSource_waitForConnectedWithMsecs(QIOQnxSource* self, int msecs) {
 
 bool QIOQnxSource_waitForDisconnectedWithMsecs(QIOQnxSource* self, int msecs) {
 	return self->waitForDisconnected(static_cast<int>(msecs));
+}
+
+const QMetaObject* QIOQnxSource_staticMetaObject() { return &QIOQnxSource::staticMetaObject; }
+bool QIOQnxSource_override_virtual_metaObject(void* self, intptr_t slot) {
+	VirtualQIOQnxSource* self_cast = dynamic_cast<VirtualQIOQnxSource*>( (QIOQnxSource*)(self) );
+	if (self_cast == nullptr) {
+		return false;
+	}
+
+	self_cast->handle__metaObject = slot;
+	return true;
+}
+
+QMetaObject* QIOQnxSource_virtualbase_metaObject(const void* self) {
+	return (QMetaObject*) static_cast<const VirtualQIOQnxSource*>(self)->QIOQnxSource::metaObject();
+}
+
+bool QIOQnxSource_override_virtual_metacast(void* self, intptr_t slot) {
+	VirtualQIOQnxSource* self_cast = dynamic_cast<VirtualQIOQnxSource*>( (QIOQnxSource*)(self) );
+	if (self_cast == nullptr) {
+		return false;
+	}
+
+	self_cast->handle__metacast = slot;
+	return true;
+}
+
+void* QIOQnxSource_virtualbase_metacast(void* self, const char* param1) {
+	return static_cast<VirtualQIOQnxSource*>(self)->QIOQnxSource::qt_metacast(param1);
+}
+
+bool QIOQnxSource_override_virtual_metacall(void* self, intptr_t slot) {
+	VirtualQIOQnxSource* self_cast = dynamic_cast<VirtualQIOQnxSource*>( (QIOQnxSource*)(self) );
+	if (self_cast == nullptr) {
+		return false;
+	}
+
+	self_cast->handle__metacall = slot;
+	return true;
+}
+
+int QIOQnxSource_virtualbase_metacall(void* self, int param1, int param2, void** param3) {
+	return static_cast<VirtualQIOQnxSource*>(self)->QIOQnxSource::qt_metacall(static_cast<QMetaObject::Call>(param1), static_cast<int>(param2), param3);
 }
 
 bool QIOQnxSource_override_virtual_isSequential(void* self, intptr_t slot) {

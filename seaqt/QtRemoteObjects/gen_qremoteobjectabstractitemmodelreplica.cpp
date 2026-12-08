@@ -38,6 +38,10 @@ void* QAbstractItemModelReplica_metacast(QAbstractItemModelReplica* self, const 
 	return self->qt_metacast(param1);
 }
 
+int QAbstractItemModelReplica_metacall(QAbstractItemModelReplica* self, int param1, int param2, void** param3) {
+	return self->qt_metacall(static_cast<QMetaObject::Call>(param1), static_cast<int>(param2), param3);
+}
+
 struct seaqt_string QAbstractItemModelReplica_tr(const char* s) {
 	QString _ret = QAbstractItemModelReplica::tr(s);
 	// Convert QString from UTF-16 in C++ RAII memory to UTF-8 in manually-managed C memory
@@ -182,6 +186,7 @@ QVariant* QAbstractItemModelReplica_data2(const QAbstractItemModelReplica* self,
 	return new QVariant(self->data(*index, static_cast<int>(role)));
 }
 
+const QMetaObject* QAbstractItemModelReplica_staticMetaObject() { return &QAbstractItemModelReplica::staticMetaObject; }
 void QAbstractItemModelReplica_delete(QAbstractItemModelReplica* self) {
 	delete self;
 }

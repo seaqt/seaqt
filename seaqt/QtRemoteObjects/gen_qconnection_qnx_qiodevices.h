@@ -43,6 +43,7 @@ QQnxNativeIo* QQnxNativeIo_new2(QObject* parent);
 void QQnxNativeIo_virtbase(QQnxNativeIo* src, QIODevice** outptr_QIODevice);
 QMetaObject* QQnxNativeIo_metaObject(const QQnxNativeIo* self);
 void* QQnxNativeIo_metacast(QQnxNativeIo* self, const char* param1);
+int QQnxNativeIo_metacall(QQnxNativeIo* self, int param1, int param2, void** param3);
 struct seaqt_string QQnxNativeIo_tr(const char* s);
 bool QQnxNativeIo_connectToServer(QQnxNativeIo* self);
 bool QQnxNativeIo_connectToServerWithName(QQnxNativeIo* self, struct seaqt_string name);
@@ -80,6 +81,12 @@ bool QQnxNativeIo_connectToServer2(QQnxNativeIo* self, struct seaqt_string name,
 bool QQnxNativeIo_waitForConnectedWithMsecs(QQnxNativeIo* self, int msecs);
 bool QQnxNativeIo_waitForDisconnectedWithMsecs(QQnxNativeIo* self, int msecs);
 
+bool QQnxNativeIo_override_virtual_metaObject(void* self, intptr_t slot);
+QMetaObject* QQnxNativeIo_virtualbase_metaObject(const void* self);
+bool QQnxNativeIo_override_virtual_metacast(void* self, intptr_t slot);
+void* QQnxNativeIo_virtualbase_metacast(void* self, const char* param1);
+bool QQnxNativeIo_override_virtual_metacall(void* self, intptr_t slot);
+int QQnxNativeIo_virtualbase_metacall(void* self, int param1, int param2, void** param3);
 bool QQnxNativeIo_override_virtual_isSequential(void* self, intptr_t slot);
 bool QQnxNativeIo_virtualbase_isSequential(const void* self);
 bool QQnxNativeIo_override_virtual_bytesAvailable(void* self, intptr_t slot);
@@ -136,6 +143,7 @@ int QQnxNativeIo_protectedbase_senderSignalIndex(bool* _dynamic_cast_ok, const v
 int QQnxNativeIo_protectedbase_receivers(bool* _dynamic_cast_ok, const void* self, const char* signal);
 bool QQnxNativeIo_protectedbase_isSignalConnected(bool* _dynamic_cast_ok, const void* self, QMetaMethod* signal);
 
+const QMetaObject* QQnxNativeIo_staticMetaObject();
 void QQnxNativeIo_delete(QQnxNativeIo* self);
 
 QIOQnxSource* QIOQnxSource_new(int rcvid);
@@ -143,6 +151,7 @@ QIOQnxSource* QIOQnxSource_new2(int rcvid, QObject* parent);
 void QIOQnxSource_virtbase(QIOQnxSource* src, QIODevice** outptr_QIODevice);
 QMetaObject* QIOQnxSource_metaObject(const QIOQnxSource* self);
 void* QIOQnxSource_metacast(QIOQnxSource* self, const char* param1);
+int QIOQnxSource_metacall(QIOQnxSource* self, int param1, int param2, void** param3);
 struct seaqt_string QIOQnxSource_tr(const char* s);
 bool QIOQnxSource_isSequential(const QIOQnxSource* self);
 long long QIOQnxSource_bytesAvailable(const QIOQnxSource* self);
@@ -169,6 +178,12 @@ struct seaqt_string QIOQnxSource_tr3(const char* s, const char* c, int n);
 bool QIOQnxSource_waitForConnectedWithMsecs(QIOQnxSource* self, int msecs);
 bool QIOQnxSource_waitForDisconnectedWithMsecs(QIOQnxSource* self, int msecs);
 
+bool QIOQnxSource_override_virtual_metaObject(void* self, intptr_t slot);
+QMetaObject* QIOQnxSource_virtualbase_metaObject(const void* self);
+bool QIOQnxSource_override_virtual_metacast(void* self, intptr_t slot);
+void* QIOQnxSource_virtualbase_metacast(void* self, const char* param1);
+bool QIOQnxSource_override_virtual_metacall(void* self, intptr_t slot);
+int QIOQnxSource_virtualbase_metacall(void* self, int param1, int param2, void** param3);
 bool QIOQnxSource_override_virtual_isSequential(void* self, intptr_t slot);
 bool QIOQnxSource_virtualbase_isSequential(const void* self);
 bool QIOQnxSource_override_virtual_bytesAvailable(void* self, intptr_t slot);
@@ -225,6 +240,7 @@ int QIOQnxSource_protectedbase_senderSignalIndex(bool* _dynamic_cast_ok, const v
 int QIOQnxSource_protectedbase_receivers(bool* _dynamic_cast_ok, const void* self, const char* signal);
 bool QIOQnxSource_protectedbase_isSignalConnected(bool* _dynamic_cast_ok, const void* self, QMetaMethod* signal);
 
+const QMetaObject* QIOQnxSource_staticMetaObject();
 void QIOQnxSource_delete(QIOQnxSource* self);
 
 #ifdef __cplusplus

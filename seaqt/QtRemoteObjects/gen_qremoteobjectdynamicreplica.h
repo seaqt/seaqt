@@ -37,6 +37,7 @@ typedef struct QVariant QVariant;
 void QRemoteObjectDynamicReplica_virtbase(QRemoteObjectDynamicReplica* src, QRemoteObjectReplica** outptr_QRemoteObjectReplica);
 QMetaObject* QRemoteObjectDynamicReplica_metaObject(const QRemoteObjectDynamicReplica* self);
 void* QRemoteObjectDynamicReplica_metacast(QRemoteObjectDynamicReplica* self, const char* name);
+int QRemoteObjectDynamicReplica_metacall(QRemoteObjectDynamicReplica* self, int call, int id, void** argv);
 
 void QRemoteObjectDynamicReplica_delete(QRemoteObjectDynamicReplica* self);
 
