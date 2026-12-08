@@ -145,6 +145,7 @@ public:
 		for(size_t i = 0; i < callback_return_value.len; ++i) {
 			callback_return_value_QList.push_back(*(callback_return_value_arr[i]));
 		}
+		free(callback_return_value.data);
 		return callback_return_value_QList;
 	}
 
@@ -1081,7 +1082,9 @@ public:
 		}
 
 		QUrl* callback_return_value = vtbl->hostUrl(this);
-		return *callback_return_value;
+		auto callback_return_value_Value = std::move(*callback_return_value);
+		delete callback_return_value;
+		return callback_return_value_Value;
 	}
 
 	friend QUrl* QRemoteObjectHost_virtualbase_hostUrl(const VirtualQRemoteObjectHost* self);
@@ -1518,7 +1521,9 @@ public:
 		}
 
 		QUrl* callback_return_value = vtbl->hostUrl(this);
-		return *callback_return_value;
+		auto callback_return_value_Value = std::move(*callback_return_value);
+		delete callback_return_value;
+		return callback_return_value_Value;
 	}
 
 	friend QUrl* QRemoteObjectRegistryHost_virtualbase_hostUrl(const VirtualQRemoteObjectRegistryHost* self);

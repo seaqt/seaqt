@@ -165,6 +165,7 @@ public:
 
 		struct seaqt_string callback_return_value = vtbl->deviceType(this);
 		QString callback_return_value_QString = QString::fromUtf8(callback_return_value.data, callback_return_value.len);
+		free(callback_return_value.data);
 		return callback_return_value_QString;
 	}
 
@@ -582,6 +583,7 @@ public:
 
 		struct seaqt_string callback_return_value = vtbl->deviceType(this);
 		QString callback_return_value_QString = QString::fromUtf8(callback_return_value.data, callback_return_value.len);
+		free(callback_return_value.data);
 		return callback_return_value_QString;
 	}
 
@@ -982,7 +984,9 @@ public:
 		}
 
 		QUrl* callback_return_value = vtbl->address(this);
-		return *callback_return_value;
+		auto callback_return_value_Value = std::move(*callback_return_value);
+		delete callback_return_value;
+		return callback_return_value_Value;
 	}
 
 	virtual bool listen(const QUrl& address) override {
@@ -1360,6 +1364,7 @@ public:
 
 		struct seaqt_string callback_return_value = vtbl->deviceType(this);
 		QString callback_return_value_QString = QString::fromUtf8(callback_return_value.data, callback_return_value.len);
+		free(callback_return_value.data);
 		return callback_return_value_QString;
 	}
 

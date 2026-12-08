@@ -145,6 +145,7 @@ public:
 		struct seaqt_string sigval1 = name_ms;
 		struct seaqt_string callback_return_value = vtbl->resolveUndeclaredEntity(this, sigval1);
 		QString callback_return_value_QString = QString::fromUtf8(callback_return_value.data, callback_return_value.len);
+		free(callback_return_value.data);
 		return callback_return_value_QString;
 	}
 
