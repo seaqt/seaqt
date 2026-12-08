@@ -408,19 +408,19 @@ void QRemoteObjectSettingsStore_virtualbase_disconnectNotify(VirtualQRemoteObjec
 }
 
 QObject* QRemoteObjectSettingsStore_protectedbase_sender(const VirtualQRemoteObjectSettingsStore* self) {
-	return self->sender();
+	return self->QRemoteObjectSettingsStore::sender();
 }
 
 int QRemoteObjectSettingsStore_protectedbase_senderSignalIndex(const VirtualQRemoteObjectSettingsStore* self) {
-	return self->senderSignalIndex();
+	return self->QRemoteObjectSettingsStore::senderSignalIndex();
 }
 
 int QRemoteObjectSettingsStore_protectedbase_receivers(const VirtualQRemoteObjectSettingsStore* self, const char* signal) {
-	return self->receivers(signal);
+	return self->QRemoteObjectSettingsStore::receivers(signal);
 }
 
 bool QRemoteObjectSettingsStore_protectedbase_isSignalConnected(const VirtualQRemoteObjectSettingsStore* self, QMetaMethod* signal) {
-	return self->isSignalConnected(*signal);
+	return self->QRemoteObjectSettingsStore::isSignalConnected(*signal);
 }
 
 void QRemoteObjectSettingsStore_delete(QRemoteObjectSettingsStore* self) {

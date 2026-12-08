@@ -119,7 +119,7 @@ bool QSGMaterialShader_virtualbase_updateGraphicsPipelineState(VirtualQSGMateria
 
 void QSGMaterialShader_protectedbase_setShaderFileName(VirtualQSGMaterialShader* self, int stage, struct seaqt_string filename) {
 		QString filename_QString = QString::fromUtf8(filename.data, filename.len);
-	self->setShaderFileName(static_cast<VirtualQSGMaterialShader::Stage>(stage), filename_QString);
+	self->QSGMaterialShader::setShaderFileName(static_cast<VirtualQSGMaterialShader::Stage>(stage), filename_QString);
 }
 
 void QSGMaterialShader_delete(QSGMaterialShader* self) {

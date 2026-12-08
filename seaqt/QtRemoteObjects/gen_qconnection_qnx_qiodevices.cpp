@@ -733,28 +733,28 @@ void QQnxNativeIo_virtualbase_disconnectNotify(VirtualQQnxNativeIo* self, QMetaM
 }
 
 void QQnxNativeIo_protectedbase_setOpenMode(VirtualQQnxNativeIo* self, int openMode) {
-	self->setOpenMode(static_cast<VirtualQQnxNativeIo::OpenMode>(openMode));
+	self->QQnxNativeIo::setOpenMode(static_cast<VirtualQQnxNativeIo::OpenMode>(openMode));
 }
 
 void QQnxNativeIo_protectedbase_setErrorString(VirtualQQnxNativeIo* self, struct seaqt_string errorString) {
 		QString errorString_QString = QString::fromUtf8(errorString.data, errorString.len);
-	self->setErrorString(errorString_QString);
+	self->QQnxNativeIo::setErrorString(errorString_QString);
 }
 
 QObject* QQnxNativeIo_protectedbase_sender(const VirtualQQnxNativeIo* self) {
-	return self->sender();
+	return self->QQnxNativeIo::sender();
 }
 
 int QQnxNativeIo_protectedbase_senderSignalIndex(const VirtualQQnxNativeIo* self) {
-	return self->senderSignalIndex();
+	return self->QQnxNativeIo::senderSignalIndex();
 }
 
 int QQnxNativeIo_protectedbase_receivers(const VirtualQQnxNativeIo* self, const char* signal) {
-	return self->receivers(signal);
+	return self->QQnxNativeIo::receivers(signal);
 }
 
 bool QQnxNativeIo_protectedbase_isSignalConnected(const VirtualQQnxNativeIo* self, QMetaMethod* signal) {
-	return self->isSignalConnected(*signal);
+	return self->QQnxNativeIo::isSignalConnected(*signal);
 }
 
 void QQnxNativeIo_delete(QQnxNativeIo* self) {
@@ -1410,28 +1410,28 @@ void QIOQnxSource_virtualbase_disconnectNotify(VirtualQIOQnxSource* self, QMetaM
 }
 
 void QIOQnxSource_protectedbase_setOpenMode(VirtualQIOQnxSource* self, int openMode) {
-	self->setOpenMode(static_cast<VirtualQIOQnxSource::OpenMode>(openMode));
+	self->QIOQnxSource::setOpenMode(static_cast<VirtualQIOQnxSource::OpenMode>(openMode));
 }
 
 void QIOQnxSource_protectedbase_setErrorString(VirtualQIOQnxSource* self, struct seaqt_string errorString) {
 		QString errorString_QString = QString::fromUtf8(errorString.data, errorString.len);
-	self->setErrorString(errorString_QString);
+	self->QIOQnxSource::setErrorString(errorString_QString);
 }
 
 QObject* QIOQnxSource_protectedbase_sender(const VirtualQIOQnxSource* self) {
-	return self->sender();
+	return self->QIOQnxSource::sender();
 }
 
 int QIOQnxSource_protectedbase_senderSignalIndex(const VirtualQIOQnxSource* self) {
-	return self->senderSignalIndex();
+	return self->QIOQnxSource::senderSignalIndex();
 }
 
 int QIOQnxSource_protectedbase_receivers(const VirtualQIOQnxSource* self, const char* signal) {
-	return self->receivers(signal);
+	return self->QIOQnxSource::receivers(signal);
 }
 
 bool QIOQnxSource_protectedbase_isSignalConnected(const VirtualQIOQnxSource* self, QMetaMethod* signal) {
-	return self->isSignalConnected(*signal);
+	return self->QIOQnxSource::isSignalConnected(*signal);
 }
 
 void QIOQnxSource_delete(QIOQnxSource* self) {

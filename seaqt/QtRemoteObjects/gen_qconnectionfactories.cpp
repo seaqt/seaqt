@@ -507,19 +507,19 @@ void QtROIoDeviceBase_virtualbase_disconnectNotify(VirtualQtROIoDeviceBase* self
 }
 
 QObject* QtROIoDeviceBase_protectedbase_sender(const VirtualQtROIoDeviceBase* self) {
-	return self->sender();
+	return self->QtROIoDeviceBase::sender();
 }
 
 int QtROIoDeviceBase_protectedbase_senderSignalIndex(const VirtualQtROIoDeviceBase* self) {
-	return self->senderSignalIndex();
+	return self->QtROIoDeviceBase::senderSignalIndex();
 }
 
 int QtROIoDeviceBase_protectedbase_receivers(const VirtualQtROIoDeviceBase* self, const char* signal) {
-	return self->receivers(signal);
+	return self->QtROIoDeviceBase::receivers(signal);
 }
 
 bool QtROIoDeviceBase_protectedbase_isSignalConnected(const VirtualQtROIoDeviceBase* self, QMetaMethod* signal) {
-	return self->isSignalConnected(*signal);
+	return self->QtROIoDeviceBase::isSignalConnected(*signal);
 }
 
 void QtROIoDeviceBase_delete(QtROIoDeviceBase* self) {
@@ -900,19 +900,19 @@ void QtROServerIoDevice_virtualbase_disconnectNotify(VirtualQtROServerIoDevice* 
 }
 
 QObject* QtROServerIoDevice_protectedbase_sender(const VirtualQtROServerIoDevice* self) {
-	return self->sender();
+	return self->QtROServerIoDevice::sender();
 }
 
 int QtROServerIoDevice_protectedbase_senderSignalIndex(const VirtualQtROServerIoDevice* self) {
-	return self->senderSignalIndex();
+	return self->QtROServerIoDevice::senderSignalIndex();
 }
 
 int QtROServerIoDevice_protectedbase_receivers(const VirtualQtROServerIoDevice* self, const char* signal) {
-	return self->receivers(signal);
+	return self->QtROServerIoDevice::receivers(signal);
 }
 
 bool QtROServerIoDevice_protectedbase_isSignalConnected(const VirtualQtROServerIoDevice* self, QMetaMethod* signal) {
-	return self->isSignalConnected(*signal);
+	return self->QtROServerIoDevice::isSignalConnected(*signal);
 }
 
 void QtROServerIoDevice_delete(QtROServerIoDevice* self) {
@@ -1272,19 +1272,19 @@ void QConnectionAbstractServer_virtualbase_disconnectNotify(VirtualQConnectionAb
 }
 
 QObject* QConnectionAbstractServer_protectedbase_sender(const VirtualQConnectionAbstractServer* self) {
-	return self->sender();
+	return self->QConnectionAbstractServer::sender();
 }
 
 int QConnectionAbstractServer_protectedbase_senderSignalIndex(const VirtualQConnectionAbstractServer* self) {
-	return self->senderSignalIndex();
+	return self->QConnectionAbstractServer::senderSignalIndex();
 }
 
 int QConnectionAbstractServer_protectedbase_receivers(const VirtualQConnectionAbstractServer* self, const char* signal) {
-	return self->receivers(signal);
+	return self->QConnectionAbstractServer::receivers(signal);
 }
 
 bool QConnectionAbstractServer_protectedbase_isSignalConnected(const VirtualQConnectionAbstractServer* self, QMetaMethod* signal) {
-	return self->isSignalConnected(*signal);
+	return self->QConnectionAbstractServer::isSignalConnected(*signal);
 }
 
 void QConnectionAbstractServer_delete(QConnectionAbstractServer* self) {
@@ -1705,23 +1705,23 @@ void QtROClientIoDevice_virtualbase_disconnectNotify(VirtualQtROClientIoDevice* 
 }
 
 void QtROClientIoDevice_protectedbase_setUrl(VirtualQtROClientIoDevice* self, QUrl* url) {
-	self->setUrl(*url);
+	self->QtROClientIoDevice::setUrl(*url);
 }
 
 QObject* QtROClientIoDevice_protectedbase_sender(const VirtualQtROClientIoDevice* self) {
-	return self->sender();
+	return self->QtROClientIoDevice::sender();
 }
 
 int QtROClientIoDevice_protectedbase_senderSignalIndex(const VirtualQtROClientIoDevice* self) {
-	return self->senderSignalIndex();
+	return self->QtROClientIoDevice::senderSignalIndex();
 }
 
 int QtROClientIoDevice_protectedbase_receivers(const VirtualQtROClientIoDevice* self, const char* signal) {
-	return self->receivers(signal);
+	return self->QtROClientIoDevice::receivers(signal);
 }
 
 bool QtROClientIoDevice_protectedbase_isSignalConnected(const VirtualQtROClientIoDevice* self, QMetaMethod* signal) {
-	return self->isSignalConnected(*signal);
+	return self->QtROClientIoDevice::isSignalConnected(*signal);
 }
 
 void QtROClientIoDevice_delete(QtROClientIoDevice* self) {

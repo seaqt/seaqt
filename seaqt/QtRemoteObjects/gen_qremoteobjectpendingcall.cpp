@@ -344,19 +344,19 @@ void QRemoteObjectPendingCallWatcher_virtualbase_disconnectNotify(VirtualQRemote
 }
 
 QObject* QRemoteObjectPendingCallWatcher_protectedbase_sender(const VirtualQRemoteObjectPendingCallWatcher* self) {
-	return self->sender();
+	return self->QRemoteObjectPendingCallWatcher::sender();
 }
 
 int QRemoteObjectPendingCallWatcher_protectedbase_senderSignalIndex(const VirtualQRemoteObjectPendingCallWatcher* self) {
-	return self->senderSignalIndex();
+	return self->QRemoteObjectPendingCallWatcher::senderSignalIndex();
 }
 
 int QRemoteObjectPendingCallWatcher_protectedbase_receivers(const VirtualQRemoteObjectPendingCallWatcher* self, const char* signal) {
-	return self->receivers(signal);
+	return self->QRemoteObjectPendingCallWatcher::receivers(signal);
 }
 
 bool QRemoteObjectPendingCallWatcher_protectedbase_isSignalConnected(const VirtualQRemoteObjectPendingCallWatcher* self, QMetaMethod* signal) {
-	return self->isSignalConnected(*signal);
+	return self->QRemoteObjectPendingCallWatcher::isSignalConnected(*signal);
 }
 
 void QRemoteObjectPendingCallWatcher_delete(QRemoteObjectPendingCallWatcher* self) {

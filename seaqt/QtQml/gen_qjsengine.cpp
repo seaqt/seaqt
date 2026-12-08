@@ -442,19 +442,19 @@ void QJSEngine_virtualbase_disconnectNotify(VirtualQJSEngine* self, QMetaMethod*
 }
 
 QObject* QJSEngine_protectedbase_sender(const VirtualQJSEngine* self) {
-	return self->sender();
+	return self->QJSEngine::sender();
 }
 
 int QJSEngine_protectedbase_senderSignalIndex(const VirtualQJSEngine* self) {
-	return self->senderSignalIndex();
+	return self->QJSEngine::senderSignalIndex();
 }
 
 int QJSEngine_protectedbase_receivers(const VirtualQJSEngine* self, const char* signal) {
-	return self->receivers(signal);
+	return self->QJSEngine::receivers(signal);
 }
 
 bool QJSEngine_protectedbase_isSignalConnected(const VirtualQJSEngine* self, QMetaMethod* signal) {
-	return self->isSignalConnected(*signal);
+	return self->QJSEngine::isSignalConnected(*signal);
 }
 
 void QJSEngine_delete(QJSEngine* self) {

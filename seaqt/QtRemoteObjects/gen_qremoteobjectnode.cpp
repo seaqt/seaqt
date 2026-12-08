@@ -386,19 +386,19 @@ void QRemoteObjectAbstractPersistedStore_virtualbase_disconnectNotify(VirtualQRe
 }
 
 QObject* QRemoteObjectAbstractPersistedStore_protectedbase_sender(const VirtualQRemoteObjectAbstractPersistedStore* self) {
-	return self->sender();
+	return self->QRemoteObjectAbstractPersistedStore::sender();
 }
 
 int QRemoteObjectAbstractPersistedStore_protectedbase_senderSignalIndex(const VirtualQRemoteObjectAbstractPersistedStore* self) {
-	return self->senderSignalIndex();
+	return self->QRemoteObjectAbstractPersistedStore::senderSignalIndex();
 }
 
 int QRemoteObjectAbstractPersistedStore_protectedbase_receivers(const VirtualQRemoteObjectAbstractPersistedStore* self, const char* signal) {
-	return self->receivers(signal);
+	return self->QRemoteObjectAbstractPersistedStore::receivers(signal);
 }
 
 bool QRemoteObjectAbstractPersistedStore_protectedbase_isSignalConnected(const VirtualQRemoteObjectAbstractPersistedStore* self, QMetaMethod* signal) {
-	return self->isSignalConnected(*signal);
+	return self->QRemoteObjectAbstractPersistedStore::isSignalConnected(*signal);
 }
 
 void QRemoteObjectAbstractPersistedStore_delete(QRemoteObjectAbstractPersistedStore* self) {
@@ -892,19 +892,19 @@ void QRemoteObjectNode_virtualbase_disconnectNotify(VirtualQRemoteObjectNode* se
 }
 
 QObject* QRemoteObjectNode_protectedbase_sender(const VirtualQRemoteObjectNode* self) {
-	return self->sender();
+	return self->QRemoteObjectNode::sender();
 }
 
 int QRemoteObjectNode_protectedbase_senderSignalIndex(const VirtualQRemoteObjectNode* self) {
-	return self->senderSignalIndex();
+	return self->QRemoteObjectNode::senderSignalIndex();
 }
 
 int QRemoteObjectNode_protectedbase_receivers(const VirtualQRemoteObjectNode* self, const char* signal) {
-	return self->receivers(signal);
+	return self->QRemoteObjectNode::receivers(signal);
 }
 
 bool QRemoteObjectNode_protectedbase_isSignalConnected(const VirtualQRemoteObjectNode* self, QMetaMethod* signal) {
-	return self->isSignalConnected(*signal);
+	return self->QRemoteObjectNode::isSignalConnected(*signal);
 }
 
 void QRemoteObjectNode_delete(QRemoteObjectNode* self) {
@@ -1412,19 +1412,19 @@ void QRemoteObjectHost_virtualbase_disconnectNotify(VirtualQRemoteObjectHost* se
 }
 
 QObject* QRemoteObjectHost_protectedbase_sender(const VirtualQRemoteObjectHost* self) {
-	return self->sender();
+	return self->QRemoteObjectHost::sender();
 }
 
 int QRemoteObjectHost_protectedbase_senderSignalIndex(const VirtualQRemoteObjectHost* self) {
-	return self->senderSignalIndex();
+	return self->QRemoteObjectHost::senderSignalIndex();
 }
 
 int QRemoteObjectHost_protectedbase_receivers(const VirtualQRemoteObjectHost* self, const char* signal) {
-	return self->receivers(signal);
+	return self->QRemoteObjectHost::receivers(signal);
 }
 
 bool QRemoteObjectHost_protectedbase_isSignalConnected(const VirtualQRemoteObjectHost* self, QMetaMethod* signal) {
-	return self->isSignalConnected(*signal);
+	return self->QRemoteObjectHost::isSignalConnected(*signal);
 }
 
 void QRemoteObjectHost_delete(QRemoteObjectHost* self) {
@@ -1784,19 +1784,19 @@ void QRemoteObjectRegistryHost_virtualbase_disconnectNotify(VirtualQRemoteObject
 }
 
 QObject* QRemoteObjectRegistryHost_protectedbase_sender(const VirtualQRemoteObjectRegistryHost* self) {
-	return self->sender();
+	return self->QRemoteObjectRegistryHost::sender();
 }
 
 int QRemoteObjectRegistryHost_protectedbase_senderSignalIndex(const VirtualQRemoteObjectRegistryHost* self) {
-	return self->senderSignalIndex();
+	return self->QRemoteObjectRegistryHost::senderSignalIndex();
 }
 
 int QRemoteObjectRegistryHost_protectedbase_receivers(const VirtualQRemoteObjectRegistryHost* self, const char* signal) {
-	return self->receivers(signal);
+	return self->QRemoteObjectRegistryHost::receivers(signal);
 }
 
 bool QRemoteObjectRegistryHost_protectedbase_isSignalConnected(const VirtualQRemoteObjectRegistryHost* self, QMetaMethod* signal) {
-	return self->isSignalConnected(*signal);
+	return self->QRemoteObjectRegistryHost::isSignalConnected(*signal);
 }
 
 void QRemoteObjectRegistryHost_delete(QRemoteObjectRegistryHost* self) {

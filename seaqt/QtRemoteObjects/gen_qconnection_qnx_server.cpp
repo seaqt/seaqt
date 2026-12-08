@@ -331,19 +331,19 @@ void QQnxNativeServer_virtualbase_disconnectNotify(VirtualQQnxNativeServer* self
 }
 
 QObject* QQnxNativeServer_protectedbase_sender(const VirtualQQnxNativeServer* self) {
-	return self->sender();
+	return self->QQnxNativeServer::sender();
 }
 
 int QQnxNativeServer_protectedbase_senderSignalIndex(const VirtualQQnxNativeServer* self) {
-	return self->senderSignalIndex();
+	return self->QQnxNativeServer::senderSignalIndex();
 }
 
 int QQnxNativeServer_protectedbase_receivers(const VirtualQQnxNativeServer* self, const char* signal) {
-	return self->receivers(signal);
+	return self->QQnxNativeServer::receivers(signal);
 }
 
 bool QQnxNativeServer_protectedbase_isSignalConnected(const VirtualQQnxNativeServer* self, QMetaMethod* signal) {
-	return self->isSignalConnected(*signal);
+	return self->QQnxNativeServer::isSignalConnected(*signal);
 }
 
 void QQnxNativeServer_delete(QQnxNativeServer* self) {
