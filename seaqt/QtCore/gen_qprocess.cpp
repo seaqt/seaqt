@@ -928,15 +928,10 @@ void QProcess_finished(QProcess* self, int exitCode) {
 }
 
 void QProcess_connect_finished(QProcess* self, intptr_t slot, void (*callback)(intptr_t, int), void (*release)(intptr_t)) {
-	struct local_caller : seaqt::caller {
-		constexpr local_caller(intptr_t slot, void (*callback)(intptr_t, int), void (*release)(intptr_t)) : callback(callback), caller{slot, release} {}
-		void (*callback)(intptr_t, int);
-		void operator()(int exitCode) {
+	QProcess::connect(self, static_cast<void (QProcess::*)(int)>(&QProcess::finished), self, [callback, release = seaqt::release_callback{slot,release}](int exitCode) {
 			int sigval1 = exitCode;
-			callback(slot, sigval1);
-		}
-	};
-	QProcess::connect(self, static_cast<void (QProcess::*)(int)>(&QProcess::finished), self, local_caller{slot, callback, release});
+			callback(release.slot, sigval1);
+	});
 }
 
 void QProcess_finished2(QProcess* self, int exitCode, int exitStatus) {
@@ -944,17 +939,12 @@ void QProcess_finished2(QProcess* self, int exitCode, int exitStatus) {
 }
 
 void QProcess_connect_finished2(QProcess* self, intptr_t slot, void (*callback)(intptr_t, int, int), void (*release)(intptr_t)) {
-	struct local_caller : seaqt::caller {
-		constexpr local_caller(intptr_t slot, void (*callback)(intptr_t, int, int), void (*release)(intptr_t)) : callback(callback), caller{slot, release} {}
-		void (*callback)(intptr_t, int, int);
-		void operator()(int exitCode, QProcess::ExitStatus exitStatus) {
+	QProcess::connect(self, static_cast<void (QProcess::*)(int, QProcess::ExitStatus)>(&QProcess::finished), self, [callback, release = seaqt::release_callback{slot,release}](int exitCode, QProcess::ExitStatus exitStatus) {
 			int sigval1 = exitCode;
 			QProcess::ExitStatus exitStatus_ret = exitStatus;
 			int sigval2 = static_cast<int>(exitStatus_ret);
-			callback(slot, sigval1, sigval2);
-		}
-	};
-	QProcess::connect(self, static_cast<void (QProcess::*)(int, QProcess::ExitStatus)>(&QProcess::finished), self, local_caller{slot, callback, release});
+			callback(release.slot, sigval1, sigval2);
+	});
 }
 
 void QProcess_errorWithError(QProcess* self, int error) {
@@ -962,16 +952,11 @@ void QProcess_errorWithError(QProcess* self, int error) {
 }
 
 void QProcess_connect_errorWithError(QProcess* self, intptr_t slot, void (*callback)(intptr_t, int), void (*release)(intptr_t)) {
-	struct local_caller : seaqt::caller {
-		constexpr local_caller(intptr_t slot, void (*callback)(intptr_t, int), void (*release)(intptr_t)) : callback(callback), caller{slot, release} {}
-		void (*callback)(intptr_t, int);
-		void operator()(QProcess::ProcessError error) {
+	QProcess::connect(self, static_cast<void (QProcess::*)(QProcess::ProcessError)>(&QProcess::error), self, [callback, release = seaqt::release_callback{slot,release}](QProcess::ProcessError error) {
 			QProcess::ProcessError error_ret = error;
 			int sigval1 = static_cast<int>(error_ret);
-			callback(slot, sigval1);
-		}
-	};
-	QProcess::connect(self, static_cast<void (QProcess::*)(QProcess::ProcessError)>(&QProcess::error), self, local_caller{slot, callback, release});
+			callback(release.slot, sigval1);
+	});
 }
 
 void QProcess_errorOccurred(QProcess* self, int error) {
@@ -979,16 +964,11 @@ void QProcess_errorOccurred(QProcess* self, int error) {
 }
 
 void QProcess_connect_errorOccurred(QProcess* self, intptr_t slot, void (*callback)(intptr_t, int), void (*release)(intptr_t)) {
-	struct local_caller : seaqt::caller {
-		constexpr local_caller(intptr_t slot, void (*callback)(intptr_t, int), void (*release)(intptr_t)) : callback(callback), caller{slot, release} {}
-		void (*callback)(intptr_t, int);
-		void operator()(QProcess::ProcessError error) {
+	QProcess::connect(self, static_cast<void (QProcess::*)(QProcess::ProcessError)>(&QProcess::errorOccurred), self, [callback, release = seaqt::release_callback{slot,release}](QProcess::ProcessError error) {
 			QProcess::ProcessError error_ret = error;
 			int sigval1 = static_cast<int>(error_ret);
-			callback(slot, sigval1);
-		}
-	};
-	QProcess::connect(self, static_cast<void (QProcess::*)(QProcess::ProcessError)>(&QProcess::errorOccurred), self, local_caller{slot, callback, release});
+			callback(release.slot, sigval1);
+	});
 }
 
 struct seaqt_string QProcess_tr2(const char* s, const char* c) {
@@ -1089,6 +1069,32 @@ bool QProcess_startDetached4(struct seaqt_string program, struct seaqt_array /* 
 	}
 	QString workingDirectory_QString = QString::fromUtf8(workingDirectory.data, workingDirectory.len);
 	return QProcess::startDetached(program_QString, arguments_QList, workingDirectory_QString, static_cast<qint64*>(pid));
+}
+
+void QProcess_connect_started(QProcess* self, intptr_t slot, void (*callback)(intptr_t), void (*release)(intptr_t)) {
+	QProcess::connect(self, &QProcess::started, self, [callback, release = seaqt::release_callback{slot,release}](auto) {
+			callback(release.slot);
+	});
+}
+
+void QProcess_connect_stateChanged(QProcess* self, intptr_t slot, void (*callback)(intptr_t, int), void (*release)(intptr_t)) {
+	QProcess::connect(self, &QProcess::stateChanged, self, [callback, release = seaqt::release_callback{slot,release}](QProcess::ProcessState state, auto) {
+			QProcess::ProcessState state_ret = state;
+			int sigval1 = static_cast<int>(state_ret);
+			callback(release.slot, sigval1);
+	});
+}
+
+void QProcess_connect_readyReadStandardOutput(QProcess* self, intptr_t slot, void (*callback)(intptr_t), void (*release)(intptr_t)) {
+	QProcess::connect(self, &QProcess::readyReadStandardOutput, self, [callback, release = seaqt::release_callback{slot,release}](auto) {
+			callback(release.slot);
+	});
+}
+
+void QProcess_connect_readyReadStandardError(QProcess* self, intptr_t slot, void (*callback)(intptr_t), void (*release)(intptr_t)) {
+	QProcess::connect(self, &QProcess::readyReadStandardError, self, [callback, release = seaqt::release_callback{slot,release}](auto) {
+			callback(release.slot);
+	});
 }
 
 const QMetaObject* QProcess_staticMetaObject() { return &QProcess::staticMetaObject; }
