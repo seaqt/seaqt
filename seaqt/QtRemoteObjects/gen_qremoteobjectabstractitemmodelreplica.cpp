@@ -27,16 +27,6 @@ static constexpr std::size_t seaqt_aligned_sizeof() {
 }
 #endif
 
-
-#ifdef __cplusplus
-extern "C" {
-#endif
-
-void miqt_exec_callback_QAbstractItemModelReplica_initialized(intptr_t);
-#ifdef __cplusplus
-} /* extern C */
-#endif
-
 void QAbstractItemModelReplica_virtbase(QAbstractItemModelReplica* src, QAbstractItemModel** outptr_QAbstractItemModel) {
 	*outptr_QAbstractItemModel = static_cast<QAbstractItemModel*>(src);
 }
@@ -165,10 +155,15 @@ void QAbstractItemModelReplica_initialized(QAbstractItemModelReplica* self) {
 	self->initialized();
 }
 
-void QAbstractItemModelReplica_connect_initialized(QAbstractItemModelReplica* self, intptr_t slot) {
-	QAbstractItemModelReplica::connect(self, static_cast<void (QAbstractItemModelReplica::*)()>(&QAbstractItemModelReplica::initialized), self, [=]() {
-		miqt_exec_callback_QAbstractItemModelReplica_initialized(slot);
-	});
+void QAbstractItemModelReplica_connect_initialized(QAbstractItemModelReplica* self, intptr_t slot, void (*callback)(intptr_t), void (*release)(intptr_t)) {
+	struct local_caller : seaqt::caller {
+		constexpr local_caller(intptr_t slot, void (*callback)(intptr_t), void (*release)(intptr_t)) : callback(callback), caller{slot, release} {}
+		void (*callback)(intptr_t);
+		void operator()() {
+			callback(slot);
+		}
+	};
+	QAbstractItemModelReplica::connect(self, static_cast<void (QAbstractItemModelReplica::*)()>(&QAbstractItemModelReplica::initialized), self, local_caller{slot, callback, release});
 }
 
 struct seaqt_string QAbstractItemModelReplica_tr2(const char* s, const char* c) {

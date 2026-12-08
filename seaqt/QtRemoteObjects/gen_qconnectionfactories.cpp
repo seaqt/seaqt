@@ -30,19 +30,6 @@ static constexpr std::size_t seaqt_aligned_sizeof() {
 }
 #endif
 
-
-#ifdef __cplusplus
-extern "C" {
-#endif
-
-void miqt_exec_callback_QtROIoDeviceBase_readyRead(intptr_t);
-void miqt_exec_callback_QtROIoDeviceBase_disconnected(intptr_t);
-void miqt_exec_callback_QConnectionAbstractServer_newConnection(intptr_t);
-void miqt_exec_callback_QtROClientIoDevice_shouldReconnect(intptr_t, QtROClientIoDevice*);
-#ifdef __cplusplus
-} /* extern C */
-#endif
-
 class VirtualQtROIoDeviceBase final : public QtROIoDeviceBase {
 	const QtROIoDeviceBase_VTable* vtbl;
 public:
@@ -398,20 +385,30 @@ void QtROIoDeviceBase_readyRead(QtROIoDeviceBase* self) {
 	self->readyRead();
 }
 
-void QtROIoDeviceBase_connect_readyRead(QtROIoDeviceBase* self, intptr_t slot) {
-	QtROIoDeviceBase::connect(self, static_cast<void (QtROIoDeviceBase::*)()>(&QtROIoDeviceBase::readyRead), self, [=]() {
-		miqt_exec_callback_QtROIoDeviceBase_readyRead(slot);
-	});
+void QtROIoDeviceBase_connect_readyRead(QtROIoDeviceBase* self, intptr_t slot, void (*callback)(intptr_t), void (*release)(intptr_t)) {
+	struct local_caller : seaqt::caller {
+		constexpr local_caller(intptr_t slot, void (*callback)(intptr_t), void (*release)(intptr_t)) : callback(callback), caller{slot, release} {}
+		void (*callback)(intptr_t);
+		void operator()() {
+			callback(slot);
+		}
+	};
+	QtROIoDeviceBase::connect(self, static_cast<void (QtROIoDeviceBase::*)()>(&QtROIoDeviceBase::readyRead), self, local_caller{slot, callback, release});
 }
 
 void QtROIoDeviceBase_disconnected(QtROIoDeviceBase* self) {
 	self->disconnected();
 }
 
-void QtROIoDeviceBase_connect_disconnected(QtROIoDeviceBase* self, intptr_t slot) {
-	QtROIoDeviceBase::connect(self, static_cast<void (QtROIoDeviceBase::*)()>(&QtROIoDeviceBase::disconnected), self, [=]() {
-		miqt_exec_callback_QtROIoDeviceBase_disconnected(slot);
-	});
+void QtROIoDeviceBase_connect_disconnected(QtROIoDeviceBase* self, intptr_t slot, void (*callback)(intptr_t), void (*release)(intptr_t)) {
+	struct local_caller : seaqt::caller {
+		constexpr local_caller(intptr_t slot, void (*callback)(intptr_t), void (*release)(intptr_t)) : callback(callback), caller{slot, release} {}
+		void (*callback)(intptr_t);
+		void operator()() {
+			callback(slot);
+		}
+	};
+	QtROIoDeviceBase::connect(self, static_cast<void (QtROIoDeviceBase::*)()>(&QtROIoDeviceBase::disconnected), self, local_caller{slot, callback, release});
 }
 
 struct seaqt_string QtROIoDeviceBase_tr2(const char* s, const char* c) {
@@ -1198,10 +1195,15 @@ void QConnectionAbstractServer_newConnection(QConnectionAbstractServer* self) {
 	self->newConnection();
 }
 
-void QConnectionAbstractServer_connect_newConnection(QConnectionAbstractServer* self, intptr_t slot) {
-	QConnectionAbstractServer::connect(self, static_cast<void (QConnectionAbstractServer::*)()>(&QConnectionAbstractServer::newConnection), self, [=]() {
-		miqt_exec_callback_QConnectionAbstractServer_newConnection(slot);
-	});
+void QConnectionAbstractServer_connect_newConnection(QConnectionAbstractServer* self, intptr_t slot, void (*callback)(intptr_t), void (*release)(intptr_t)) {
+	struct local_caller : seaqt::caller {
+		constexpr local_caller(intptr_t slot, void (*callback)(intptr_t), void (*release)(intptr_t)) : callback(callback), caller{slot, release} {}
+		void (*callback)(intptr_t);
+		void operator()() {
+			callback(slot);
+		}
+	};
+	QConnectionAbstractServer::connect(self, static_cast<void (QConnectionAbstractServer::*)()>(&QConnectionAbstractServer::newConnection), self, local_caller{slot, callback, release});
 }
 
 struct seaqt_string QConnectionAbstractServer_tr2(const char* s, const char* c) {
@@ -1595,11 +1597,16 @@ void QtROClientIoDevice_shouldReconnect(QtROClientIoDevice* self, QtROClientIoDe
 	self->shouldReconnect(param1);
 }
 
-void QtROClientIoDevice_connect_shouldReconnect(QtROClientIoDevice* self, intptr_t slot) {
-	QtROClientIoDevice::connect(self, static_cast<void (QtROClientIoDevice::*)(QtROClientIoDevice*)>(&QtROClientIoDevice::shouldReconnect), self, [=](QtROClientIoDevice* param1) {
-		QtROClientIoDevice* sigval1 = param1;
-		miqt_exec_callback_QtROClientIoDevice_shouldReconnect(slot, sigval1);
-	});
+void QtROClientIoDevice_connect_shouldReconnect(QtROClientIoDevice* self, intptr_t slot, void (*callback)(intptr_t, QtROClientIoDevice*), void (*release)(intptr_t)) {
+	struct local_caller : seaqt::caller {
+		constexpr local_caller(intptr_t slot, void (*callback)(intptr_t, QtROClientIoDevice*), void (*release)(intptr_t)) : callback(callback), caller{slot, release} {}
+		void (*callback)(intptr_t, QtROClientIoDevice*);
+		void operator()(QtROClientIoDevice* param1) {
+			QtROClientIoDevice* sigval1 = param1;
+			callback(slot, sigval1);
+		}
+	};
+	QtROClientIoDevice::connect(self, static_cast<void (QtROClientIoDevice::*)(QtROClientIoDevice*)>(&QtROClientIoDevice::shouldReconnect), self, local_caller{slot, callback, release});
 }
 
 struct seaqt_string QtROClientIoDevice_tr2(const char* s, const char* c) {

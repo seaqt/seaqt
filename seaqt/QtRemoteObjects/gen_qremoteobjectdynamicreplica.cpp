@@ -24,15 +24,6 @@ static constexpr std::size_t seaqt_aligned_sizeof() {
 }
 #endif
 
-
-#ifdef __cplusplus
-extern "C" {
-#endif
-
-#ifdef __cplusplus
-} /* extern C */
-#endif
-
 void QRemoteObjectDynamicReplica_virtbase(QRemoteObjectDynamicReplica* src, QRemoteObjectReplica** outptr_QRemoteObjectReplica) {
 	*outptr_QRemoteObjectReplica = static_cast<QRemoteObjectReplica*>(src);
 }

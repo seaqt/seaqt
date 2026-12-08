@@ -17,15 +17,6 @@ static constexpr std::size_t seaqt_aligned_sizeof() {
 }
 #endif
 
-
-#ifdef __cplusplus
-extern "C" {
-#endif
-
-#ifdef __cplusplus
-} /* extern C */
-#endif
-
 ModelInfo* ModelInfo_new(ModelInfo* param1) {
 	return new (std::nothrow) ModelInfo(*param1);
 }

@@ -59,7 +59,7 @@ void* QQnxNativeServer_metacast(QQnxNativeServer* self, const char* param1);
 int QQnxNativeServer_metacall(QQnxNativeServer* self, int param1, int param2, void** param3);
 struct seaqt_string QQnxNativeServer_tr(const char* s);
 void QQnxNativeServer_newConnection(QQnxNativeServer* self);
-void QQnxNativeServer_connect_newConnection(QQnxNativeServer* self, intptr_t slot);
+void QQnxNativeServer_connect_newConnection(QQnxNativeServer* self, intptr_t slot, void (*callback)(intptr_t), void (*release)(intptr_t));
 void QQnxNativeServer_close(QQnxNativeServer* self);
 bool QQnxNativeServer_hasPendingConnections(const QQnxNativeServer* self);
 bool QQnxNativeServer_isListening(const QQnxNativeServer* self);

@@ -61,7 +61,7 @@ bool QAbstractItemModelReplica_hasData(const QAbstractItemModelReplica* self, QM
 size_t QAbstractItemModelReplica_rootCacheSize(const QAbstractItemModelReplica* self);
 void QAbstractItemModelReplica_setRootCacheSize(QAbstractItemModelReplica* self, size_t rootCacheSize);
 void QAbstractItemModelReplica_initialized(QAbstractItemModelReplica* self);
-void QAbstractItemModelReplica_connect_initialized(QAbstractItemModelReplica* self, intptr_t slot);
+void QAbstractItemModelReplica_connect_initialized(QAbstractItemModelReplica* self, intptr_t slot, void (*callback)(intptr_t), void (*release)(intptr_t));
 struct seaqt_string QAbstractItemModelReplica_tr2(const char* s, const char* c);
 struct seaqt_string QAbstractItemModelReplica_tr3(const char* s, const char* c, int n);
 QVariant* QAbstractItemModelReplica_data2(const QAbstractItemModelReplica* self, QModelIndex* index, int role);

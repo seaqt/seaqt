@@ -78,7 +78,7 @@ struct seaqt_string QRemoteObjectPendingCallWatcher_tr(const char* s);
 bool QRemoteObjectPendingCallWatcher_isFinished(const QRemoteObjectPendingCallWatcher* self);
 void QRemoteObjectPendingCallWatcher_waitForFinished(QRemoteObjectPendingCallWatcher* self);
 void QRemoteObjectPendingCallWatcher_finished(QRemoteObjectPendingCallWatcher* self, QRemoteObjectPendingCallWatcher* selfVal);
-void QRemoteObjectPendingCallWatcher_connect_finished(QRemoteObjectPendingCallWatcher* self, intptr_t slot);
+void QRemoteObjectPendingCallWatcher_connect_finished(QRemoteObjectPendingCallWatcher* self, intptr_t slot, void (*callback)(intptr_t, QRemoteObjectPendingCallWatcher*), void (*release)(intptr_t));
 struct seaqt_string QRemoteObjectPendingCallWatcher_tr2(const char* s, const char* c);
 struct seaqt_string QRemoteObjectPendingCallWatcher_tr3(const char* s, const char* c, int n);
 

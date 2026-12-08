@@ -93,9 +93,9 @@ void QtROIoDeviceBase_addSource(QtROIoDeviceBase* self, struct seaqt_string para
 void QtROIoDeviceBase_removeSource(QtROIoDeviceBase* self, struct seaqt_string param1);
 struct seaqt_array /* set of struct seaqt_string */  QtROIoDeviceBase_remoteObjects(const QtROIoDeviceBase* self);
 void QtROIoDeviceBase_readyRead(QtROIoDeviceBase* self);
-void QtROIoDeviceBase_connect_readyRead(QtROIoDeviceBase* self, intptr_t slot);
+void QtROIoDeviceBase_connect_readyRead(QtROIoDeviceBase* self, intptr_t slot, void (*callback)(intptr_t), void (*release)(intptr_t));
 void QtROIoDeviceBase_disconnected(QtROIoDeviceBase* self);
-void QtROIoDeviceBase_connect_disconnected(QtROIoDeviceBase* self, intptr_t slot);
+void QtROIoDeviceBase_connect_disconnected(QtROIoDeviceBase* self, intptr_t slot, void (*callback)(intptr_t), void (*release)(intptr_t));
 struct seaqt_string QtROIoDeviceBase_deviceType(const QtROIoDeviceBase* self);
 void QtROIoDeviceBase_doClose(QtROIoDeviceBase* self);
 struct seaqt_string QtROIoDeviceBase_tr2(const char* s, const char* c);
@@ -231,7 +231,7 @@ int QConnectionAbstractServer_serverError(const QConnectionAbstractServer* self)
 void QConnectionAbstractServer_close(QConnectionAbstractServer* self);
 QtROServerIoDevice* QConnectionAbstractServer_configureNewConnection(QConnectionAbstractServer* self);
 void QConnectionAbstractServer_newConnection(QConnectionAbstractServer* self);
-void QConnectionAbstractServer_connect_newConnection(QConnectionAbstractServer* self, intptr_t slot);
+void QConnectionAbstractServer_connect_newConnection(QConnectionAbstractServer* self, intptr_t slot, void (*callback)(intptr_t), void (*release)(intptr_t));
 struct seaqt_string QConnectionAbstractServer_tr2(const char* s, const char* c);
 struct seaqt_string QConnectionAbstractServer_tr3(const char* s, const char* c, int n);
 
@@ -299,7 +299,7 @@ void QtROClientIoDevice_disconnectFromServer(QtROClientIoDevice* self);
 void QtROClientIoDevice_connectToServer(QtROClientIoDevice* self);
 QUrl* QtROClientIoDevice_url(const QtROClientIoDevice* self);
 void QtROClientIoDevice_shouldReconnect(QtROClientIoDevice* self, QtROClientIoDevice* param1);
-void QtROClientIoDevice_connect_shouldReconnect(QtROClientIoDevice* self, intptr_t slot);
+void QtROClientIoDevice_connect_shouldReconnect(QtROClientIoDevice* self, intptr_t slot, void (*callback)(intptr_t, QtROClientIoDevice*), void (*release)(intptr_t));
 void QtROClientIoDevice_doDisconnectFromServer(QtROClientIoDevice* self);
 struct seaqt_string QtROClientIoDevice_deviceType(const QtROClientIoDevice* self);
 struct seaqt_string QtROClientIoDevice_tr2(const char* s, const char* c);

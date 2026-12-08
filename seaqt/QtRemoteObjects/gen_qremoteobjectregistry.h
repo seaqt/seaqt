@@ -44,9 +44,9 @@ struct seaqt_string QRemoteObjectRegistry_tr(const char* s);
 void QRemoteObjectRegistry_registerMetatypes();
 struct seaqt_map /* of struct seaqt_string to QRemoteObjectSourceLocationInfo* */  QRemoteObjectRegistry_sourceLocations(const QRemoteObjectRegistry* self);
 void QRemoteObjectRegistry_remoteObjectAdded(QRemoteObjectRegistry* self, struct seaqt_map /* tuple of struct seaqt_string and QRemoteObjectSourceLocationInfo* */  entry);
-void QRemoteObjectRegistry_connect_remoteObjectAdded(QRemoteObjectRegistry* self, intptr_t slot);
+void QRemoteObjectRegistry_connect_remoteObjectAdded(QRemoteObjectRegistry* self, intptr_t slot, void (*callback)(intptr_t, struct seaqt_map /* tuple of struct seaqt_string and QRemoteObjectSourceLocationInfo* */ ), void (*release)(intptr_t));
 void QRemoteObjectRegistry_remoteObjectRemoved(QRemoteObjectRegistry* self, struct seaqt_map /* tuple of struct seaqt_string and QRemoteObjectSourceLocationInfo* */  entry);
-void QRemoteObjectRegistry_connect_remoteObjectRemoved(QRemoteObjectRegistry* self, intptr_t slot);
+void QRemoteObjectRegistry_connect_remoteObjectRemoved(QRemoteObjectRegistry* self, intptr_t slot, void (*callback)(intptr_t, struct seaqt_map /* tuple of struct seaqt_string and QRemoteObjectSourceLocationInfo* */ ), void (*release)(intptr_t));
 struct seaqt_string QRemoteObjectRegistry_tr2(const char* s, const char* c);
 struct seaqt_string QRemoteObjectRegistry_tr3(const char* s, const char* c, int n);
 

@@ -21,16 +21,6 @@ static constexpr std::size_t seaqt_aligned_sizeof() {
 }
 #endif
 
-
-#ifdef __cplusplus
-extern "C" {
-#endif
-
-void miqt_exec_callback_QQnxNativeServer_newConnection(intptr_t);
-#ifdef __cplusplus
-} /* extern C */
-#endif
-
 class VirtualQQnxNativeServer final : public QQnxNativeServer {
 	const QQnxNativeServer_VTable* vtbl;
 public:
@@ -218,10 +208,15 @@ void QQnxNativeServer_newConnection(QQnxNativeServer* self) {
 	self->newConnection();
 }
 
-void QQnxNativeServer_connect_newConnection(QQnxNativeServer* self, intptr_t slot) {
-	QQnxNativeServer::connect(self, static_cast<void (QQnxNativeServer::*)()>(&QQnxNativeServer::newConnection), self, [=]() {
-		miqt_exec_callback_QQnxNativeServer_newConnection(slot);
-	});
+void QQnxNativeServer_connect_newConnection(QQnxNativeServer* self, intptr_t slot, void (*callback)(intptr_t), void (*release)(intptr_t)) {
+	struct local_caller : seaqt::caller {
+		constexpr local_caller(intptr_t slot, void (*callback)(intptr_t), void (*release)(intptr_t)) : callback(callback), caller{slot, release} {}
+		void (*callback)(intptr_t);
+		void operator()() {
+			callback(slot);
+		}
+	};
+	QQnxNativeServer::connect(self, static_cast<void (QQnxNativeServer::*)()>(&QQnxNativeServer::newConnection), self, local_caller{slot, callback, release});
 }
 
 void QQnxNativeServer_close(QQnxNativeServer* self) {

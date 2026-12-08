@@ -27,17 +27,6 @@ static constexpr std::size_t seaqt_aligned_sizeof() {
 }
 #endif
 
-
-#ifdef __cplusplus
-extern "C" {
-#endif
-
-void miqt_exec_callback_QRemoteObjectRegistry_remoteObjectAdded(intptr_t, struct seaqt_map /* tuple of struct seaqt_string and QRemoteObjectSourceLocationInfo* */ );
-void miqt_exec_callback_QRemoteObjectRegistry_remoteObjectRemoved(intptr_t, struct seaqt_map /* tuple of struct seaqt_string and QRemoteObjectSourceLocationInfo* */ );
-#ifdef __cplusplus
-} /* extern C */
-#endif
-
 void QRemoteObjectRegistry_virtbase(QRemoteObjectRegistry* src, QRemoteObjectReplica** outptr_QRemoteObjectReplica) {
 	*outptr_QRemoteObjectReplica = static_cast<QRemoteObjectReplica*>(src);
 }
@@ -104,28 +93,33 @@ void QRemoteObjectRegistry_remoteObjectAdded(QRemoteObjectRegistry* self, struct
 	self->remoteObjectAdded(entry_QPair);
 }
 
-void QRemoteObjectRegistry_connect_remoteObjectAdded(QRemoteObjectRegistry* self, intptr_t slot) {
-	QRemoteObjectRegistry::connect(self, static_cast<void (QRemoteObjectRegistry::*)(const QRemoteObjectSourceLocation&)>(&QRemoteObjectRegistry::remoteObjectAdded), self, [=](const QRemoteObjectSourceLocation& entry) {
-		const QRemoteObjectSourceLocation& entry_ret = entry;
-		// Convert QPair<> from C++ memory to manually-managed C memory
-		struct seaqt_string* entry_first_arr = static_cast<struct seaqt_string*>(malloc(sizeof(struct seaqt_string)));
-		QRemoteObjectSourceLocationInfo** entry_second_arr = static_cast<QRemoteObjectSourceLocationInfo**>(malloc(sizeof(QRemoteObjectSourceLocationInfo*)));
-		QString entry_first_ret = entry_ret.first;
-		// Convert QString from UTF-16 in C++ RAII memory to UTF-8 in manually-managed C memory
-		QByteArray entry_first_b = entry_first_ret.toUtf8();
-		struct seaqt_string entry_first_ms;
-		entry_first_ms.len = entry_first_b.length();
-		entry_first_ms.data = static_cast<char*>(malloc(entry_first_ms.len));
-		memcpy(entry_first_ms.data, entry_first_b.data(), entry_first_ms.len);
-		entry_first_arr[0] = entry_first_ms;
-		entry_second_arr[0] = new QRemoteObjectSourceLocationInfo(entry_ret.second);
-		struct seaqt_map entry_out;
-		entry_out.len = 1;
-		entry_out.keys = static_cast<void*>(entry_first_arr);
-		entry_out.values = static_cast<void*>(entry_second_arr);
-		struct seaqt_map /* tuple of struct seaqt_string and QRemoteObjectSourceLocationInfo* */  sigval1 = entry_out;
-		miqt_exec_callback_QRemoteObjectRegistry_remoteObjectAdded(slot, sigval1);
-	});
+void QRemoteObjectRegistry_connect_remoteObjectAdded(QRemoteObjectRegistry* self, intptr_t slot, void (*callback)(intptr_t, struct seaqt_map /* tuple of struct seaqt_string and QRemoteObjectSourceLocationInfo* */ ), void (*release)(intptr_t)) {
+	struct local_caller : seaqt::caller {
+		constexpr local_caller(intptr_t slot, void (*callback)(intptr_t, struct seaqt_map /* tuple of struct seaqt_string and QRemoteObjectSourceLocationInfo* */ ), void (*release)(intptr_t)) : callback(callback), caller{slot, release} {}
+		void (*callback)(intptr_t, struct seaqt_map /* tuple of struct seaqt_string and QRemoteObjectSourceLocationInfo* */ );
+		void operator()(const QRemoteObjectSourceLocation& entry) {
+			const QRemoteObjectSourceLocation& entry_ret = entry;
+			// Convert QPair<> from C++ memory to manually-managed C memory
+			struct seaqt_string* entry_first_arr = static_cast<struct seaqt_string*>(malloc(sizeof(struct seaqt_string)));
+			QRemoteObjectSourceLocationInfo** entry_second_arr = static_cast<QRemoteObjectSourceLocationInfo**>(malloc(sizeof(QRemoteObjectSourceLocationInfo*)));
+			QString entry_first_ret = entry_ret.first;
+			// Convert QString from UTF-16 in C++ RAII memory to UTF-8 in manually-managed C memory
+			QByteArray entry_first_b = entry_first_ret.toUtf8();
+			struct seaqt_string entry_first_ms;
+			entry_first_ms.len = entry_first_b.length();
+			entry_first_ms.data = static_cast<char*>(malloc(entry_first_ms.len));
+			memcpy(entry_first_ms.data, entry_first_b.data(), entry_first_ms.len);
+			entry_first_arr[0] = entry_first_ms;
+			entry_second_arr[0] = new QRemoteObjectSourceLocationInfo(entry_ret.second);
+			struct seaqt_map entry_out;
+			entry_out.len = 1;
+			entry_out.keys = static_cast<void*>(entry_first_arr);
+			entry_out.values = static_cast<void*>(entry_second_arr);
+			struct seaqt_map /* tuple of struct seaqt_string and QRemoteObjectSourceLocationInfo* */  sigval1 = entry_out;
+			callback(slot, sigval1);
+		}
+	};
+	QRemoteObjectRegistry::connect(self, static_cast<void (QRemoteObjectRegistry::*)(const QRemoteObjectSourceLocation&)>(&QRemoteObjectRegistry::remoteObjectAdded), self, local_caller{slot, callback, release});
 }
 
 void QRemoteObjectRegistry_remoteObjectRemoved(QRemoteObjectRegistry* self, struct seaqt_map /* tuple of struct seaqt_string and QRemoteObjectSourceLocationInfo* */  entry) {
@@ -138,28 +132,33 @@ void QRemoteObjectRegistry_remoteObjectRemoved(QRemoteObjectRegistry* self, stru
 	self->remoteObjectRemoved(entry_QPair);
 }
 
-void QRemoteObjectRegistry_connect_remoteObjectRemoved(QRemoteObjectRegistry* self, intptr_t slot) {
-	QRemoteObjectRegistry::connect(self, static_cast<void (QRemoteObjectRegistry::*)(const QRemoteObjectSourceLocation&)>(&QRemoteObjectRegistry::remoteObjectRemoved), self, [=](const QRemoteObjectSourceLocation& entry) {
-		const QRemoteObjectSourceLocation& entry_ret = entry;
-		// Convert QPair<> from C++ memory to manually-managed C memory
-		struct seaqt_string* entry_first_arr = static_cast<struct seaqt_string*>(malloc(sizeof(struct seaqt_string)));
-		QRemoteObjectSourceLocationInfo** entry_second_arr = static_cast<QRemoteObjectSourceLocationInfo**>(malloc(sizeof(QRemoteObjectSourceLocationInfo*)));
-		QString entry_first_ret = entry_ret.first;
-		// Convert QString from UTF-16 in C++ RAII memory to UTF-8 in manually-managed C memory
-		QByteArray entry_first_b = entry_first_ret.toUtf8();
-		struct seaqt_string entry_first_ms;
-		entry_first_ms.len = entry_first_b.length();
-		entry_first_ms.data = static_cast<char*>(malloc(entry_first_ms.len));
-		memcpy(entry_first_ms.data, entry_first_b.data(), entry_first_ms.len);
-		entry_first_arr[0] = entry_first_ms;
-		entry_second_arr[0] = new QRemoteObjectSourceLocationInfo(entry_ret.second);
-		struct seaqt_map entry_out;
-		entry_out.len = 1;
-		entry_out.keys = static_cast<void*>(entry_first_arr);
-		entry_out.values = static_cast<void*>(entry_second_arr);
-		struct seaqt_map /* tuple of struct seaqt_string and QRemoteObjectSourceLocationInfo* */  sigval1 = entry_out;
-		miqt_exec_callback_QRemoteObjectRegistry_remoteObjectRemoved(slot, sigval1);
-	});
+void QRemoteObjectRegistry_connect_remoteObjectRemoved(QRemoteObjectRegistry* self, intptr_t slot, void (*callback)(intptr_t, struct seaqt_map /* tuple of struct seaqt_string and QRemoteObjectSourceLocationInfo* */ ), void (*release)(intptr_t)) {
+	struct local_caller : seaqt::caller {
+		constexpr local_caller(intptr_t slot, void (*callback)(intptr_t, struct seaqt_map /* tuple of struct seaqt_string and QRemoteObjectSourceLocationInfo* */ ), void (*release)(intptr_t)) : callback(callback), caller{slot, release} {}
+		void (*callback)(intptr_t, struct seaqt_map /* tuple of struct seaqt_string and QRemoteObjectSourceLocationInfo* */ );
+		void operator()(const QRemoteObjectSourceLocation& entry) {
+			const QRemoteObjectSourceLocation& entry_ret = entry;
+			// Convert QPair<> from C++ memory to manually-managed C memory
+			struct seaqt_string* entry_first_arr = static_cast<struct seaqt_string*>(malloc(sizeof(struct seaqt_string)));
+			QRemoteObjectSourceLocationInfo** entry_second_arr = static_cast<QRemoteObjectSourceLocationInfo**>(malloc(sizeof(QRemoteObjectSourceLocationInfo*)));
+			QString entry_first_ret = entry_ret.first;
+			// Convert QString from UTF-16 in C++ RAII memory to UTF-8 in manually-managed C memory
+			QByteArray entry_first_b = entry_first_ret.toUtf8();
+			struct seaqt_string entry_first_ms;
+			entry_first_ms.len = entry_first_b.length();
+			entry_first_ms.data = static_cast<char*>(malloc(entry_first_ms.len));
+			memcpy(entry_first_ms.data, entry_first_b.data(), entry_first_ms.len);
+			entry_first_arr[0] = entry_first_ms;
+			entry_second_arr[0] = new QRemoteObjectSourceLocationInfo(entry_ret.second);
+			struct seaqt_map entry_out;
+			entry_out.len = 1;
+			entry_out.keys = static_cast<void*>(entry_first_arr);
+			entry_out.values = static_cast<void*>(entry_second_arr);
+			struct seaqt_map /* tuple of struct seaqt_string and QRemoteObjectSourceLocationInfo* */  sigval1 = entry_out;
+			callback(slot, sigval1);
+		}
+	};
+	QRemoteObjectRegistry::connect(self, static_cast<void (QRemoteObjectRegistry::*)(const QRemoteObjectSourceLocation&)>(&QRemoteObjectRegistry::remoteObjectRemoved), self, local_caller{slot, callback, release});
 }
 
 struct seaqt_string QRemoteObjectRegistry_tr2(const char* s, const char* c) {
